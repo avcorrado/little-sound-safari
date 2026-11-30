@@ -23,12 +23,19 @@ export class SoundPlayer {
     this.audio = new Audio();
     this.audio.preload = "auto";
     this.volume = 0.65;
+    this.voiceVolume = 0.45;
+    this.isVoice = false;
     this.onStage = onStage;
   }
 
   setVolume(volume) {
     this.volume = volume;
-    this.audio.volume = volume;
+    this.audio.volume = volume * (this.isVoice ? this.voiceVolume : 1);
+  }
+
+  setVoiceVolume(volume) {
+    this.voiceVolume = volume;
+    this.setVolume(this.volume);
   }
 
   stop() {
@@ -37,16 +44,18 @@ export class SoundPlayer {
     this.audio.removeAttribute("src");
   }
 
-  async play(item) {
+  async play(item, { question = false } = {}) {
     this.stop();
     const controller = new AbortController();
     this.controller = controller;
     const { signal } = controller;
     try {
-      this.onStage("question", item);
-      const question = item.category === "animals" ? "animal" : "vehicle";
-      await this.playClip(`audio/narration/question-${question}.mp3`, signal);
-      await wait(350, signal);
+      if (question) {
+        this.onStage("question", item);
+        const kind = item.category === "animals" ? "animal" : "vehicle";
+        await this.playClip(`audio/narration/question-${kind}.mp3`, signal);
+        await wait(350, signal);
+      }
       for (let repeat = 1; repeat <= 2; repeat++) {
         this.onStage("sound", item, repeat, 2);
         await this.playClip(`audio/${item.id}.mp3`, signal);
@@ -64,7 +73,8 @@ export class SoundPlayer {
 
   playClip(source, signal) {
     this.audio.src = source;
-    this.audio.volume = this.volume;
+    this.isVoice = source.includes("/narration/");
+    this.setVolume(this.volume);
     return new Promise((resolve, reject) => {
       const cleanup = () => {
         clearTimeout(timeout);

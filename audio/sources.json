@@ -1,14 +1,5 @@
 [
   {
-    "id": "dog",
-    "author": "nfrae",
-    "originalLicense": "CC0",
-    "source": "https://freesound.org/s/100032/",
-    "datasetFile": "1-100032-A-0.wav",
-    "download": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-100032-A-0.wav",
-    "changes": "Prominent short excerpt, opening silence trimmed, gentle low frequency warmth, volume matched, gentle edge fades, 192 kbps MP3 preserving source channels."
-  },
-  {
     "id": "cow",
     "author": "acclivity",
     "originalLicense": "CC BY NC",
@@ -24,24 +15,6 @@
     "source": "https://freesound.org/s/121951/",
     "datasetFile": "1-121951-A-8.wav",
     "download": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-121951-A-8.wav",
-    "changes": "Prominent short excerpt, opening silence trimmed, gentle low frequency warmth, volume matched, gentle edge fades, 192 kbps MP3 preserving source channels."
-  },
-  {
-    "id": "pig",
-    "author": "felix.blume",
-    "originalLicense": "CC0",
-    "source": "https://freesound.org/s/208757/",
-    "datasetFile": "1-208757-A-2.wav",
-    "download": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-208757-A-2.wav",
-    "changes": "Prominent short excerpt, opening silence trimmed, gentle low frequency warmth, volume matched, gentle edge fades, 192 kbps MP3 preserving source channels."
-  },
-  {
-    "id": "frog",
-    "author": "reinsamba",
-    "originalLicense": "CC BY",
-    "source": "https://freesound.org/s/15689/",
-    "datasetFile": "1-15689-A-4.wav",
-    "download": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-15689-A-4.wav",
     "changes": "Prominent short excerpt, opening silence trimmed, gentle low frequency warmth, volume matched, gentle edge fades, 192 kbps MP3 preserving source channels."
   },
   {
@@ -153,30 +126,6 @@
     "changes": "Prominent short excerpt, opening silence trimmed, gentle low frequency warmth, volume matched, gentle edge fades, 192 kbps MP3 preserving source channels."
   },
   {
-    "id": "cat",
-    "author": "freemaster2",
-    "originalLicense": "CC0",
-    "source": "https://commons.wikimedia.org/wiki/File:Meow%20of%20a%20Siamese%20cat%20-%20freemaster2.wav",
-    "download": "https://upload.wikimedia.org/wikipedia/commons/8/81/Meow_of_a_Siamese_cat_-_freemaster2.wav",
-    "changes": "Prominent short excerpt, opening silence trimmed, gentle low frequency warmth, volume matched, gentle edge fades, 192 kbps MP3 preserving source channels. ShareAlike excerpts retain their original licence."
-  },
-  {
-    "id": "horse",
-    "author": "H\u00fc",
-    "originalLicense": "Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Wiehern.ogg",
-    "download": "https://upload.wikimedia.org/wikipedia/commons/d/db/Wiehern.ogg",
-    "changes": "Prominent short excerpt, opening silence trimmed, gentle low frequency warmth, volume matched, gentle edge fades, 192 kbps MP3 preserving source channels. ShareAlike excerpts retain their original licence."
-  },
-  {
-    "id": "elephant",
-    "author": "\u0ba4\u0b95\u0bb5\u0bb2\u0bc1\u0bb4\u0bb5\u0ba9\u0bcd",
-    "originalLicense": "CC0",
-    "source": "https://commons.wikimedia.org/wiki/File:Elephant%20voice%20-%20trumpeting.ogg",
-    "download": "https://upload.wikimedia.org/wikipedia/commons/4/40/Elephant_voice_-_trumpeting.ogg",
-    "changes": "Prominent short excerpt, opening silence trimmed, gentle low frequency warmth, volume matched, gentle edge fades, 192 kbps MP3 preserving source channels. ShareAlike excerpts retain their original licence."
-  },
-  {
     "id": "lion",
     "author": "Zagzav12",
     "originalLicense": "CC0",
@@ -238,5 +187,54 @@
     "originalLicense": "CC0",
     "source": null,
     "changes": "Original synthesised bicycle bell, released under CC0 1.0."
+  },
+  {
+    "id": "cat",
+    "author": "tuberatanka",
+    "originalLicense": "CC0",
+    "source": "https://freesound.org/s/110011/",
+    "datasetFile": "2-110011-A-5.wav",
+    "download": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/2-110011-A-5.wav",
+    "changes": "Prominent short excerpt, opening silence trimmed, gentle low frequency warmth, volume matched, gentle edge fades, 192 kbps MP3 preserving source channels."
+  },
+  {
+    "id": "dog",
+    "author": "Amada44",
+    "originalLicense": "CC BY SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Barking%20of%20a%20dog%202.ogg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/5/58/Barking_of_a_dog_2.ogg",
+    "changes": "Prominent short excerpt, opening silence trimmed, gentle low frequency warmth, volume matched, gentle edge fades, 192 kbps MP3 preserving source channels. ShareAlike excerpts retain their original licence."
+  },
+  {
+    "id": "frog",
+    "author": "MichaeltheFox8621",
+    "originalLicense": "CC BY SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Single%20Frog%20Croak.oga",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Single_Frog_Croak.oga",
+    "changes": "Prominent short excerpt, opening silence trimmed, gentle low frequency warmth, volume matched, gentle edge fades, 192 kbps MP3 preserving source channels. ShareAlike excerpts retain their original licence."
+  },
+  {
+    "id": "horse",
+    "author": "Lemasson A, Remeuf K, Trabalon M, Cuir F, Hausberger M",
+    "originalLicense": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mares-Prefer-the-Voices-of-Highly-Fertile-Stallions-pone.0118468.s003.oga",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Mares-Prefer-the-Voices-of-Highly-Fertile-Stallions-pone.0118468.s003.oga",
+    "changes": "Prominent short excerpt, opening silence trimmed, gentle low frequency warmth, volume matched, gentle edge fades, 192 kbps MP3 preserving source channels. ShareAlike excerpts retain their original licence."
+  },
+  {
+    "id": "pig",
+    "author": "Secretlondon",
+    "originalLicense": "CC BY SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mudchute%20pig%201.ogg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/7/73/Mudchute_pig_1.ogg",
+    "changes": "Prominent short excerpt, opening silence trimmed, gentle low frequency warmth, volume matched, gentle edge fades, 192 kbps MP3 preserving source channels. ShareAlike excerpts retain their original licence."
+  },
+  {
+    "id": "elephant",
+    "author": "Zagzav12",
+    "originalLicense": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Elephant%20sound%20effect.wav",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Elephant_sound_effect.wav",
+    "changes": "Prominent short excerpt, opening silence trimmed, gentle low frequency warmth, volume matched, gentle edge fades, 192 kbps MP3 preserving source channels. ShareAlike excerpts retain their original licence."
   }
 ]

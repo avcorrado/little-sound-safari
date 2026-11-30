@@ -37,6 +37,16 @@
         </button>
       </section>
 
+      <section class="grownup-panel" aria-label="Playback settings">
+        <div class="settings-intro"><span aria-hidden="true">⚙</span><div><h2>A little fine tuning</h2><p>Music plays only during a tour.</p></div></div>
+        <button id="music" type="button" class="music-button" aria-pressed="false">🎵 Tour music: off</button>
+        <button id="shuffle" type="button" class="music-button" aria-pressed="true">🔀 Shuffle: on</button>
+        <label class="volume-label" for="volume">🔉 Volume <input id="volume" type="range" min="0.1" max="1" step="0.05" value="0.65"><output id="volume-value" for="volume">65%</output></label>
+        <label class="volume-label" for="voice-volume">🗣 Voice <input id="voice-volume" type="range" min="0.1" max="1" step="0.05" value="0.45"><output id="voice-value" for="voice-volume">45%</output></label>
+        <label class="pace-label" for="pace">Tour pace <select id="pace"><option value="2500">Nice and slow</option><option value="1200">A little quicker</option><option value="4000">Time to copy</option></select></label>
+        <label class="shuffle-label"><input id="questions" type="checkbox" checked><span>Ask questions during tours</span></label>
+        <label class="shuffle-label"><input id="manual-questions" type="checkbox"><span>Ask questions on picture taps</span></label>
+      </section>
       <section class="sound-board" aria-labelledby="board-title">
         <div class="board-heading">
           <div><p class="eyebrow">A WORLD OF SOUNDS</p><h2 id="board-title">What shall we hear?</h2></div>
@@ -48,7 +58,7 @@
             <button type="button" class="filter" data-category="animals" aria-pressed="false">🐾 Animals</button>
             <button type="button" class="filter" data-category="transport" aria-pressed="false">🚗 Transport</button>
           </div>
-          <button type="button" id="auto-play" class="auto-button" aria-pressed="false"><span aria-hidden="true">▶</span> Play automatically</button>
+          <button type="button" id="auto-play" class="auto-button" aria-pressed="false"><span aria-hidden="true">▶</span> Play tour</button>
         </div>
         <div class="player-status">
           <span class="status-dot" aria-hidden="true"></span>
@@ -60,14 +70,7 @@
         <noscript><p>Please enable JavaScript to play the sounds.</p></noscript>
       </section>
 
-      <section class="grownup-panel" aria-label="Playback settings">
-        <div class="settings-intro"><span aria-hidden="true">⚙</span><div><h2>A little fine tuning</h2><p>Set the pace for your explorer.</p></div></div>
-        <label class="volume-label" for="volume">🔉 Volume <input id="volume" type="range" min="0.1" max="1" step="0.05" value="0.65"><output id="volume-value" for="volume">65%</output></label>
-        <label class="pace-label" for="pace">Tour pace <select id="pace"><option value="2500">Nice and slow</option><option value="1200">A little quicker</option><option value="4000">Time to copy</option></select></label>
-        <button id="music" type="button" class="music-button" aria-pressed="false">🎵 Background music: off</button>
-        <label class="shuffle-label"><input id="shuffle" type="checkbox"><span>Shuffle the tour</span></label>
-      </section>
-      <p class="parent-note">A question, two sounds, then the answer. Automatic play repeats until you press Stop.<br>Stop also turns the music off. Start with your device volume low.</p>
+      <p class="parent-note">Two sounds, then the answer. Questions are optional. Play tour repeats until you press Stop.<br>Music plays only with a tour, never on picture taps. Start with your device volume low.</p>
     </main>
     <footer><span class="footer-brand">Small sounds. Big smiles. <span aria-hidden="true">☀</span></span><a href="credits.html">About & sound credits</a></footer>
   </body>

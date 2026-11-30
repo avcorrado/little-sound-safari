@@ -81,7 +81,7 @@ h2 { font-size: 27px; margin: 0; letter-spacing: -1px; }
 .equalizer i:nth-child(2) { animation-delay: -.3s; }
 .equalizer i:nth-child(3) { animation-delay: -.15s; }
 .equalizer i:nth-child(4) { animation-delay: -.45s; }
-.grownup-panel { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px; margin-top: 34px; padding: 24px; background: #f1f0e8; border-radius: 17px; }
+.grownup-panel { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px; margin: 0 0 34px; padding: 24px; background: #f1f0e8; border-radius: 17px; }
 .settings-intro { display: flex; gap: 12px; align-items: center; }
 .settings-intro > span { font-size: 25px; color: #7d8b72; }
 .settings-intro h2 { font-size: 13px; letter-spacing: -.2px; }

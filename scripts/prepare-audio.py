@@ -1,6 +1,7 @@
 """Download attributed ESC recordings and prepare short, volume matched MP3s."""
 
 import json
+import argparse
 import math
 from array import array
 from pathlib import Path
@@ -14,11 +15,9 @@ import wave
 ROOT = Path(__file__).resolve().parents[1]
 AUDIO = ROOT / "audio"
 RECORDINGS = [
-    ("dog", "1-100032-A-0", "nfrae", "100032", "CC0"),
+    ("cat", "2-110011-A-5", "tuberatanka", "110011", "CC0"),
     ("cow", "1-16568-A-3", "acclivity", "16568", "CC BY NC"),
     ("sheep", "1-121951-A-8", "odilonmarcenaro", "121951", "CC0"),
-    ("pig", "1-208757-A-2", "felix.blume", "208757", "CC0"),
-    ("frog", "1-15689-A-4", "reinsamba", "15689", "CC BY"),
     ("rooster", "1-26806-A-1", "jimblodget", "26806", "CC BY"),
     ("hen", "1-18074-A-6", "acclivity", "18074", "CC BY NC"),
     ("car", "1-17124-A-43", "cognito perceptu", "17124", "CC0"),
@@ -33,10 +32,13 @@ RECORDINGS = [
     ("truck", "1-18527-A-44", "Corsica_S", "18527", "CC BY"),
 ]
 COMMONS = [
-    ("cat", "Meow of a Siamese cat - freemaster2.wav", "8/81/Meow_of_a_Siamese_cat_-_freemaster2.wav",
-     "freemaster2", "CC0"),
-    ("horse", "Wiehern.ogg", "d/db/Wiehern.ogg", "Hü", "Public domain"),
-    ("elephant", "Elephant voice - trumpeting.ogg", "4/40/Elephant_voice_-_trumpeting.ogg", "தகவலுழவன்", "CC0"),
+    ("dog", "Barking of a dog 2.ogg", "5/58/Barking_of_a_dog_2.ogg", "Amada44", "CC BY SA 3.0"),
+    ("pig", "Mudchute pig 1.ogg", "7/73/Mudchute_pig_1.ogg", "Secretlondon", "CC BY SA 3.0"),
+    ("frog", "Single Frog Croak.oga", "9/9f/Single_Frog_Croak.oga", "MichaeltheFox8621", "CC BY SA 4.0"),
+    ("horse", "Mares-Prefer-the-Voices-of-Highly-Fertile-Stallions-pone.0118468.s003.oga",
+     "0/0c/Mares-Prefer-the-Voices-of-Highly-Fertile-Stallions-pone.0118468.s003.oga",
+     "Lemasson A, Remeuf K, Trabalon M, Cuir F, Hausberger M", "CC BY 4.0"),
+    ("elephant", "Elephant sound effect.wav", "5/5e/Elephant_sound_effect.wav", "Zagzav12", "CC0"),
     ("lion", "Lion sound effect.wav", "0/0c/Lion_sound_effect.wav", "Zagzav12", "CC0"),
     ("donkey", "157763 felix-blume a-donkey-is-braying-in-his-enclosure-in-south-of-france.wav",
      "2/25/157763_felix-blume_a-donkey-is-braying-in-his-enclosure-in-south-of-france.wav", "felix-blume", "CC0"),
@@ -60,13 +62,14 @@ def download(url, target):
 
 
 def convert(source, target):
+    duration = 5 if target.stem == "elephant" else 3.5 if target.stem == "horse" else 2.5
     preview = subprocess.run([
         "ffmpeg", "-hide_banner", "-loglevel", "error", "-i", str(source),
         "-f", "f32le", "-ac", "1", "-ar", "8000", "-",
     ], check=True, capture_output=True).stdout
     samples = array("f")
     samples.frombytes(preview)
-    window = min(20000, len(samples))
+    window = min(round(duration * 8000), len(samples))
     if not window:
         raise ValueError(f"No audio in {source}")
     energy = sum(value * value for value in samples[:window])
@@ -81,20 +84,27 @@ def convert(source, target):
         "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
         "-ss", str(start), "-i", str(source), "-af",
         "silenceremove=start_periods=1:start_duration=0.03:start_threshold=-38dB,"
-        "atrim=duration=2.5,highpass=f=35,bass=g=1.5:f=180,"
+        f"atrim=duration={duration},highpass=f=35,bass=g=1.5:f=180,"
         "loudnorm=I=-20:TP=-3:LRA=7,"
-        "afade=t=in:d=0.04,afade=t=out:st=2.3:d=0.2",
+        f"afade=t=in:d=0.04,afade=t=out:st={duration - 0.2}:d=0.2",
         "-ar", "44100", "-codec:a", "libmp3lame",
         "-b:a", "192k", "-map_metadata", "-1", str(target),
     ], check=True)
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--only", nargs="+", help="Regenerate only selected sounds.")
+    selected = parser.parse_args().only
     AUDIO.mkdir(exist_ok=True)
-    sources = []
+    sources = json.loads((AUDIO / "sources.json").read_text()) if selected else []
+    if selected:
+        sources = [source for source in sources if source["id"] not in selected]
     with tempfile.TemporaryDirectory() as temporary:
         temporary = Path(temporary)
         for name, recording, author, source_id, license_name in RECORDINGS:
+            if selected and name not in selected:
+                continue
             url = f"https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/{recording}.wav"
             original = temporary / f"{name}.wav"
             download(url, original)
@@ -108,6 +118,8 @@ def main():
             print(f"Prepared {name}", flush=True)
 
         for name, title, path, author, license_name in COMMONS:
+            if selected and name not in selected:
+                continue
             url = f"https://upload.wikimedia.org/wikipedia/commons/{path}"
             original = temporary / f"{name}{Path(title).suffix}"
             download(url, original)
@@ -120,6 +132,9 @@ def main():
             })
             print(f"Prepared {name}", flush=True)
 
+        if selected:
+            (AUDIO / "sources.json").write_text(json.dumps(sources, indent=2) + "\n")
+            return
         bell = temporary / "bicycle.wav"
         rate = 44100
         with wave.open(str(bell), "wb") as output:

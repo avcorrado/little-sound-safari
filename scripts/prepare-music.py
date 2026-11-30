@@ -9,7 +9,7 @@ import wave
 
 ROOT = Path(__file__).resolve().parents[1]
 RATE = 44100
-BEAT = 0.75
+BEAT = 0.45
 MELODY = [72, 76, 79, 81, 79, 76, 74, 72, 74, 76, 79, 76, 74, 72, 69, 67,
           72, 74, 76, 79, 81, 79, 76, 74, 76, 74, 72, 69, 67, 69, 72, 67]
 CHORDS = [(48, 55, 60), (45, 52, 57), (53, 60, 65), (55, 62, 67)]
@@ -29,7 +29,7 @@ def main():
         for index in range(round(1.7 * RATE)):
             age = index / RATE
             envelope = min(age / 0.015, 1) * math.exp(-age * 3.8)
-            sample = math.sin(2 * math.pi * tone * age) + 0.12 * math.sin(4 * math.pi * tone * age)
+            sample = math.sin(2 * math.pi * tone * age) + 0.25 * math.sin(4 * math.pi * tone * age)
             signal[(start + index) % frames] += sample * envelope * 0.13
     for bar in range(4):
         start = round(bar * BEAT * 8 * RATE)
@@ -39,6 +39,15 @@ def main():
                 age = index / RATE
                 envelope = math.sin(math.pi * age / (BEAT * 8)) ** 2
                 signal[start + index] += math.sin(2 * math.pi * tone * age) * envelope * 0.018
+    for step in range(len(MELODY)):
+        start = round(step * BEAT * RATE)
+        for index in range(round(0.18 * RATE)):
+            age = index / RATE
+            # Soft woodblock rhythm and a rounded bass pulse, with no sharp hiss.
+            signal[(start + index) % frames] += (
+                math.sin(2 * math.pi * 900 * age) * math.exp(-age * 55) * 0.035
+                + math.sin(2 * math.pi * 100 * age) * math.exp(-age * 22) * 0.045
+            ) * min(age / 0.003, 1)
     with tempfile.TemporaryDirectory() as temporary:
         source = Path(temporary) / "music.wav"
         with wave.open(str(source), "wb") as output:
@@ -46,7 +55,7 @@ def main():
             output.writeframes(b"".join(struct.pack("<h", round(value * 32767)) for value in signal))
         subprocess.run([
             "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
-            "-i", str(source), "-af", "loudnorm=I=-31:TP=-9:LRA=4",
+            "-i", str(source), "-af", "loudnorm=I=-24:TP=-6:LRA=4",
             "-ar", "44100", "-codec:a", "libmp3lame", "-b:a", "192k",
             "-map_metadata", "-1", str(ROOT / "audio" / "music.mp3"),
         ], check=True)

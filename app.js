@@ -16,6 +16,8 @@ music.loop = true;
 music.preload = "none";
 let musicEnabled = false;
 let musicGeneration = 0;
+let shuffled = true;
+const shuffleButton = document.querySelector("#shuffle");
 
 const player = new SoundPlayer((stage, item, repeat, total) => {
   if (stage === "question") status.textContent = questionText(item);
@@ -24,43 +26,47 @@ const player = new SoundPlayer((stage, item, repeat, total) => {
 });
 
 function updateMusicLevel() {
-  music.volume = Number(document.querySelector("#volume").value) * (selected ? 0.25 : 0.55);
+  music.volume = Number(document.querySelector("#volume").value) * 0.65;
 }
 
 function stopMusic() {
   musicGeneration++;
-  musicEnabled = false;
   music.pause();
   music.currentTime = 0;
-  musicButton.setAttribute("aria-pressed", "false");
-  musicButton.textContent = "🎵 Background music: off";
-  if (!session) stopButton.hidden = true;
 }
 
 function musicError(cause) {
+  musicEnabled = false;
+  musicButton.setAttribute("aria-pressed", "false");
+  musicButton.textContent = "🎵 Tour music: off";
   stopMusic();
   error.textContent = "The background music could not play. Tap the music button to try again.";
   error.hidden = false;
   console.error("Background music failed:", cause);
 }
 
-musicButton.addEventListener("click", async () => {
-  if (musicEnabled) {
-    stopMusic();
-    return;
-  }
+async function startMusic() {
+  if (!musicEnabled || !automatic) return;
   const generation = ++musicGeneration;
-  musicEnabled = true;
-  musicButton.setAttribute("aria-pressed", "true");
-  musicButton.textContent = "🎶 Background music: on";
-  stopButton.hidden = false;
-  error.hidden = true;
   updateMusicLevel();
   try {
     await music.play();
   } catch (cause) {
     if (generation === musicGeneration) musicError(cause);
   }
+}
+musicButton.addEventListener("click", () => {
+  musicEnabled = !musicEnabled;
+  musicButton.setAttribute("aria-pressed", String(musicEnabled));
+  musicButton.textContent = musicEnabled ? "🎶 Tour music: on" : "🎵 Tour music: off";
+  error.hidden = true;
+  if (musicEnabled) startMusic();
+  else stopMusic();
+});
+shuffleButton.addEventListener("click", () => {
+  shuffled = !shuffled;
+  shuffleButton.setAttribute("aria-pressed", String(shuffled));
+  shuffleButton.textContent = shuffled ? "🔀 Shuffle: on" : "🔀 Shuffle: off";
 });
 music.addEventListener("error", (event) => {
   if (musicEnabled) musicError(event);
@@ -104,10 +110,11 @@ function stop(message = "Pick a picture. A little discovery is waiting!") {
   session?.abort();
   session = null;
   player.stop();
+  stopMusic();
   automatic = false;
-  autoButton.innerHTML = '<span aria-hidden="true">▶</span> Play automatically';
+  autoButton.innerHTML = '<span aria-hidden="true">▶</span> Play tour';
   autoButton.setAttribute("aria-pressed", "false");
-  stopButton.hidden = !musicEnabled;
+  stopButton.hidden = true;
   highlight(null);
   status.textContent = message;
 }
@@ -119,7 +126,7 @@ function quiet(message) {
 
 function nextItem(current) {
   const items = visibleSounds();
-  if (document.querySelector("#shuffle").checked) {
+  if (shuffled) {
     const choices = items.filter((item) => item.id !== current.id);
     return choices[Math.floor(Math.random() * choices.length)] || current;
   }
@@ -135,10 +142,13 @@ async function start(item, tour) {
   autoButton.setAttribute("aria-pressed", String(tour));
   if (tour) autoButton.innerHTML = '<span aria-hidden="true">■</span> Stop the tour';
   stopButton.hidden = false;
+  if (tour) startMusic();
   try {
     do {
       highlight(item);
-      await player.play(item);
+      await player.play(item, {
+        question: document.querySelector(tour ? "#questions" : "#manual-questions").checked,
+      });
       if (controller.signal.aborted) return;
       if (!tour) {
         stop(`${narrationText(item)} What shall we hear next?`);
@@ -178,7 +188,10 @@ for (const filter of document.querySelectorAll(".filter")) {
 
 autoButton.addEventListener("click", () => {
   if (automatic) quiet("Tour stopped. Tap a picture to explore.");
-  else start(visibleSounds()[0], true);
+  else {
+    const items = visibleSounds();
+    start(items[shuffled ? Math.floor(Math.random() * items.length) : 0], true);
+  }
 });
 stopButton.addEventListener("click", () => quiet("All quiet. Tap a picture when you're ready."));
 document.querySelector("#featured").addEventListener("click", () => {
@@ -190,6 +203,11 @@ document.querySelector("#volume").addEventListener("input", (event) => {
   player.setVolume(volume);
   updateMusicLevel();
   document.querySelector("#volume-value").textContent = `${Math.round(volume * 100)}%`;
+});
+document.querySelector("#voice-volume").addEventListener("input", (event) => {
+  const volume = Number(event.target.value);
+  player.setVoiceVolume(volume);
+  document.querySelector("#voice-value").textContent = `${Math.round(volume * 100)}%`;
 });
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") quiet("All quiet. Tap a picture when you're ready.");

@@ -2,20 +2,23 @@
 
 A free sound board for little explorers, with 18 animals and 10 vehicles.
 
-Tap a picture to hear "What is this animal?" or "What is this vehicle?",
-then a short sound exactly twice, followed by warm recorded narration such
+Tap a picture to hear a short sound exactly twice, followed by warm recorded narration such
 as "It's a cow!" or "It's an elephant!"
-Choose Animals, Transport, or All sounds. Automatic play repeats the chosen
-category, with optional shuffle and three paces. Stop at any time using either
+Questions are off by default on picture taps and on during tours, with separate
+toggles for each. Choose Animals, Transport, or All sounds. Play tour repeats the chosen
+category, with shuffle on by default and three paces. Stop at any time using either
 Stop button or Escape. Changing categories stops the tour. Hiding the page
-stops everything. Optional gentle background music is off by default, stays
-quiet beneath the game, and stops with either Stop button or Escape.
+stops everything. Optional playful background music is off by default and runs
+only during tours. Manual taps, Stop, Escape, and changing category silence it.
+The music toggle remembers its choice for the next tour, without playing by itself.
+All controls are above the sound board. Voice volume defaults to 45% of the
+main volume and has its own slider.
 
 No accounts, adverts, analytics, microphone access, or runtime dependencies.
 Sound effects and neural voice recordings are included locally. No device
 speech engine, voice download, or external speech service is needed to play.
 On iOS, use device volume buttons if the browser ignores the volume slider.
-Automatic play must be started by tapping the button.
+Play tour must be started by tapping the button.
 
 ## Run locally
 
@@ -54,7 +57,7 @@ and [the source manifest](audio/sources.json) for creator attribution, links,
 licences, and processing details. Real recordings come from
 [ESC 50](https://github.com/karolpiczak/ESC-50) and Wikimedia Commons.
 ShareAlike excerpts retain their respective licences. The bicycle bell and
-quiet pentatonic background music are original and dedicated to CC0.
+playful pentatonic background music are original and dedicated to CC0.
 Sound effects use prominent excerpts with gentle level matching and warmth,
 exported at 192 kbps while preserving the original source channels.
 Export quality cannot restore detail missing from an original recording.
