@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fcfaf5">
+    <meta name="description" content="A playful sound board for little explorers. Tap an animal or vehicle to hear its sound, then learn its name.">
+    <title>Little Sound Safari</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="Little Sound Safari home">
+        <span class="brand-icon" aria-hidden="true">♫</span>
+        <span>little sound <strong>safari</strong><span class="brand-dot">.</span></span>
+      </a>
+      <span class="header-note"><span aria-hidden="true">✦</span> Made for little explorers</span>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <div class="intro-copy">
+          <p class="eyebrow"><span aria-hidden="true">☀</span> LISTEN. WONDER. LEARN.</p>
+          <h1 id="page-title">Big sounds.<br>Little <span>discoveries.</span></h1>
+          <p class="intro-description">From a little <em>moo</em> to a big <em>vroom.</em><br>Tap, listen, and discover the world together.</p>
+          <div class="intro-tags"><span>👆 Little fingers welcome</span><span>🎧 Sound, then name</span></div>
+        </div>
+        <button id="featured" class="featured" aria-label="Play Cow">
+          <span class="sun" aria-hidden="true">✺</span>
+          <span class="cloud cloud-one" aria-hidden="true"></span>
+          <span class="cloud cloud-two" aria-hidden="true"></span>
+          <span class="featured-emoji" id="featured-emoji" aria-hidden="true">🐮</span>
+          <span class="featured-caption"><span class="mini-play" aria-hidden="true">▶</span><span id="featured-caption">What does a cow say?</span></span>
+          <span class="featured-spark" aria-hidden="true">✦</span>
+        </button>
+      </section>
+
+      <section class="sound-board" aria-labelledby="board-title">
+        <div class="board-heading">
+          <div><p class="eyebrow">A WORLD OF SOUNDS</p><h2 id="board-title">What shall we hear?</h2></div>
+          <p class="sound-count" id="sound-count">14 little discoveries</p>
+        </div>
+        <div class="board-toolbar">
+          <div class="filters" role="group" aria-label="Choose sounds">
+            <button type="button" class="filter active" data-category="all" aria-pressed="true">✨ All sounds</button>
+            <button type="button" class="filter" data-category="animals" aria-pressed="false">🐾 Animals</button>
+            <button type="button" class="filter" data-category="transport" aria-pressed="false">🚗 Transport</button>
+          </div>
+          <button type="button" id="auto-play" class="auto-button" aria-pressed="false"><span aria-hidden="true">▶</span> Play automatically</button>
+        </div>
+        <div class="player-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <p id="status" role="status" aria-live="polite">Pick a picture. A little discovery is waiting!</p>
+          <button id="stop" type="button" class="stop-button" hidden>■ Stop</button>
+        </div>
+        <p id="error" role="alert" hidden></p>
+        <div id="sound-grid" class="sound-grid"></div>
+        <noscript><p>Please enable JavaScript to play the sounds.</p></noscript>
+      </section>
+
+      <section class="grownup-panel" aria-label="Playback settings">
+        <div class="settings-intro"><span aria-hidden="true">⚙</span><div><h2>A little fine tuning</h2><p>Set the pace for your explorer.</p></div></div>
+        <label class="volume-label" for="volume">🔉 Volume <input id="volume" type="range" min="0.1" max="1" step="0.05" value="0.65"><output id="volume-value" for="volume">65%</output></label>
+        <label class="pace-label" for="pace">Tour pace <select id="pace"><option value="2500">Nice and slow</option><option value="1200">A little quicker</option><option value="4000">Time to copy</option></select></label>
+        <label class="shuffle-label"><input id="shuffle" type="checkbox"><span>Shuffle the tour</span></label>
+      </section>
+      <p class="parent-note">A grown up starts the adventure. Automatic play repeats until you press Stop.<br>Start with your device volume low. Device volume buttons work best on phones and tablets.</p>
+    </main>
+    <footer><span class="footer-brand">Small sounds. Big smiles. <span aria-hidden="true">☀</span></span><a href="credits.html">About & sound credits</a></footer>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+export const sounds = [
+  { id: "cow", name: "Cow", emoji: "🐮", category: "animals", sound: "Mooo!", color: "peach" },
+  { id: "dog", name: "Dog", emoji: "🐶", category: "animals", sound: "Woof woof!", color: "yellow" },
+  { id: "cat", name: "Cat", emoji: "🐱", category: "animals", sound: "Meow!", color: "lavender" },
+  { id: "sheep", name: "Sheep", emoji: "🐑", category: "animals", sound: "Baa baa!", color: "mint" },
+  { id: "pig", name: "Pig", emoji: "🐷", category: "animals", sound: "Oink oink!", color: "pink" },
+  { id: "frog", name: "Frog", emoji: "🐸", category: "animals", sound: "Ribbit!", color: "green" },
+  { id: "rooster", name: "Rooster", emoji: "🐓", category: "animals", sound: "Cock a doodle doo!", color: "yellow" },
+  { id: "hen", name: "Hen", emoji: "🐔", category: "animals", sound: "Cluck cluck!", color: "peach" },
+  { id: "car", name: "Car", emoji: "🚗", category: "transport", sound: "Beep beep!", color: "blue" },
+  { id: "train", name: "Train", emoji: "🚂", category: "transport", sound: "Chugga chugga!", color: "mint" },
+  { id: "plane", name: "Aeroplane", emoji: "✈️", category: "transport", sound: "Whooosh!", color: "lavender" },
+  { id: "helicopter", name: "Helicopter", emoji: "🚁", category: "transport", sound: "Whup whup!", color: "yellow" },
+  { id: "emergency", name: "Emergency vehicle", emoji: "🚑", category: "transport", sound: "Nee naw!", color: "pink" },
+  { id: "bicycle", name: "Bicycle", emoji: "🚲", category: "transport", sound: "Ring ring!", color: "green" },
+];

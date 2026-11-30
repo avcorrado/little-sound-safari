@@ -1,0 +1,126 @@
+[
+  {
+    "id": "dog",
+    "author": "nfrae",
+    "originalLicense": "CC0",
+    "source": "https://freesound.org/s/100032/",
+    "datasetFile": "1-100032-A-0.wav",
+    "download": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-100032-A-0.wav",
+    "changes": "Converted to mono MP3, volume matched, with gentle edge fades."
+  },
+  {
+    "id": "cat",
+    "author": "sazman",
+    "originalLicense": "CC BY",
+    "source": "https://freesound.org/s/34094/",
+    "datasetFile": "1-34094-A-5.wav",
+    "download": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-34094-A-5.wav",
+    "changes": "Converted to mono MP3, volume matched, with gentle edge fades."
+  },
+  {
+    "id": "cow",
+    "author": "acclivity",
+    "originalLicense": "CC BY NC",
+    "source": "https://freesound.org/s/16568/",
+    "datasetFile": "1-16568-A-3.wav",
+    "download": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-16568-A-3.wav",
+    "changes": "Converted to mono MP3, volume matched, with gentle edge fades."
+  },
+  {
+    "id": "sheep",
+    "author": "odilonmarcenaro",
+    "originalLicense": "CC0",
+    "source": "https://freesound.org/s/121951/",
+    "datasetFile": "1-121951-A-8.wav",
+    "download": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-121951-A-8.wav",
+    "changes": "Converted to mono MP3, volume matched, with gentle edge fades."
+  },
+  {
+    "id": "pig",
+    "author": "felix.blume",
+    "originalLicense": "CC0",
+    "source": "https://freesound.org/s/208757/",
+    "datasetFile": "1-208757-A-2.wav",
+    "download": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-208757-A-2.wav",
+    "changes": "Converted to mono MP3, volume matched, with gentle edge fades."
+  },
+  {
+    "id": "frog",
+    "author": "reinsamba",
+    "originalLicense": "CC BY",
+    "source": "https://freesound.org/s/15689/",
+    "datasetFile": "1-15689-A-4.wav",
+    "download": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-15689-A-4.wav",
+    "changes": "Converted to mono MP3, volume matched, with gentle edge fades."
+  },
+  {
+    "id": "rooster",
+    "author": "jimblodget",
+    "originalLicense": "CC BY",
+    "source": "https://freesound.org/s/26806/",
+    "datasetFile": "1-26806-A-1.wav",
+    "download": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-26806-A-1.wav",
+    "changes": "Converted to mono MP3, volume matched, with gentle edge fades."
+  },
+  {
+    "id": "hen",
+    "author": "acclivity",
+    "originalLicense": "CC BY NC",
+    "source": "https://freesound.org/s/18074/",
+    "datasetFile": "1-18074-A-6.wav",
+    "download": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-18074-A-6.wav",
+    "changes": "Converted to mono MP3, volume matched, with gentle edge fades."
+  },
+  {
+    "id": "car",
+    "author": "cognito perceptu",
+    "originalLicense": "CC0",
+    "source": "https://freesound.org/s/17124/",
+    "datasetFile": "1-17124-A-43.wav",
+    "download": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-17124-A-43.wav",
+    "changes": "Converted to mono MP3, volume matched, with gentle edge fades."
+  },
+  {
+    "id": "train",
+    "author": "Benboncan",
+    "originalLicense": "CC BY",
+    "source": "https://freesound.org/s/119125/",
+    "datasetFile": "1-119125-A-45.wav",
+    "download": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-119125-A-45.wav",
+    "changes": "Converted to mono MP3, volume matched, with gentle edge fades."
+  },
+  {
+    "id": "plane",
+    "author": "Bram",
+    "originalLicense": "CC BY",
+    "source": "https://freesound.org/s/11687/",
+    "datasetFile": "1-11687-A-47.wav",
+    "download": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-11687-A-47.wav",
+    "changes": "Converted to mono MP3, volume matched, with gentle edge fades."
+  },
+  {
+    "id": "helicopter",
+    "author": "senorstudy",
+    "originalLicense": "CC0",
+    "source": "https://freesound.org/s/172649/",
+    "datasetFile": "1-172649-A-40.wav",
+    "download": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-172649-A-40.wav",
+    "changes": "Converted to mono MP3, volume matched, with gentle edge fades."
+  },
+  {
+    "id": "emergency",
+    "author": "dobroide",
+    "originalLicense": "CC BY",
+    "source": "https://freesound.org/s/31482/",
+    "datasetFile": "1-31482-A-42.wav",
+    "download": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-31482-A-42.wav",
+    "changes": "Converted to mono MP3, volume matched, with gentle edge fades."
+  },
+  {
+    "id": "bicycle",
+    "author": "Little Sound Safari",
+    "originalLicense": "CC0",
+    "source": null,
+    "changes": "Original synthesised bicycle bell, released under CC0 1.0."
+  }
+]
