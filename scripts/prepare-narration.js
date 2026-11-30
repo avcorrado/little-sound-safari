@@ -14,8 +14,13 @@ const tts = new EdgeTTS({
   timeout: 20000,
 });
 const manifest = [];
-for (const item of sounds) {
-  const text = narrationText(item);
+const entries = [
+  ...sounds.map((item) => ({ id: item.id, text: narrationText(item) })),
+  { id: "question-animal", text: "What is this animal?" },
+  { id: "question-vehicle", text: "What is this vehicle?" },
+];
+for (const item of entries) {
+  const { text } = item;
   const target = new URL(`${item.id}.mp3`, directory);
   let existing = false;
   try {

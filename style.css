@@ -93,6 +93,8 @@ output { min-width: 30px; font-size: 10px; color: var(--muted); }
 .pace-label { display: flex; flex-direction: column; gap: 5px; }
 select { max-width: 150px; border: 1px solid #d5dacd; border-radius: 8px; background: #fffdf7; padding: 8px; color: #3c5745; min-height: 40px; font-size: 11px; }
 .shuffle-label { display: flex; gap: 7px; align-items: center; min-height: 44px; }
+.music-button { min-height: 44px; padding: 10px 12px; border: 1px solid #d5dacd; border-radius: 9px; background: #fffdf7; font-size: 11px; font-weight: 600; }
+.music-button[aria-pressed="true"] { background: #dcebdc; border-color: var(--green); color: #1d5e4b; }
 input[type="checkbox"] { accent-color: var(--green); width: 18px; height: 18px; }
 .parent-note { text-align: center; color: var(--muted); font-size: 10px; line-height: 1.8; margin: 20px 0 36px; }
 footer { border-top: 1px solid #e8e8dc; padding-top: 22px; padding-bottom: 28px; display: flex; justify-content: space-between; align-items: center; font-size: 11px; }

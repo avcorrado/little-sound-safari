@@ -1,4 +1,4 @@
-import { sounds, narrationText } from "./data.js";
+import { sounds, narrationText, questionText } from "./data.js";
 import { SoundPlayer, wait } from "./player.js";
 
 const grid = document.querySelector("#sound-grid");
@@ -10,9 +10,60 @@ let category = "all";
 let session;
 let automatic = false;
 let selected = null;
+const musicButton = document.querySelector("#music");
+const music = new Audio("audio/music.mp3");
+music.loop = true;
+music.preload = "none";
+let musicEnabled = false;
+let musicGeneration = 0;
 
 const player = new SoundPlayer((stage, item, repeat, total) => {
-  status.textContent = stage === "sound" ? `Listen to the ${item.name.toLowerCase()}! ${item.sound} (${repeat} of ${total})` : narrationText(item);
+  if (stage === "question") status.textContent = questionText(item);
+  else if (stage === "sound") status.textContent = `Listen carefully! ${item.sound} (${repeat} of ${total})`;
+  else status.textContent = narrationText(item);
+});
+
+function updateMusicLevel() {
+  music.volume = Number(document.querySelector("#volume").value) * (selected ? 0.25 : 0.55);
+}
+
+function stopMusic() {
+  musicGeneration++;
+  musicEnabled = false;
+  music.pause();
+  music.currentTime = 0;
+  musicButton.setAttribute("aria-pressed", "false");
+  musicButton.textContent = "🎵 Background music: off";
+  if (!session) stopButton.hidden = true;
+}
+
+function musicError(cause) {
+  stopMusic();
+  error.textContent = "The background music could not play. Tap the music button to try again.";
+  error.hidden = false;
+  console.error("Background music failed:", cause);
+}
+
+musicButton.addEventListener("click", async () => {
+  if (musicEnabled) {
+    stopMusic();
+    return;
+  }
+  const generation = ++musicGeneration;
+  musicEnabled = true;
+  musicButton.setAttribute("aria-pressed", "true");
+  musicButton.textContent = "🎶 Background music: on";
+  stopButton.hidden = false;
+  error.hidden = true;
+  updateMusicLevel();
+  try {
+    await music.play();
+  } catch (cause) {
+    if (generation === musicGeneration) musicError(cause);
+  }
+});
+music.addEventListener("error", (event) => {
+  if (musicEnabled) musicError(event);
 });
 
 function visibleSounds() {
@@ -42,6 +93,7 @@ function highlight(item) {
     card.setAttribute("aria-pressed", String(active));
   }
   document.body.classList.toggle("is-playing", Boolean(item));
+  updateMusicLevel();
   if (!item) return;
   document.querySelector("#featured-emoji").textContent = item.emoji;
   document.querySelector("#featured-caption").textContent = `Hello, ${item.name.toLowerCase()}!`;
@@ -55,9 +107,14 @@ function stop(message = "Pick a picture. A little discovery is waiting!") {
   automatic = false;
   autoButton.innerHTML = '<span aria-hidden="true">▶</span> Play automatically';
   autoButton.setAttribute("aria-pressed", "false");
-  stopButton.hidden = true;
+  stopButton.hidden = !musicEnabled;
   highlight(null);
   status.textContent = message;
+}
+
+function quiet(message) {
+  stopMusic();
+  stop(message);
 }
 
 function nextItem(current) {
@@ -81,7 +138,7 @@ async function start(item, tour) {
   try {
     do {
       highlight(item);
-      await player.play(item, Number(document.querySelector("#repeats").value));
+      await player.play(item);
       if (controller.signal.aborted) return;
       if (!tour) {
         stop(`${narrationText(item)} What shall we hear next?`);
@@ -93,7 +150,7 @@ async function start(item, tour) {
     } while (!controller.signal.aborted);
   } catch (cause) {
     if (controller.signal.aborted) return;
-    stop("Let's try that again.");
+    quiet("Let's try that again.");
     error.textContent = cause.message;
     error.hidden = false;
     console.error("Sound playback failed:", cause);
@@ -120,10 +177,10 @@ for (const filter of document.querySelectorAll(".filter")) {
 }
 
 autoButton.addEventListener("click", () => {
-  if (automatic) stop("Tour stopped. Tap a picture to explore.");
+  if (automatic) quiet("Tour stopped. Tap a picture to explore.");
   else start(visibleSounds()[0], true);
 });
-stopButton.addEventListener("click", () => stop("All quiet. Tap a picture when you're ready."));
+stopButton.addEventListener("click", () => quiet("All quiet. Tap a picture when you're ready."));
 document.querySelector("#featured").addEventListener("click", () => {
   const name = document.querySelector("#featured").getAttribute("aria-label");
   start(selected || visibleSounds().find((item) => `Play ${item.name}` === name) || visibleSounds()[0], false);
@@ -131,13 +188,14 @@ document.querySelector("#featured").addEventListener("click", () => {
 document.querySelector("#volume").addEventListener("input", (event) => {
   const volume = Number(event.target.value);
   player.setVolume(volume);
+  updateMusicLevel();
   document.querySelector("#volume-value").textContent = `${Math.round(volume * 100)}%`;
 });
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") stop("All quiet. Tap a picture when you're ready.");
+  if (event.key === "Escape") quiet("All quiet. Tap a picture when you're ready.");
 });
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden) stop("Welcome back! Tap a picture to start again.");
+  if (document.hidden) quiet("Welcome back! Tap a picture to start again.");
 });
-window.addEventListener("pagehide", () => stop());
+window.addEventListener("pagehide", () => quiet());
 renderCards();

@@ -37,16 +37,20 @@ export class SoundPlayer {
     this.audio.removeAttribute("src");
   }
 
-  async play(item, repeats = 3) {
+  async play(item) {
     this.stop();
     const controller = new AbortController();
     this.controller = controller;
     const { signal } = controller;
     try {
-      for (let repeat = 1; repeat <= repeats; repeat++) {
-        this.onStage("sound", item, repeat, repeats);
+      this.onStage("question", item);
+      const question = item.category === "animals" ? "animal" : "vehicle";
+      await this.playClip(`audio/narration/question-${question}.mp3`, signal);
+      await wait(350, signal);
+      for (let repeat = 1; repeat <= 2; repeat++) {
+        this.onStage("sound", item, repeat, 2);
         await this.playClip(`audio/${item.id}.mp3`, signal);
-        if (repeat < repeats) await wait(400, signal);
+        if (repeat < 2) await wait(400, signal);
       }
       await wait(300, signal);
       this.onStage("name", item);

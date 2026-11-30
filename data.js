@@ -33,3 +33,7 @@ export function narrationText(item) {
   const name = item.name.toLowerCase();
   return `It's ${/^[aeiou]/.test(name) ? "an" : "a"} ${name}!`;
 }
+
+export function questionText(item) {
+  return item.category === "animals" ? "What is this animal?" : "What is this vehicle?";
+}

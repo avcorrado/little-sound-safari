@@ -2,6 +2,7 @@
 
 import json
 import math
+from array import array
 from pathlib import Path
 import struct
 import subprocess
@@ -14,7 +15,6 @@ ROOT = Path(__file__).resolve().parents[1]
 AUDIO = ROOT / "audio"
 RECORDINGS = [
     ("dog", "1-100032-A-0", "nfrae", "100032", "CC0"),
-    ("cat", "1-34094-A-5", "sazman", "34094", "CC BY"),
     ("cow", "1-16568-A-3", "acclivity", "16568", "CC BY NC"),
     ("sheep", "1-121951-A-8", "odilonmarcenaro", "121951", "CC0"),
     ("pig", "1-208757-A-2", "felix.blume", "208757", "CC0"),
@@ -33,6 +33,8 @@ RECORDINGS = [
     ("truck", "1-18527-A-44", "Corsica_S", "18527", "CC BY"),
 ]
 COMMONS = [
+    ("cat", "Meow of a Siamese cat - freemaster2.wav", "8/81/Meow_of_a_Siamese_cat_-_freemaster2.wav",
+     "freemaster2", "CC0"),
     ("horse", "Wiehern.ogg", "d/db/Wiehern.ogg", "Hü", "Public domain"),
     ("elephant", "Elephant voice - trumpeting.ogg", "4/40/Elephant_voice_-_trumpeting.ogg", "தகவலுழவன்", "CC0"),
     ("lion", "Lion sound effect.wav", "0/0c/Lion_sound_effect.wav", "Zagzav12", "CC0"),
@@ -58,14 +60,32 @@ def download(url, target):
 
 
 def convert(source, target):
+    preview = subprocess.run([
+        "ffmpeg", "-hide_banner", "-loglevel", "error", "-i", str(source),
+        "-f", "f32le", "-ac", "1", "-ar", "8000", "-",
+    ], check=True, capture_output=True).stdout
+    samples = array("f")
+    samples.frombytes(preview)
+    window = min(20000, len(samples))
+    if not window:
+        raise ValueError(f"No audio in {source}")
+    energy = sum(value * value for value in samples[:window])
+    best_energy, best_start = energy, 0
+    # Select a prominent event rather than exporting quiet background at the start.
+    for offset in range(1, len(samples) - window + 1):
+        energy += samples[offset + window - 1] ** 2 - samples[offset - 1] ** 2
+        if energy > best_energy:
+            best_energy, best_start = energy, offset
+    start = max(0, best_start / 8000 - 0.08)
     subprocess.run([
         "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
-        "-i", str(source), "-af",
+        "-ss", str(start), "-i", str(source), "-af",
         "silenceremove=start_periods=1:start_duration=0.03:start_threshold=-38dB,"
-        "atrim=duration=2.5,loudnorm=I=-20:TP=-3:LRA=7,"
+        "atrim=duration=2.5,highpass=f=35,bass=g=1.5:f=180,"
+        "loudnorm=I=-20:TP=-3:LRA=7,"
         "afade=t=in:d=0.04,afade=t=out:st=2.3:d=0.2",
-        "-ac", "1", "-ar", "44100", "-codec:a", "libmp3lame",
-        "-b:a", "96k", "-map_metadata", "-1", str(target),
+        "-ar", "44100", "-codec:a", "libmp3lame",
+        "-b:a", "192k", "-map_metadata", "-1", str(target),
     ], check=True)
 
 
@@ -83,7 +103,7 @@ def main():
                 "id": name, "author": author, "originalLicense": license_name,
                 "source": f"https://freesound.org/s/{source_id}/",
                 "datasetFile": f"{recording}.wav", "download": url,
-                "changes": "Short excerpt, opening silence trimmed, converted to mono MP3, volume matched, with gentle edge fades.",
+                "changes": "Prominent short excerpt, opening silence trimmed, gentle low frequency warmth, volume matched, gentle edge fades, 192 kbps MP3 preserving source channels.",
             })
             print(f"Prepared {name}", flush=True)
 
@@ -96,7 +116,7 @@ def main():
                 "id": name, "author": author, "originalLicense": license_name,
                 "source": f"https://commons.wikimedia.org/wiki/File:{quote(title)}",
                 "download": url,
-                "changes": "Short excerpt, opening silence trimmed, converted to mono MP3, volume matched, with gentle edge fades. ShareAlike excerpts retain their original licence.",
+                "changes": "Prominent short excerpt, opening silence trimmed, gentle low frequency warmth, volume matched, gentle edge fades, 192 kbps MP3 preserving source channels. ShareAlike excerpts retain their original licence.",
             })
             print(f"Prepared {name}", flush=True)
 

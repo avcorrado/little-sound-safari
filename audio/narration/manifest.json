@@ -138,5 +138,15 @@
     "id": "ship",
     "text": "It's a ship!",
     "voice": "en-GB-SoniaNeural"
+  },
+  {
+    "id": "question-animal",
+    "text": "What is this animal?",
+    "voice": "en-GB-SoniaNeural"
+  },
+  {
+    "id": "question-vehicle",
+    "text": "What is this vehicle?",
+    "voice": "en-GB-SoniaNeural"
   }
 ]

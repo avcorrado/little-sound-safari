@@ -1,31 +1,39 @@
 import { test, expect } from "@playwright/test";
 
-async function fakePlayback(page, { failSound = false, failNarration = false } = {}) {
-  await page.addInitScript(({ failSound, failNarration }) => {
+async function fakePlayback(page, { failSound = false, failNarration = false, failMusic = false } = {}) {
+  await page.addInitScript(({ failSound, failNarration, failMusic }) => {
     window.playbackEvents = [];
     class FakeAudio extends EventTarget {
+      constructor(source = "") { super(); this.src = source; }
       play() {
-        const type = this.src.includes("/narration/") ? "narration" : "sound";
+        const type = this.loop ? "music" : this.src.includes("question-") ? "question" : this.src.includes("/narration/") ? "narration" : "sound";
         window.playbackEvents.push({ type, src: this.src, volume: this.volume });
-        if ((type === "sound" && failSound) || (type === "narration" && failNarration)) {
+        if ((type === "sound" && failSound) || (type === "narration" && failNarration) || (type === "music" && failMusic)) {
           return Promise.reject(new Error("Audio blocked"));
         }
+        this.active = true;
+        if (this.loop) return Promise.resolve();
         this.timer = setTimeout(() => {
+          this.active = false;
           window.playbackEvents.push({ type: `${type}-ended`, src: this.src });
           this.dispatchEvent(new Event("ended"));
         }, 60);
         return Promise.resolve();
       }
-      pause() { clearTimeout(this.timer); }
+      pause() {
+        clearTimeout(this.timer);
+        if (this.loop && this.active) window.playbackEvents.push({ type: "music-stopped" });
+        this.active = false;
+      }
       removeAttribute() { this.src = ""; }
     }
     window.Audio = FakeAudio;
     // Recorded narration must work even when the device has no speech engine.
     Object.defineProperty(window, "speechSynthesis", { value: undefined });
-  }, { failSound, failNarration });
+  }, { failSound, failNarration, failMusic });
 }
 
-test("starts quietly, filters categories, and repeats sound three times before narration", async ({ page }) => {
+test("starts quietly and plays a question, two sounds, then the answer", async ({ page }) => {
   await fakePlayback(page);
   await page.goto("/");
   await expect(page.locator(".sound-card")).toHaveCount(28);
@@ -36,33 +44,36 @@ test("starts quietly, filters categories, and repeats sound three times before n
   await expect(page.locator("#status")).toContainText("It's a dog! What shall we hear next?");
   const events = await page.evaluate(() => window.playbackEvents);
   expect(events.map((event) => event.type)).toEqual([
-    "sound", "sound-ended", "sound", "sound-ended", "sound", "sound-ended", "narration", "narration-ended",
+    "question", "question-ended", "sound", "sound-ended", "sound", "sound-ended", "narration", "narration-ended",
   ]);
+  expect(events[0].src).toBe("audio/narration/question-animal.mp3");
   expect(events[6].src).toBe("audio/narration/dog.mp3");
   await page.getByRole("button", { name: "🚗 Transport", exact: true }).click();
   await expect(page.locator(".sound-card")).toHaveCount(10);
   await expect(page.locator("#featured")).toHaveAttribute("aria-label", "Play Car");
 });
 
-test("two repeats can be selected and vowel names use an", async ({ page }) => {
+test("vowel names use an and transport has its own opening question", async ({ page }) => {
   await fakePlayback(page);
   await page.goto("/");
-  await page.selectOption("#repeats", "2");
   await page.locator('.sound-card[data-id="elephant"]').click();
   await expect(page.locator("#status")).toContainText("It's an elephant! What shall we hear next?");
   const events = await page.evaluate(() => window.playbackEvents);
   expect(events.filter((event) => event.type === "sound")).toHaveLength(2);
   expect(events.filter((event) => event.type === "narration")).toHaveLength(1);
+  await page.evaluate(() => { window.playbackEvents = []; });
+  await page.locator('.sound-card[data-id="plane"]').click();
+  await expect(page.locator("#status")).toContainText("It's an aeroplane! What shall we hear next?");
+  expect(await page.evaluate(() => window.playbackEvents[0].src)).toBe("audio/narration/question-vehicle.mp3");
 });
 
 test("tour loops only the selected category and stops without queued sounds", async ({ page }) => {
   await fakePlayback(page);
   await page.goto("/");
   await page.getByRole("button", { name: "🚗 Transport", exact: true }).click();
-  await page.selectOption("#repeats", "2");
   await page.locator("#pace option:checked").evaluate((option) => { option.value = "5"; });
   await page.locator("#auto-play").click();
-  await expect.poll(async () => page.evaluate(() => window.playbackEvents.filter((event) => event.type === "narration").length), { timeout: 20000 }).toBeGreaterThanOrEqual(11);
+  await expect.poll(async () => page.evaluate(() => window.playbackEvents.filter((event) => event.type === "narration").length), { timeout: 25000 }).toBeGreaterThanOrEqual(11);
   await page.locator("#auto-play").click();
   const events = await page.evaluate(() => window.playbackEvents);
   const files = events.filter((event) => event.type === "narration").map((event) => event.src.split("/").pop());
@@ -95,7 +106,6 @@ test("volume reaches recordings and narration, and shuffle does not immediately 
   await page.goto("/");
   await page.locator("#volume").fill("0.3");
   await page.locator("#shuffle").check();
-  await page.selectOption("#repeats", "2");
   await page.locator("#pace option:checked").evaluate((option) => { option.value = "5"; });
   await page.locator("#auto-play").click();
   await expect.poll(async () => page.evaluate(() => window.playbackEvents.filter((event) => event.type === "narration").length), { timeout: 10000 }).toBeGreaterThanOrEqual(3);
@@ -125,6 +135,46 @@ test("hiding the page cancels playback and never resumes it automatically", asyn
   expect(await page.evaluate(() => window.playbackEvents)).toEqual(events);
 });
 
+test("music is optional, stays quiet under the game, and Stop silences everything", async ({ page }) => {
+  await fakePlayback(page);
+  await page.goto("/");
+  await expect(page.locator("#music")).toHaveAttribute("aria-pressed", "false");
+  await page.locator("#music").click();
+  await expect(page.locator("#music")).toHaveAttribute("aria-pressed", "true");
+  await page.locator('.sound-card[data-id="cow"]').click();
+  await expect(page.locator("#status")).toContainText("It's a cow! What shall we hear next?");
+  await expect(page.locator("#music")).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#stop")).toBeVisible();
+  const music = await page.evaluate(() => window.playbackEvents.find((event) => event.type === "music"));
+  expect(music.volume).toBeLessThan(0.65);
+  await page.locator("#stop").click();
+  await expect(page.locator("#music")).toHaveAttribute("aria-pressed", "false");
+  expect(await page.evaluate(() => window.playbackEvents.at(-1).type)).toBe("music-stopped");
+  await expect(page.locator("#stop")).toBeHidden();
+});
+
+test("music can be toggled off and is also stopped when the page is hidden", async ({ page }) => {
+  await fakePlayback(page);
+  await page.goto("/");
+  await page.locator("#music").click();
+  await page.locator("#music").click();
+  await expect(page.locator("#music")).toHaveAttribute("aria-pressed", "false");
+  await page.locator("#music").click();
+  await page.evaluate(() => {
+    Object.defineProperty(document, "hidden", { configurable: true, value: true });
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
+  await expect(page.locator("#music")).toHaveAttribute("aria-pressed", "false");
+});
+
+test("music loading failures are shown explicitly", async ({ page }) => {
+  await fakePlayback(page, { failMusic: true });
+  await page.goto("/");
+  await page.locator("#music").click();
+  await expect(page.getByRole("alert")).toContainText("background music could not play");
+  await expect(page.locator("#music")).toHaveAttribute("aria-pressed", "false");
+});
+
 for (const options of [{ failSound: true }, { failNarration: true }]) {
   test(`playback failures are visible and stop the tour ${JSON.stringify(options)}`, async ({ page }) => {
     await fakePlayback(page, options);
@@ -143,28 +193,36 @@ test("all shipped sounds and voice phrases decode and every sound is attributed"
     const manifest = await (await fetch("/audio/narration/manifest.json")).json();
     const context = new AudioContext();
     try {
-      const clips = await Promise.all(sounds.flatMap((sound) => ["", "narration/"].map(async (folder) => {
-        const response = await fetch(`audio/${folder}${sound.id}.mp3`);
-        if (!response.ok) throw new Error(`Missing ${folder}${sound.id}`);
+      const files = [
+        ...sounds.flatMap((sound) => ["", "narration/"].map((folder) => `${folder}${sound.id}`)),
+        "narration/question-animal", "narration/question-vehicle", "music",
+      ];
+      const clips = await Promise.all(files.map(async (id) => {
+        const response = await fetch(`audio/${id}.mp3`);
+        if (!response.ok) throw new Error(`Missing ${id}`);
         const audio = await context.decodeAudioData(await response.arrayBuffer());
         const samples = audio.getChannelData(0);
-        return { id: sound.id, narration: Boolean(folder), duration: audio.duration, peak: samples.reduce((max, value) => Math.max(max, Math.abs(value)), 0) };
-      })));
+        return { id, duration: audio.duration, peak: samples.reduce((max, value) => Math.max(max, Math.abs(value)), 0) };
+      }));
       return {
         clips,
         phrasesMatch: sounds.every((sound) => manifest.find((entry) => entry.id === sound.id)?.text === narrationText(sound)),
         vowelPhrases: sounds.filter((sound) => ["owl", "elephant", "plane", "emergency"].includes(sound.id)).map(narrationText),
+        questions: manifest.filter((entry) => entry.id.startsWith("question-")).map((entry) => entry.text),
+        sourceManifest: await (await fetch("/audio/sources.json")).json(),
       };
     } finally { await context.close(); }
   });
-  expect(result.clips).toHaveLength(56);
+  expect(result.clips).toHaveLength(59);
   expect(result.phrasesMatch).toBe(true);
   expect(result.vowelPhrases).toEqual(["It's an elephant!", "It's an owl!", "It's an aeroplane!", "It's an emergency vehicle!"]);
+  expect(result.questions).toEqual(["What is this animal?", "What is this vehicle?"]);
+  expect(result.sourceManifest.find((entry) => entry.id === "cat").author).toBe("freemaster2");
   for (const clip of result.clips) {
     expect(clip.duration, clip.id).toBeGreaterThan(0.25);
-    expect(clip.duration, clip.id).toBeLessThan(5);
+    expect(clip.duration, clip.id).toBeLessThan(clip.id === "music" ? 25 : 5);
     expect(clip.peak, clip.id).toBeGreaterThan(0.01);
-    expect(clip.peak, clip.id).toBeLessThanOrEqual(1);
+    expect(clip.peak, clip.id).toBeLessThan(clip.id === "music" ? 0.25 : 0.95);
   }
   await page.goto("/credits.html");
   await expect(page.locator("tbody tr")).toHaveCount(28);
