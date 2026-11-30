@@ -1,0 +1,142 @@
+[
+  {
+    "id": "cow",
+    "text": "It's a cow!",
+    "voice": "en-GB-SoniaNeural"
+  },
+  {
+    "id": "dog",
+    "text": "It's a dog!",
+    "voice": "en-GB-SoniaNeural"
+  },
+  {
+    "id": "cat",
+    "text": "It's a cat!",
+    "voice": "en-GB-SoniaNeural"
+  },
+  {
+    "id": "sheep",
+    "text": "It's a sheep!",
+    "voice": "en-GB-SoniaNeural"
+  },
+  {
+    "id": "pig",
+    "text": "It's a pig!",
+    "voice": "en-GB-SoniaNeural"
+  },
+  {
+    "id": "frog",
+    "text": "It's a frog!",
+    "voice": "en-GB-SoniaNeural"
+  },
+  {
+    "id": "rooster",
+    "text": "It's a rooster!",
+    "voice": "en-GB-SoniaNeural"
+  },
+  {
+    "id": "hen",
+    "text": "It's a hen!",
+    "voice": "en-GB-SoniaNeural"
+  },
+  {
+    "id": "duck",
+    "text": "It's a duck!",
+    "voice": "en-GB-SoniaNeural"
+  },
+  {
+    "id": "horse",
+    "text": "It's a horse!",
+    "voice": "en-GB-SoniaNeural"
+  },
+  {
+    "id": "lion",
+    "text": "It's a lion!",
+    "voice": "en-GB-SoniaNeural"
+  },
+  {
+    "id": "elephant",
+    "text": "It's an elephant!",
+    "voice": "en-GB-SoniaNeural"
+  },
+  {
+    "id": "donkey",
+    "text": "It's a donkey!",
+    "voice": "en-GB-SoniaNeural"
+  },
+  {
+    "id": "owl",
+    "text": "It's an owl!",
+    "voice": "en-GB-SoniaNeural"
+  },
+  {
+    "id": "bird",
+    "text": "It's a bird!",
+    "voice": "en-GB-SoniaNeural"
+  },
+  {
+    "id": "crow",
+    "text": "It's a crow!",
+    "voice": "en-GB-SoniaNeural"
+  },
+  {
+    "id": "bee",
+    "text": "It's a bee!",
+    "voice": "en-GB-SoniaNeural"
+  },
+  {
+    "id": "cricket",
+    "text": "It's a cricket!",
+    "voice": "en-GB-SoniaNeural"
+  },
+  {
+    "id": "car",
+    "text": "It's a car!",
+    "voice": "en-GB-SoniaNeural"
+  },
+  {
+    "id": "train",
+    "text": "It's a train!",
+    "voice": "en-GB-SoniaNeural"
+  },
+  {
+    "id": "plane",
+    "text": "It's an aeroplane!",
+    "voice": "en-GB-SoniaNeural"
+  },
+  {
+    "id": "helicopter",
+    "text": "It's a helicopter!",
+    "voice": "en-GB-SoniaNeural"
+  },
+  {
+    "id": "emergency",
+    "text": "It's an emergency vehicle!",
+    "voice": "en-GB-SoniaNeural"
+  },
+  {
+    "id": "bicycle",
+    "text": "It's a bicycle!",
+    "voice": "en-GB-SoniaNeural"
+  },
+  {
+    "id": "motorbike",
+    "text": "It's a motorbike!",
+    "voice": "en-GB-SoniaNeural"
+  },
+  {
+    "id": "truck",
+    "text": "It's a truck!",
+    "voice": "en-GB-SoniaNeural"
+  },
+  {
+    "id": "bus",
+    "text": "It's a bus!",
+    "voice": "en-GB-SoniaNeural"
+  },
+  {
+    "id": "ship",
+    "text": "It's a ship!",
+    "voice": "en-GB-SoniaNeural"
+  }
+]

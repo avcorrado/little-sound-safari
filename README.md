@@ -1,15 +1,17 @@
 # Little Sound Safari
 
-A free sound board for little explorers, with 8 animals and 6 vehicles.
+A free sound board for little explorers, with 18 animals and 10 vehicles.
 
-Tap a picture to hear its recording followed by its spoken English name.
+Tap a picture to hear a short sound three times, followed by warm recorded
+narration such as "It's a cow!" or "It's an elephant!" Choose two or three
+sound repeats in the settings.
 Choose Animals, Transport, or All sounds. Automatic play repeats the chosen
 category, with optional shuffle and three paces. Stop at any time using either
 Stop button or Escape. Changing categories or hiding the page stops playback.
 
 No accounts, adverts, analytics, microphone access, or runtime dependencies.
-Recordings are included locally. Names use the browser's speech synthesis,
-which needs an available English voice. Some device voices require a network.
+Sound effects and neural voice recordings are included locally. No device
+speech engine, voice download, or external speech service is needed to play.
 On iOS, use device volume buttons if the browser ignores the volume slider.
 Automatic play must be started by tapping the button.
 
@@ -29,12 +31,15 @@ npx playwright install chromium
 npm test
 ```
 
-Tests cover sound before speech, category filtering, automatic category loops,
-shuffle, cancellation, failures, volume, mobile layout, and real asset decoding.
+Tests cover repeated sounds before narration, full phrases and articles,
+category filtering, automatic category loops, shuffle, cancellation, failures,
+volume, mobile layout, and decoding all sound and narration assets.
 Set `PLAYWRIGHT_CHANNEL=chrome` to use an installed Google Chrome instead of
 downloading Chromium.
 
 ## GitHub Pages
+
+Live site: https://avcorrado.github.io/little-sound-safari/
 
 Publish the `main` branch at `/` through GitHub Pages. All application paths
 are relative, so the site works at a repository Pages URL.
@@ -44,11 +49,23 @@ are relative, so the site works at a repository Pages URL.
 The application code is MIT licensed. Audio has separate Creative Commons
 terms and is intended for noncommercial use. See [the credits](credits.html)
 and [the source manifest](audio/sources.json) for creator attribution, links,
-licences, and processing details. Thirteen real recordings come from
-[ESC 50](https://github.com/karolpiczak/ESC-50); the bicycle bell is original.
+licences, and processing details. Real recordings come from
+[ESC 50](https://github.com/karolpiczak/ESC-50) and Wikimedia Commons.
+ShareAlike excerpts retain their respective licences. The bicycle bell is original.
 
 To reproduce the included audio, install Python 3 and FFmpeg, then run:
 
 ```sh
 python3 scripts/prepare-audio.py
 ```
+
+Narration uses Microsoft's Sonia Neural British English voice, generated once
+and served as static MP3s. To regenerate missing voice clips:
+
+```sh
+npm ci
+node scripts/prepare-narration.js
+```
+
+Generation needs access to the speech service. The script spaces requests and
+backs off if the service is busy. Playback never contacts that service.

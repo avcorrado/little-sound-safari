@@ -6,7 +6,7 @@
     "source": "https://freesound.org/s/100032/",
     "datasetFile": "1-100032-A-0.wav",
     "download": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-100032-A-0.wav",
-    "changes": "Converted to mono MP3, volume matched, with gentle edge fades."
+    "changes": "Short excerpt, opening silence trimmed, converted to mono MP3, volume matched, with gentle edge fades."
   },
   {
     "id": "cat",
@@ -15,7 +15,7 @@
     "source": "https://freesound.org/s/34094/",
     "datasetFile": "1-34094-A-5.wav",
     "download": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-34094-A-5.wav",
-    "changes": "Converted to mono MP3, volume matched, with gentle edge fades."
+    "changes": "Short excerpt, opening silence trimmed, converted to mono MP3, volume matched, with gentle edge fades."
   },
   {
     "id": "cow",
@@ -24,7 +24,7 @@
     "source": "https://freesound.org/s/16568/",
     "datasetFile": "1-16568-A-3.wav",
     "download": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-16568-A-3.wav",
-    "changes": "Converted to mono MP3, volume matched, with gentle edge fades."
+    "changes": "Short excerpt, opening silence trimmed, converted to mono MP3, volume matched, with gentle edge fades."
   },
   {
     "id": "sheep",
@@ -33,7 +33,7 @@
     "source": "https://freesound.org/s/121951/",
     "datasetFile": "1-121951-A-8.wav",
     "download": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-121951-A-8.wav",
-    "changes": "Converted to mono MP3, volume matched, with gentle edge fades."
+    "changes": "Short excerpt, opening silence trimmed, converted to mono MP3, volume matched, with gentle edge fades."
   },
   {
     "id": "pig",
@@ -42,7 +42,7 @@
     "source": "https://freesound.org/s/208757/",
     "datasetFile": "1-208757-A-2.wav",
     "download": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-208757-A-2.wav",
-    "changes": "Converted to mono MP3, volume matched, with gentle edge fades."
+    "changes": "Short excerpt, opening silence trimmed, converted to mono MP3, volume matched, with gentle edge fades."
   },
   {
     "id": "frog",
@@ -51,7 +51,7 @@
     "source": "https://freesound.org/s/15689/",
     "datasetFile": "1-15689-A-4.wav",
     "download": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-15689-A-4.wav",
-    "changes": "Converted to mono MP3, volume matched, with gentle edge fades."
+    "changes": "Short excerpt, opening silence trimmed, converted to mono MP3, volume matched, with gentle edge fades."
   },
   {
     "id": "rooster",
@@ -60,7 +60,7 @@
     "source": "https://freesound.org/s/26806/",
     "datasetFile": "1-26806-A-1.wav",
     "download": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-26806-A-1.wav",
-    "changes": "Converted to mono MP3, volume matched, with gentle edge fades."
+    "changes": "Short excerpt, opening silence trimmed, converted to mono MP3, volume matched, with gentle edge fades."
   },
   {
     "id": "hen",
@@ -69,7 +69,7 @@
     "source": "https://freesound.org/s/18074/",
     "datasetFile": "1-18074-A-6.wav",
     "download": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-18074-A-6.wav",
-    "changes": "Converted to mono MP3, volume matched, with gentle edge fades."
+    "changes": "Short excerpt, opening silence trimmed, converted to mono MP3, volume matched, with gentle edge fades."
   },
   {
     "id": "car",
@@ -78,7 +78,7 @@
     "source": "https://freesound.org/s/17124/",
     "datasetFile": "1-17124-A-43.wav",
     "download": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-17124-A-43.wav",
-    "changes": "Converted to mono MP3, volume matched, with gentle edge fades."
+    "changes": "Short excerpt, opening silence trimmed, converted to mono MP3, volume matched, with gentle edge fades."
   },
   {
     "id": "train",
@@ -87,7 +87,7 @@
     "source": "https://freesound.org/s/119125/",
     "datasetFile": "1-119125-A-45.wav",
     "download": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-119125-A-45.wav",
-    "changes": "Converted to mono MP3, volume matched, with gentle edge fades."
+    "changes": "Short excerpt, opening silence trimmed, converted to mono MP3, volume matched, with gentle edge fades."
   },
   {
     "id": "plane",
@@ -96,7 +96,7 @@
     "source": "https://freesound.org/s/11687/",
     "datasetFile": "1-11687-A-47.wav",
     "download": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-11687-A-47.wav",
-    "changes": "Converted to mono MP3, volume matched, with gentle edge fades."
+    "changes": "Short excerpt, opening silence trimmed, converted to mono MP3, volume matched, with gentle edge fades."
   },
   {
     "id": "helicopter",
@@ -105,7 +105,7 @@
     "source": "https://freesound.org/s/172649/",
     "datasetFile": "1-172649-A-40.wav",
     "download": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-172649-A-40.wav",
-    "changes": "Converted to mono MP3, volume matched, with gentle edge fades."
+    "changes": "Short excerpt, opening silence trimmed, converted to mono MP3, volume matched, with gentle edge fades."
   },
   {
     "id": "emergency",
@@ -114,7 +114,124 @@
     "source": "https://freesound.org/s/31482/",
     "datasetFile": "1-31482-A-42.wav",
     "download": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-31482-A-42.wav",
-    "changes": "Converted to mono MP3, volume matched, with gentle edge fades."
+    "changes": "Short excerpt, opening silence trimmed, converted to mono MP3, volume matched, with gentle edge fades."
+  },
+  {
+    "id": "bird",
+    "author": "soundbytez",
+    "originalLicense": "CC BY",
+    "source": "https://freesound.org/s/100038/",
+    "datasetFile": "1-100038-A-14.wav",
+    "download": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-100038-A-14.wav",
+    "changes": "Short excerpt, opening silence trimmed, converted to mono MP3, volume matched, with gentle edge fades."
+  },
+  {
+    "id": "crow",
+    "author": "Q.K.",
+    "originalLicense": "CC0",
+    "source": "https://freesound.org/s/56233/",
+    "datasetFile": "1-56233-A-9.wav",
+    "download": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-56233-A-9.wav",
+    "changes": "Short excerpt, opening silence trimmed, converted to mono MP3, volume matched, with gentle edge fades."
+  },
+  {
+    "id": "bee",
+    "author": "J.Zazvurek",
+    "originalLicense": "CC BY",
+    "source": "https://freesound.org/s/73585/",
+    "datasetFile": "1-73585-A-7.wav",
+    "download": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-73585-A-7.wav",
+    "changes": "Short excerpt, opening silence trimmed, converted to mono MP3, volume matched, with gentle edge fades."
+  },
+  {
+    "id": "cricket",
+    "author": "J - Luc",
+    "originalLicense": "CC BY",
+    "source": "https://freesound.org/s/57316/",
+    "datasetFile": "1-57316-A-13.wav",
+    "download": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-57316-A-13.wav",
+    "changes": "Short excerpt, opening silence trimmed, converted to mono MP3, volume matched, with gentle edge fades."
+  },
+  {
+    "id": "truck",
+    "author": "Corsica_S",
+    "originalLicense": "CC BY",
+    "source": "https://freesound.org/s/18527/",
+    "datasetFile": "1-18527-A-44.wav",
+    "download": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-18527-A-44.wav",
+    "changes": "Short excerpt, opening silence trimmed, converted to mono MP3, volume matched, with gentle edge fades."
+  },
+  {
+    "id": "horse",
+    "author": "H\u00fc",
+    "originalLicense": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Wiehern.ogg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/d/db/Wiehern.ogg",
+    "changes": "Short excerpt, opening silence trimmed, converted to mono MP3, volume matched, with gentle edge fades. ShareAlike excerpts retain their original licence."
+  },
+  {
+    "id": "elephant",
+    "author": "\u0ba4\u0b95\u0bb5\u0bb2\u0bc1\u0bb4\u0bb5\u0ba9\u0bcd",
+    "originalLicense": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Elephant%20voice%20-%20trumpeting.ogg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/4/40/Elephant_voice_-_trumpeting.ogg",
+    "changes": "Short excerpt, opening silence trimmed, converted to mono MP3, volume matched, with gentle edge fades. ShareAlike excerpts retain their original licence."
+  },
+  {
+    "id": "lion",
+    "author": "Zagzav12",
+    "originalLicense": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lion%20sound%20effect.wav",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Lion_sound_effect.wav",
+    "changes": "Short excerpt, opening silence trimmed, converted to mono MP3, volume matched, with gentle edge fades. ShareAlike excerpts retain their original licence."
+  },
+  {
+    "id": "donkey",
+    "author": "felix-blume",
+    "originalLicense": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:157763%20felix-blume%20a-donkey-is-braying-in-his-enclosure-in-south-of-france.wav",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/2/25/157763_felix-blume_a-donkey-is-braying-in-his-enclosure-in-south-of-france.wav",
+    "changes": "Short excerpt, opening silence trimmed, converted to mono MP3, volume matched, with gentle edge fades. ShareAlike excerpts retain their original licence."
+  },
+  {
+    "id": "owl",
+    "author": "Alvaro Ortiz Troncoso",
+    "originalLicense": "CC BY SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Strix%20aluco%20-%20Tawny%20Owl%20XC563348.mp3",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/6/64/Strix_aluco_-_Tawny_Owl_XC563348.mp3",
+    "changes": "Short excerpt, opening silence trimmed, converted to mono MP3, volume matched, with gentle edge fades. ShareAlike excerpts retain their original licence."
+  },
+  {
+    "id": "motorbike",
+    "author": "Marianoberna",
+    "originalLicense": "CC BY SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Yamaha%20RX-100%20accelerates%20to%20top%20speed.ogg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Yamaha_RX-100_accelerates_to_top_speed.ogg",
+    "changes": "Short excerpt, opening silence trimmed, converted to mono MP3, volume matched, with gentle edge fades. ShareAlike excerpts retain their original licence."
+  },
+  {
+    "id": "ship",
+    "author": "Tvabutzku1234",
+    "originalLicense": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cruise%20ship%20Albatros%20ship%20horn.ogg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/0/07/Cruise_ship_Albatros_ship_horn.ogg",
+    "changes": "Short excerpt, opening silence trimmed, converted to mono MP3, volume matched, with gentle edge fades. ShareAlike excerpts retain their original licence."
+  },
+  {
+    "id": "duck",
+    "author": "Jonathon Jongsma",
+    "originalLicense": "CC BY SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Anas%20platyrhynchos%20-%20Mallard%20XC112828.mp3",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/2/28/Anas_platyrhynchos_-_Mallard_XC112828.mp3",
+    "changes": "Short excerpt, opening silence trimmed, converted to mono MP3, volume matched, with gentle edge fades. ShareAlike excerpts retain their original licence."
+  },
+  {
+    "id": "bus",
+    "author": "Evan0512",
+    "originalLicense": "CC BY SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Merced%20The%20Bus%20Gillig%20engine%20start.ogg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Merced_The_Bus_Gillig_engine_start.ogg",
+    "changes": "Short excerpt, opening silence trimmed, converted to mono MP3, volume matched, with gentle edge fades. ShareAlike excerpts retain their original licence."
   },
   {
     "id": "bicycle",

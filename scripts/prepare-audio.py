@@ -6,7 +6,8 @@ from pathlib import Path
 import struct
 import subprocess
 import tempfile
-from urllib.request import urlretrieve
+from urllib.parse import quote
+from urllib.request import Request, urlopen
 import wave
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,14 +26,44 @@ RECORDINGS = [
     ("plane", "1-11687-A-47", "Bram", "11687", "CC BY"),
     ("helicopter", "1-172649-A-40", "senorstudy", "172649", "CC0"),
     ("emergency", "1-31482-A-42", "dobroide", "31482", "CC BY"),
+    ("bird", "1-100038-A-14", "soundbytez", "100038", "CC BY"),
+    ("crow", "1-56233-A-9", "Q.K.", "56233", "CC0"),
+    ("bee", "1-73585-A-7", "J.Zazvurek", "73585", "CC BY"),
+    ("cricket", "1-57316-A-13", "J - Luc", "57316", "CC BY"),
+    ("truck", "1-18527-A-44", "Corsica_S", "18527", "CC BY"),
 ]
+COMMONS = [
+    ("horse", "Wiehern.ogg", "d/db/Wiehern.ogg", "Hü", "Public domain"),
+    ("elephant", "Elephant voice - trumpeting.ogg", "4/40/Elephant_voice_-_trumpeting.ogg", "தகவலுழவன்", "CC0"),
+    ("lion", "Lion sound effect.wav", "0/0c/Lion_sound_effect.wav", "Zagzav12", "CC0"),
+    ("donkey", "157763 felix-blume a-donkey-is-braying-in-his-enclosure-in-south-of-france.wav",
+     "2/25/157763_felix-blume_a-donkey-is-braying-in-his-enclosure-in-south-of-france.wav", "felix-blume", "CC0"),
+    ("owl", "Strix aluco - Tawny Owl XC563348.mp3", "6/64/Strix_aluco_-_Tawny_Owl_XC563348.mp3",
+     "Alvaro Ortiz Troncoso", "CC BY SA 4.0"),
+    ("motorbike", "Yamaha RX-100 accelerates to top speed.ogg", "b/b9/Yamaha_RX-100_accelerates_to_top_speed.ogg",
+     "Marianoberna", "CC BY SA 4.0"),
+    ("ship", "Cruise ship Albatros ship horn.ogg", "0/07/Cruise_ship_Albatros_ship_horn.ogg",
+     "Tvabutzku1234", "CC0"),
+    ("duck", "Anas platyrhynchos - Mallard XC112828.mp3", "2/28/Anas_platyrhynchos_-_Mallard_XC112828.mp3",
+     "Jonathon Jongsma", "CC BY SA 3.0"),
+    ("bus", "Merced The Bus Gillig engine start.ogg", "4/4c/Merced_The_Bus_Gillig_engine_start.ogg",
+     "Evan0512", "CC BY SA 4.0"),
+]
+
+
+def download(url, target):
+    request = Request(url, headers={"User-Agent": "LittleSoundSafari/1.1 (https://github.com/avcorrado/little-sound-safari)"})
+    with urlopen(request, timeout=60) as response:
+        target.write_bytes(response.read())
 
 
 def convert(source, target):
     subprocess.run([
         "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
-        "-i", str(source), "-t", "5", "-af",
-        "loudnorm=I=-20:TP=-3:LRA=7,afade=t=in:d=0.04,afade=t=out:st=4.8:d=0.2",
+        "-i", str(source), "-af",
+        "silenceremove=start_periods=1:start_duration=0.03:start_threshold=-38dB,"
+        "atrim=duration=2.5,loudnorm=I=-20:TP=-3:LRA=7,"
+        "afade=t=in:d=0.04,afade=t=out:st=2.3:d=0.2",
         "-ac", "1", "-ar", "44100", "-codec:a", "libmp3lame",
         "-b:a", "96k", "-map_metadata", "-1", str(target),
     ], check=True)
@@ -46,13 +77,26 @@ def main():
         for name, recording, author, source_id, license_name in RECORDINGS:
             url = f"https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/{recording}.wav"
             original = temporary / f"{name}.wav"
-            urlretrieve(url, original)
+            download(url, original)
             convert(original, AUDIO / f"{name}.mp3")
             sources.append({
                 "id": name, "author": author, "originalLicense": license_name,
                 "source": f"https://freesound.org/s/{source_id}/",
                 "datasetFile": f"{recording}.wav", "download": url,
-                "changes": "Converted to mono MP3, volume matched, with gentle edge fades.",
+                "changes": "Short excerpt, opening silence trimmed, converted to mono MP3, volume matched, with gentle edge fades.",
+            })
+            print(f"Prepared {name}", flush=True)
+
+        for name, title, path, author, license_name in COMMONS:
+            url = f"https://upload.wikimedia.org/wikipedia/commons/{path}"
+            original = temporary / f"{name}{Path(title).suffix}"
+            download(url, original)
+            convert(original, AUDIO / f"{name}.mp3")
+            sources.append({
+                "id": name, "author": author, "originalLicense": license_name,
+                "source": f"https://commons.wikimedia.org/wiki/File:{quote(title)}",
+                "download": url,
+                "changes": "Short excerpt, opening silence trimmed, converted to mono MP3, volume matched, with gentle edge fades. ShareAlike excerpts retain their original licence.",
             })
             print(f"Prepared {name}", flush=True)
 

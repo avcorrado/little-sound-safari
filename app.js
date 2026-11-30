@@ -1,4 +1,4 @@
-import { sounds } from "./data.js";
+import { sounds, narrationText } from "./data.js";
 import { SoundPlayer, wait } from "./player.js";
 
 const grid = document.querySelector("#sound-grid");
@@ -11,8 +11,8 @@ let session;
 let automatic = false;
 let selected = null;
 
-const player = new SoundPlayer((stage, item) => {
-  status.textContent = stage === "sound" ? `Listen to the ${item.name.toLowerCase()}! ${item.sound}` : `It's a ${item.name.toLowerCase()}!`;
+const player = new SoundPlayer((stage, item, repeat, total) => {
+  status.textContent = stage === "sound" ? `Listen to the ${item.name.toLowerCase()}! ${item.sound} (${repeat} of ${total})` : narrationText(item);
 });
 
 function visibleSounds() {
@@ -81,13 +81,13 @@ async function start(item, tour) {
   try {
     do {
       highlight(item);
-      await player.play(item);
+      await player.play(item, Number(document.querySelector("#repeats").value));
       if (controller.signal.aborted) return;
       if (!tour) {
-        stop(`That was a ${item.name.toLowerCase()}! What shall we hear next?`);
+        stop(`${narrationText(item)} What shall we hear next?`);
         return;
       }
-      status.textContent = `That was a ${item.name.toLowerCase()}! Ready for another?`;
+      status.textContent = `${narrationText(item)} Ready for another?`;
       await wait(Number(document.querySelector("#pace").value), controller.signal);
       item = nextItem(item);
     } while (!controller.signal.aborted);

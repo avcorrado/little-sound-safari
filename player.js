@@ -29,39 +29,38 @@ export class SoundPlayer {
   setVolume(volume) {
     this.volume = volume;
     this.audio.volume = volume;
-    if (this.utterance) this.utterance.volume = volume;
   }
 
   stop() {
     this.controller?.abort();
     this.audio.pause();
     this.audio.removeAttribute("src");
-    window.speechSynthesis?.cancel();
-    this.utterance = null;
   }
 
-  async play(item) {
+  async play(item, repeats = 3) {
     this.stop();
     const controller = new AbortController();
     this.controller = controller;
     const { signal } = controller;
-    this.audio.src = `audio/${item.id}.mp3`;
-    this.audio.volume = this.volume;
-    this.onStage("sound", item);
     try {
-      await this.playRecording(signal);
+      for (let repeat = 1; repeat <= repeats; repeat++) {
+        this.onStage("sound", item, repeat, repeats);
+        await this.playClip(`audio/${item.id}.mp3`, signal);
+        if (repeat < repeats) await wait(400, signal);
+      }
       await wait(300, signal);
       this.onStage("name", item);
-      await this.sayName(item.name, signal);
+      await this.playClip(`audio/narration/${item.id}.mp3`, signal);
     } finally {
       if (this.controller === controller) {
         this.controller = null;
-        this.utterance = null;
       }
     }
   }
 
-  playRecording(signal) {
+  playClip(source, signal) {
+    this.audio.src = source;
+    this.audio.volume = this.volume;
     return new Promise((resolve, reject) => {
       const cleanup = () => {
         clearTimeout(timeout);
@@ -85,45 +84,6 @@ export class SoundPlayer {
         cleanup();
         reject(new Error("Your browser could not start the sound. Tap a picture to try again.", { cause }));
       });
-    });
-  }
-
-  sayName(name, signal) {
-    return new Promise((resolve, reject) => {
-      if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
-        reject(new Error("This browser cannot say the names. Please try a current version of Safari, Chrome, Edge, or Firefox."));
-        return;
-      }
-      const speech = window.speechSynthesis;
-      const utterance = new SpeechSynthesisUtterance(name);
-      this.utterance = utterance;
-      utterance.lang = "en-GB";
-      utterance.rate = 0.8;
-      utterance.volume = this.volume;
-      const voices = speech.getVoices();
-      const voice = voices.find((voice) => voice.lang === "en-GB" && voice.localService)
-        || voices.find((voice) => voice.lang.startsWith("en") && voice.localService)
-        || voices.find((voice) => voice.lang.startsWith("en"));
-      if (voice) utterance.voice = voice;
-      const cleanup = () => {
-        clearTimeout(timeout);
-        signal.removeEventListener("abort", cancel);
-        utterance.onend = null;
-        utterance.onerror = null;
-      };
-      const cancel = () => { cleanup(); reject(aborted()); };
-      const timeout = setTimeout(() => {
-        cleanup();
-        speech.cancel();
-        reject(new Error("The spoken name did not finish. Check that an English voice is enabled on your device, then try again."));
-      }, 12000);
-      signal.addEventListener("abort", cancel, { once: true });
-      utterance.onend = () => { cleanup(); resolve(); };
-      utterance.onerror = () => {
-        cleanup();
-        reject(new Error("The name could not be spoken. Check your device voice settings, then tap a picture to try again."));
-      };
-      speech.speak(utterance);
     });
   }
 }
