@@ -222,19 +222,20 @@
     "changes": "Prominent short excerpt, opening silence trimmed, gentle low frequency warmth, volume matched, gentle edge fades, 192 kbps MP3 preserving source channels. ShareAlike excerpts retain their original licence."
   },
   {
-    "id": "pig",
-    "author": "Secretlondon",
-    "originalLicense": "CC BY SA 3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Mudchute%20pig%201.ogg",
-    "download": "https://upload.wikimedia.org/wikipedia/commons/7/73/Mudchute_pig_1.ogg",
-    "changes": "Prominent short excerpt, opening silence trimmed, gentle low frequency warmth, volume matched, gentle edge fades, 192 kbps MP3 preserving source channels. ShareAlike excerpts retain their original licence."
-  },
-  {
     "id": "elephant",
     "author": "Zagzav12",
     "originalLicense": "CC0",
     "source": "https://commons.wikimedia.org/wiki/File:Elephant%20sound%20effect.wav",
     "download": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Elephant_sound_effect.wav",
     "changes": "Prominent short excerpt, opening silence trimmed, gentle low frequency warmth, volume matched, gentle edge fades, 192 kbps MP3 preserving source channels. ShareAlike excerpts retain their original licence."
+  },
+  {
+    "id": "pig",
+    "author": "felix.blume",
+    "originalLicense": "CC0",
+    "source": "https://freesound.org/s/158746/",
+    "datasetFile": "2-158746-A-2.wav",
+    "download": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/2-158746-A-2.wav",
+    "changes": "Prominent short excerpt, opening silence trimmed, gentle low frequency warmth, volume matched, gentle edge fades, 192 kbps MP3 preserving source channels."
   }
 ]

@@ -15,6 +15,7 @@ import wave
 ROOT = Path(__file__).resolve().parents[1]
 AUDIO = ROOT / "audio"
 RECORDINGS = [
+    ("pig", "2-158746-A-2", "felix.blume", "158746", "CC0"),
     ("cat", "2-110011-A-5", "tuberatanka", "110011", "CC0"),
     ("cow", "1-16568-A-3", "acclivity", "16568", "CC BY NC"),
     ("sheep", "1-121951-A-8", "odilonmarcenaro", "121951", "CC0"),
@@ -33,7 +34,6 @@ RECORDINGS = [
 ]
 COMMONS = [
     ("dog", "Barking of a dog 2.ogg", "5/58/Barking_of_a_dog_2.ogg", "Amada44", "CC BY SA 3.0"),
-    ("pig", "Mudchute pig 1.ogg", "7/73/Mudchute_pig_1.ogg", "Secretlondon", "CC BY SA 3.0"),
     ("frog", "Single Frog Croak.oga", "9/9f/Single_Frog_Croak.oga", "MichaeltheFox8621", "CC BY SA 4.0"),
     ("horse", "Mares-Prefer-the-Voices-of-Highly-Fertile-Stallions-pone.0118468.s003.oga",
      "0/0c/Mares-Prefer-the-Voices-of-Highly-Fertile-Stallions-pone.0118468.s003.oga",

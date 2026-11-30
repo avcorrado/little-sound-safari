@@ -247,6 +247,8 @@ test("all shipped sounds and voice phrases decode and every sound is attributed"
   expect(result.vowelPhrases).toEqual(["It's an elephant!", "It's an owl!", "It's an aeroplane!", "It's an emergency vehicle!"]);
   expect(result.questions).toEqual(["What is this animal?", "What is this vehicle?"]);
   expect(result.sourceManifest.find((entry) => entry.id === "cat").author).toBe("tuberatanka");
+  expect(result.sourceManifest.find((entry) => entry.id === "pig").author).toBe("felix.blume");
+  expect(result.clips.find((clip) => clip.id === "pig").duration).toBeGreaterThan(2);
   expect(result.clips.find(clip => clip.id === "elephant").duration).toBeGreaterThan(2.5);
   expect(result.clips.find(clip => clip.id === "horse").duration).toBeGreaterThan(2.5);
   for (const clip of result.clips) {
