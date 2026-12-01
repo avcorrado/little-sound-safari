@@ -9,6 +9,6 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.56.1",
-    "node-edge-tts": "^1.2.12"
+    "kokoro-js": "^1.2.1"
   }
 }

@@ -43,8 +43,9 @@
         <button id="shuffle" type="button" class="music-button" aria-pressed="true">🔀 Shuffle: on</button>
         <label class="volume-label" for="volume">🔉 Volume <input id="volume" type="range" min="0.1" max="1" step="0.05" value="0.65"><output id="volume-value" for="volume">65%</output></label>
         <label class="volume-label" for="voice-volume">🗣 Voice <input id="voice-volume" type="range" min="0.1" max="1" step="0.05" value="0.45"><output id="voice-value" for="voice-volume">45%</output></label>
-        <label class="pace-label" for="pace">Tour pace <select id="pace"><option value="2500">Nice and slow</option><option value="1200">A little quicker</option><option value="4000">Time to copy</option></select></label>
-        <label class="shuffle-label"><input id="questions" type="checkbox" checked><span>Ask questions during tours</span></label>
+        <label class="pace-label" for="guess-time">Guess time <select id="guess-time"><option value="10000">10 seconds</option><option value="6000">6 seconds</option><option value="15000">15 seconds</option></select></label>
+        <label class="pace-label" for="pace">Answer pause <select id="pace"><option value="2500">Nice and slow</option><option value="1200">A little quicker</option><option value="4000">Time to copy</option></select></label>
+        <label class="shuffle-label"><input id="questions" type="checkbox" checked><span>Ask the question in each round</span></label>
         <label class="shuffle-label"><input id="manual-questions" type="checkbox"><span>Ask questions on picture taps</span></label>
       </section>
       <section class="sound-board" aria-labelledby="board-title">
@@ -70,8 +71,53 @@
         <noscript><p>Please enable JavaScript to play the sounds.</p></noscript>
       </section>
 
-      <p class="parent-note">Two sounds, then the answer. Questions are optional. Play tour repeats until you press Stop.<br>Music plays only with a tour, never on picture taps. Start with your device volume low.</p>
+      <p class="parent-note">Play tour is a full screen guessing game. Each round plays the sound twice while the stopwatch counts down, then shows the answer.<br>Picture taps play the sound once. Music plays only with a tour. Press Stop or Escape to leave. Start with your device volume low.</p>
     </main>
     <footer><span class="footer-brand">Small sounds. Big smiles. <span aria-hidden="true">☀</span></span><a href="credits.html">About & sound credits</a></footer>
+    <div id="show" class="show" hidden role="dialog" aria-modal="true" aria-label="Guess the sound game">
+      <button id="show-stop" type="button" class="show-stop">■ Stop</button>
+      <section class="scene scene-title" aria-hidden="true">
+        <div id="title-grid" class="title-grid"></div>
+        <div class="title-panel"><span class="title-line">GUESS THE</span><span id="title-kind" class="title-line">ANIMAL</span><span class="title-line">SOUNDS</span></div>
+      </section>
+      <section class="scene scene-question"><p id="question-card" class="rainbow"></p></section>
+      <section class="scene scene-listen">
+        <p class="listen-title">LISTEN CAREFULLY</p>
+        <div class="question-marks" aria-hidden="true"><i>?</i><i>?</i><i>?</i><i>?</i><i>?</i><i>?</i></div>
+        <svg id="kid" class="kid" viewBox="0 0 220 280" aria-hidden="true">
+          <path class="kid-shirt" d="M48 280c0-62 22-96 62-96s62 34 62 96z"/>
+          <path d="M90 186h40l-20 22z" fill="#ffffff" opacity=".85"/>
+          <rect x="98" y="150" width="24" height="38" rx="10" fill="#f2b48f"/>
+          <circle cx="58" cy="102" r="16" fill="#f2b48f"/>
+          <circle cx="162" cy="102" r="16" fill="#f2b48f"/>
+          <circle cx="110" cy="96" r="58" fill="#f8c7a5"/>
+          <path d="M52 92c0-44 30-62 60-62 34 0 58 22 58 58-12-16-30-26-58-26-24 0-44 10-60 30z" fill="#6b3f26"/>
+          <circle cx="88" cy="100" r="8" fill="#2d2420"/><circle cx="132" cy="100" r="8" fill="#2d2420"/>
+          <circle cx="91" cy="97" r="2.6" fill="#fff"/><circle cx="135" cy="97" r="2.6" fill="#fff"/>
+          <circle cx="74" cy="122" r="9" fill="#f59a8e" opacity=".55"/><circle cx="146" cy="122" r="9" fill="#f59a8e" opacity=".55"/>
+          <ellipse cx="110" cy="128" rx="11" ry="9" fill="#a8423a"/>
+          <path class="kid-arm" d="M150 218c30-10 40-56 26-104" stroke="#f2b48f" stroke-width="20" stroke-linecap="round" fill="none"/>
+          <path class="kid-hand" d="M160 84c10-12 30-8 30 10s-8 30-22 30c-8 0-14-6-14-14" fill="#f2b48f"/>
+        </svg>
+        <div class="stopwatch" aria-hidden="true">
+          <span class="stopwatch-button"></span>
+          <span class="stopwatch-face"><span id="stopwatch-count">10</span></span>
+        </div>
+      </section>
+      <section class="scene scene-reveal">
+        <img id="reveal-photo" alt="">
+        <p id="reveal-text" class="reveal-text"></p>
+      </section>
+      <section class="scene scene-stripes" aria-hidden="true">
+        <div class="stripe"><span>🐶</span><span>🐱</span><span>🐷</span><span>🐮</span><span>🐸</span></div>
+        <div class="stripe"><span>🦁</span><span>🐵</span><span>🐰</span><span>🐻</span><span>🐔</span></div>
+        <div class="stripe"><span>🐼</span><span>🐯</span><span>🐨</span><span>🦊</span><span>🐤</span></div>
+        <div class="stripe"><span>🐴</span><span>🐑</span><span>🐘</span><span>🦉</span><span>🐙</span></div>
+      </section>
+      <section class="scene scene-end">
+        <img src="photos/pig.jpg" alt="">
+        <p class="rainbow end-title">THE END</p>
+      </section>
+    </div>
   </body>
 </html>

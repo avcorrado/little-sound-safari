@@ -18,6 +18,11 @@ let musicEnabled = false;
 let musicGeneration = 0;
 let shuffled = true;
 const shuffleButton = document.querySelector("#shuffle");
+const show = document.querySelector("#show");
+const timeScale = window.__safariTimeScale ?? 1;
+const shirts = ["#e53935", "#1e88e5", "#43a047", "#fb8c00", "#8e24aa", "#00acc1"];
+const wordColours = ["#ff8a00", "#ff4fa0", "#8d5524", "#29b6f6", "#7cb342", "#ab47bc"];
+let stopwatchTimer;
 
 const player = new SoundPlayer((stage, item, repeat, total) => {
   if (stage === "question") status.textContent = questionText(item);
@@ -84,7 +89,7 @@ function renderCards() {
     button.dataset.id = item.id;
     button.setAttribute("aria-label", `Play ${item.name}`);
     button.setAttribute("aria-pressed", "false");
-    button.innerHTML = `<span class="card-play" aria-hidden="true">▶</span><span class="card-emoji" aria-hidden="true">${item.emoji}</span><span class="card-name">${item.name}</span><span class="card-sound" aria-hidden="true">${item.sound}</span><span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span>`;
+    button.innerHTML = `<span class="card-play" aria-hidden="true">▶</span><img class="card-photo" src="photos/small/${item.id}.jpg" alt="" loading="lazy" decoding="async"><span class="card-name">${item.name}</span><span class="card-sound" aria-hidden="true">${item.sound}</span><span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span>`;
     button.addEventListener("click", () => start(item, false));
     return button;
   }));
@@ -115,6 +120,7 @@ function stop(message = "Pick a picture. A little discovery is waiting!") {
   autoButton.innerHTML = '<span aria-hidden="true">▶</span> Play tour';
   autoButton.setAttribute("aria-pressed", "false");
   stopButton.hidden = true;
+  closeShow();
   highlight(null);
   status.textContent = message;
 }
@@ -124,13 +130,91 @@ function quiet(message) {
   stop(message);
 }
 
-function nextItem(current) {
-  const items = visibleSounds();
-  if (shuffled) {
-    const choices = items.filter((item) => item.id !== current.id);
-    return choices[Math.floor(Math.random() * choices.length)] || current;
+function rainbow(element, text) {
+  element.replaceChildren(...[...text].map((letter) => {
+    const span = document.createElement("span");
+    span.textContent = letter === " " ? "\u00a0" : letter;
+    return span;
+  }));
+}
+
+function scene(name) {
+  show.dataset.scene = name;
+}
+
+function closeShow() {
+  clearInterval(stopwatchTimer);
+  show.hidden = true;
+  delete show.dataset.scene;
+}
+
+function openShow(items) {
+  const kind = category === "animals" ? "ANIMAL" : category === "transport" ? "VEHICLE" : "ANIMAL & VEHICLE";
+  document.querySelector("#title-kind").textContent = kind;
+  const pictures = [...items, ...sounds].slice(0, 12);
+  document.querySelector("#title-grid").replaceChildren(...pictures.map((item) => {
+    const image = document.createElement("img");
+    image.src = `photos/small/${item.id}.jpg`;
+    image.alt = "";
+    return image;
+  }));
+  rainbow(document.querySelector("#question-card"), category === "transport" ? "What vehicle makes this sound?"
+    : category === "animals" ? "What animal makes this sound?" : "What makes this sound?");
+  show.hidden = false;
+  document.querySelector("#show-stop").focus();
+}
+
+function startStopwatch(duration) {
+  clearInterval(stopwatchTimer);
+  const face = document.querySelector(".stopwatch-face");
+  const count = document.querySelector("#stopwatch-count");
+  const seconds = Math.round(duration / timeScale / 1000);
+  const began = performance.now();
+  const tick = () => {
+    const progress = Math.min(1, (performance.now() - began) / duration);
+    face.style.setProperty("--progress", progress.toFixed(3));
+    count.textContent = String(Math.ceil(seconds * (1 - progress)));
+    if (progress >= 1) clearInterval(stopwatchTimer);
+  };
+  tick();
+  stopwatchTimer = setInterval(tick, 100);
+}
+
+function deck() {
+  const items = [...visibleSounds()];
+  if (!shuffled) return items;
+  for (let index = items.length - 1; index > 0; index--) {
+    const swap = Math.floor(Math.random() * (index + 1));
+    [items[index], items[swap]] = [items[swap], items[index]];
   }
-  return items[(items.findIndex((item) => item.id === current.id) + 1) % items.length];
+  return items;
+}
+
+async function playRound(item, round, signal) {
+  const guess = Number(document.querySelector("#guess-time").value) * timeScale;
+  await player.sequence(async (step) => {
+    scene("listen");
+    document.querySelector("#kid").style.setProperty("--shirt", shirts[round % shirts.length]);
+    startStopwatch(guess);
+    const countdown = wait(guess, step);
+    countdown.catch(() => {});
+    if (document.querySelector("#questions").checked) {
+      await player.playQuestion(item, step);
+      await wait(500 * timeScale, step);
+    }
+    await player.playSound(item, 2, step);
+    await countdown;
+    clearInterval(stopwatchTimer);
+    const reveal = document.querySelector("#reveal-text");
+    document.querySelector("#reveal-photo").src = `photos/${item.id}.jpg`;
+    reveal.textContent = narrationText(item).replace("It's", "it's").replace("!", "");
+    reveal.style.setProperty("--word", wordColours[round % wordColours.length]);
+    scene("reveal");
+    await wait(400 * timeScale, step);
+    await player.playName(item, step);
+  });
+  status.textContent = `${narrationText(item)} Ready for another?`;
+  await wait(Number(document.querySelector("#pace").value), signal);
 }
 
 async function start(item, tour) {
@@ -142,22 +226,33 @@ async function start(item, tour) {
   autoButton.setAttribute("aria-pressed", String(tour));
   if (tour) autoButton.innerHTML = '<span aria-hidden="true">■</span> Stop the tour';
   stopButton.hidden = false;
-  if (tour) startMusic();
   try {
-    do {
+    if (!tour) {
       highlight(item);
-      await player.play(item, {
-        question: document.querySelector(tour ? "#questions" : "#manual-questions").checked,
-      });
-      if (controller.signal.aborted) return;
-      if (!tour) {
-        stop(`${narrationText(item)} What shall we hear next?`);
-        return;
+      await player.play(item, { question: document.querySelector("#manual-questions").checked, repeats: 1 });
+      if (!controller.signal.aborted) stop(`${narrationText(item)} What shall we hear next?`);
+      return;
+    }
+    const items = deck();
+    openShow(items);
+    startMusic();
+    scene("title");
+    status.textContent = "Guess the sounds!";
+    await wait(3500 * timeScale, controller.signal);
+    scene("question");
+    await wait(3000 * timeScale, controller.signal);
+    for (const [round, current] of items.entries()) {
+      highlight(current);
+      await playRound(current, round, controller.signal);
+      if (round < items.length - 1) {
+        scene("stripes");
+        await wait(1400 * timeScale, controller.signal);
       }
-      status.textContent = `${narrationText(item)} Ready for another?`;
-      await wait(Number(document.querySelector("#pace").value), controller.signal);
-      item = nextItem(item);
-    } while (!controller.signal.aborted);
+    }
+    scene("end");
+    status.textContent = "The end!";
+    await wait(4500 * timeScale, controller.signal);
+    quiet("That's the end! Press Play tour to play again.");
   } catch (cause) {
     if (controller.signal.aborted) return;
     quiet("Let's try that again.");
@@ -177,7 +272,8 @@ for (const filter of document.querySelectorAll(".filter")) {
       button.classList.toggle("active", active);
       button.setAttribute("aria-pressed", String(active));
     }
-    renderCards();
+    rainbow(document.querySelector(".end-title"), "THE END");
+renderCards();
     const item = visibleSounds()[0];
     document.querySelector("#featured-emoji").textContent = item.emoji;
     document.querySelector("#featured-caption").textContent = `Meet the ${item.name.toLowerCase()}!`;
@@ -189,11 +285,14 @@ for (const filter of document.querySelectorAll(".filter")) {
 autoButton.addEventListener("click", () => {
   if (automatic) quiet("Tour stopped. Tap a picture to explore.");
   else {
-    const items = visibleSounds();
-    start(items[shuffled ? Math.floor(Math.random() * items.length) : 0], true);
+    start(null, true);
   }
 });
 stopButton.addEventListener("click", () => quiet("All quiet. Tap a picture when you're ready."));
+document.querySelector("#show-stop").addEventListener("click", () => {
+  quiet("Tour stopped. Tap a picture to explore.");
+  autoButton.focus();
+});
 document.querySelector("#featured").addEventListener("click", () => {
   const name = document.querySelector("#featured").getAttribute("aria-label");
   start(selected || visibleSounds().find((item) => `Play ${item.name}` === name) || visibleSounds()[0], false);
@@ -216,4 +315,5 @@ document.addEventListener("visibilitychange", () => {
   if (document.hidden) quiet("Welcome back! Tap a picture to start again.");
 });
 window.addEventListener("pagehide", () => quiet());
+rainbow(document.querySelector(".end-title"), "THE END");
 renderCards();

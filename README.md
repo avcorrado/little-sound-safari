@@ -2,20 +2,30 @@
 
 A free sound board for little explorers, with 18 animals and 10 vehicles.
 
-Tap a picture to hear a short sound exactly twice, followed by warm recorded narration such
-as "It's a cow!" or "It's an elephant!"
-Questions say "What animal makes this noise?" or "What vehicle makes this noise?"
-and are off by default on picture taps and on during tours, with separate
-toggles for each. Choose Animals, Transport, or All sounds. Play tour repeats the chosen
-category, with shuffle on by default and three paces. Stop at any time using either
-Stop button or Escape. Changing categories stops the tour. Hiding the page
-stops everything. Optional playful background music is off by default and runs
-only during tours. Manual taps, Stop, Escape, and changing category silence it.
-The music toggle remembers its choice for the next tour, without playing by itself.
+Tap a picture to hear its sound once, followed by warm recorded narration such
+as "It's a cow!" or "It's an elephant!" Picture taps are off until a grown up
+turns them on, and an optional question can play first.
+
+Play tour turns the screen into a full screen guessing show modelled on the
+format of popular "guess the animal sound" videos:
+
+1. A title card with a photo grid and "GUESS THE ANIMAL SOUNDS".
+2. A rainbow "What animal makes this sound?" card.
+3. For each round, a "LISTEN CAREFULLY" scene with a cartoon child, floating
+   question marks and a stopwatch counting down (10 seconds by default) while
+   the sound plays twice.
+4. A full screen photo reveal with "it's a cow" and the spoken answer.
+5. Colourful stripes of animal stickers sliding across between rounds.
+6. "THE END" after every picture in the category has played once.
+
+Shuffle is on by default. Choose Animals, Transport, or All sounds. Stop at any
+time with the Stop button or Escape. Changing categories or hiding the page
+stops everything. Optional playful background music runs only during tours.
 All controls are above the sound board. Voice volume defaults to 45% of the
-main volume and has its own slider.
-Music uses 30% of the main volume, with a quieter recording underneath the voice
-and animal sounds.
+main volume and has its own slider. Music uses 30% of the main volume.
+
+The show's artwork, cartoon child, stopwatch and stripes are original. No
+footage, characters, music or voices from any video are used.
 
 No accounts, adverts, analytics, microphone access, or runtime dependencies.
 Sound effects and neural voice recordings are included locally. No device
@@ -39,9 +49,9 @@ npx playwright install chromium
 npm test
 ```
 
-Tests cover question then two sounds then answer, full phrases and articles,
-category filtering, automatic category loops, shuffle, cancellation, failures,
-volume, background music, mobile layout, and decoding all audio assets.
+Tests cover single picture taps, the guessing show scenes and countdown, full phrases and articles,
+category filtering, tours that end after one pass, shuffle, cancellation, failures,
+volume, background music, mobile layout, and decoding all audio and photos.
 Set `PLAYWRIGHT_CHANNEL=chrome` to use an installed Google Chrome instead of
 downloading Chromium.
 
@@ -59,12 +69,12 @@ terms and is intended for noncommercial use. See [the credits](credits.html)
 and [the source manifest](audio/sources.json) for creator attribution, links,
 licences, and processing details. Real recordings come from
 [ESC 50](https://github.com/karolpiczak/ESC-50) and Wikimedia Commons.
-ShareAlike excerpts retain their respective licences. The bicycle bell and
-upbeat family background music are original and dedicated to CC0. The original
+ShareAlike excerpts retain their respective licences. The upbeat family
+background music is original and dedicated to CC0. The original
 116 BPM loop combines bright bells, plucked chords, bass, and soft percussion.
 It does not use or imitate a particular song or YouTube recording.
-Sound effects use prominent excerpts with gentle level matching and warmth,
-exported at 192 kbps while preserving the original source channels.
+Sound effects use prominent 3.5 second mono excerpts matched to -20 LUFS with
+gentle warmth, exported at 192 kbps, so every sound plays at a similar level.
 Export quality cannot restore detail missing from an original recording.
 
 To reproduce the included audio, install Python 3 and FFmpeg, then run:
@@ -74,17 +84,25 @@ python3 scripts/prepare-audio.py
 python3 scripts/prepare-music.py
 ```
 
-Narration uses Microsoft's brighter Maisie Neural British English voice, with
-gently varied pace and pitch across answers and a curious question delivery.
-Clips are generated once and served as static MP3s. To regenerate missing or
-outdated voice clips:
+Narration uses the open [Kokoro 82M](https://huggingface.co/hexgrad/Kokoro-82M)
+text to speech model (Apache 2.0) with its Heart voice at 0.78 speed, a slower
+pace for toddlers. Clips are generated once, trimmed, loudness matched and
+served as static MP3s. To regenerate missing or outdated voice clips:
 
 ```sh
 npm ci
 node scripts/prepare-narration.js
 ```
 
-Generation needs access to the speech service. The script spaces requests and
-backs off if the service is busy. Its manifest records voice, rate, pitch, and
-text, and completed clips can be resumed after an interruption. Playback never
-contacts that service.
+The first run downloads the model from Hugging Face. The manifest records the
+model, voice, speed and text so unchanged clips are skipped. Playback never
+contacts a speech service.
+
+Photos come from Wikimedia Commons and are listed with their authors and
+licences in `photos/sources.json` and on the credits page. To reproduce them:
+
+```sh
+python3 scripts/prepare-photos.py
+```
+
+Titles use the Fredoka font under the SIL Open Font License (`fonts/OFL.txt`).

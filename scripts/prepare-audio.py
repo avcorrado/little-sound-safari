@@ -2,15 +2,12 @@
 
 import json
 import argparse
-import math
 from array import array
 from pathlib import Path
-import struct
 import subprocess
 import tempfile
 from urllib.parse import quote
 from urllib.request import Request, urlopen
-import wave
 
 ROOT = Path(__file__).resolve().parents[1]
 AUDIO = ROOT / "audio"
@@ -30,7 +27,11 @@ RECORDINGS = [
     ("crow", "1-56233-A-9", "Q.K.", "56233", "CC0"),
     ("bee", "1-73585-A-7", "J.Zazvurek", "73585", "CC BY"),
     ("cricket", "1-57316-A-13", "J - Luc", "57316", "CC BY"),
-    ("truck", "1-18527-A-44", "Corsica_S", "18527", "CC BY"),
+]
+# High quality Freesound previews for sounds without a clean ESC or Commons recording.
+FREESOUND = [
+    ("truck", "https://cdn.freesound.org/previews/667/667749_1661766-hq.mp3", "felix.blume", "667749", "CC0"),
+    ("bicycle", "https://cdn.freesound.org/previews/546/546371_12222745-hq.mp3", "PanosA", "546371", "CC0"),
 ]
 COMMONS = [
     ("dog", "Barking of a dog 2.ogg", "5/58/Barking_of_a_dog_2.ogg", "Amada44", "CC BY SA 3.0"),
@@ -42,17 +43,20 @@ COMMONS = [
     ("lion", "Lion sound effect.wav", "0/0c/Lion_sound_effect.wav", "Zagzav12", "CC0"),
     ("donkey", "157763 felix-blume a-donkey-is-braying-in-his-enclosure-in-south-of-france.wav",
      "2/25/157763_felix-blume_a-donkey-is-braying-in-his-enclosure-in-south-of-france.wav", "felix-blume", "CC0"),
-    ("owl", "Strix aluco - Tawny Owl XC563348.mp3", "6/64/Strix_aluco_-_Tawny_Owl_XC563348.mp3",
-     "Alvaro Ortiz Troncoso", "CC BY SA 4.0"),
+    ("owl", "Strix aluco male.oga", "b/bf/Strix_aluco_male.oga", "Vianney Bajart", "CC BY SA 4.0"),
     ("motorbike", "Yamaha RX-100 accelerates to top speed.ogg", "b/b9/Yamaha_RX-100_accelerates_to_top_speed.ogg",
      "Marianoberna", "CC BY SA 4.0"),
     ("ship", "Cruise ship Albatros ship horn.ogg", "0/07/Cruise_ship_Albatros_ship_horn.ogg",
      "Tvabutzku1234", "CC0"),
     ("duck", "Anas platyrhynchos - Mallard XC112828.mp3", "2/28/Anas_platyrhynchos_-_Mallard_XC112828.mp3",
      "Jonathon Jongsma", "CC BY SA 3.0"),
-    ("bus", "Merced The Bus Gillig engine start.ogg", "4/4c/Merced_The_Bus_Gillig_engine_start.ogg",
-     "Evan0512", "CC BY SA 4.0"),
+    ("bus", "WWS CityBusMANSG220horn.ogg", "3/39/WWS_CityBusMANSG220horn.ogg",
+     "Work With Sounds / Technical Museum of Slovenia", "CC BY 4.0"),
 ]
+# Join separate phrases of a call so the excerpt keeps the whole hoot without the long pause.
+PHRASES = {"owl": [(0.4, 1.55), (4.95, 7.3)], "bus": [(14.85, 18.3)]}
+CLIP_SECONDS = 3.5
+TARGET_LUFS = -20
 
 
 def download(url, target):
@@ -61,8 +65,16 @@ def download(url, target):
         target.write_bytes(response.read())
 
 
+def loudness(path):
+    report = subprocess.run([
+        "ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-af", "ebur128", "-f", "null", "-",
+    ], check=True, capture_output=True, text=True).stderr
+    summary = report[report.rindex("Integrated loudness"):]
+    return float(summary.split("I:")[1].split("LUFS")[0])
+
+
 def convert(source, target):
-    duration = 5 if target.stem == "elephant" else 3.5 if target.stem == "horse" else 2.5
+    duration = CLIP_SECONDS
     preview = subprocess.run([
         "ffmpeg", "-hide_banner", "-loglevel", "error", "-i", str(source),
         "-f", "f32le", "-ac", "1", "-ar", "8000", "-",
@@ -80,16 +92,24 @@ def convert(source, target):
         if energy > best_energy:
             best_energy, best_start = energy, offset
     start = max(0, best_start / 8000 - 0.08)
+    shaped = target.with_suffix(".shaped.wav")
+    # Every clip gets the same length, mono mix, tone shaping and fades so none stands out.
     subprocess.run([
         "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
-        "-ss", str(start), "-i", str(source), "-af",
+        "-ss", str(start), "-i", str(source), "-ac", "1", "-af",
         "silenceremove=start_periods=1:start_duration=0.03:start_threshold=-38dB,"
-        f"atrim=duration={duration},highpass=f=35,bass=g=1.5:f=180,"
-        "loudnorm=I=-20:TP=-3:LRA=7,"
-        f"afade=t=in:d=0.04,afade=t=out:st={duration - 0.2}:d=0.2",
-        "-ar", "44100", "-codec:a", "libmp3lame",
-        "-b:a", "192k", "-map_metadata", "-1", str(target),
+        f"apad=whole_dur={duration},atrim=duration={duration},"
+        "highpass=f=45,bass=g=1.5:f=180,lowpass=f=14000,"
+        f"afade=t=in:d=0.04,afade=t=out:st={duration - 0.25}:d=0.25",
+        "-ar", "44100", str(shaped),
     ], check=True)
+    gain = TARGET_LUFS - loudness(shaped)
+    subprocess.run([
+        "ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(shaped),
+        "-af", f"volume={gain:.2f}dB,alimiter=limit=0.7:attack=2:release=60:level=false",
+        "-ar", "44100", "-codec:a", "libmp3lame", "-b:a", "192k", "-map_metadata", "-1", str(target),
+    ], check=True)
+    shaped.unlink()
 
 
 def main():
@@ -113,7 +133,20 @@ def main():
                 "id": name, "author": author, "originalLicense": license_name,
                 "source": f"https://freesound.org/s/{source_id}/",
                 "datasetFile": f"{recording}.wav", "download": url,
-                "changes": "Prominent short excerpt, opening silence trimmed, gentle low frequency warmth, volume matched, gentle edge fades, 192 kbps MP3 preserving source channels.",
+                "changes": "Prominent 3.5 second excerpt, opening silence trimmed, mixed to mono, gentle low frequency warmth, matched to -20 LUFS, gentle edge fades, 192 kbps MP3.",
+            })
+            print(f"Prepared {name}", flush=True)
+
+        for name, url, author, source_id, license_name in FREESOUND:
+            if selected and name not in selected:
+                continue
+            original = temporary / f"{name}.mp3"
+            download(url, original)
+            convert(original, AUDIO / f"{name}.mp3")
+            sources.append({
+                "id": name, "author": author, "originalLicense": license_name,
+                "source": f"https://freesound.org/s/{source_id}/", "download": url,
+                "changes": "Prominent 3.5 second excerpt of the high quality preview, opening silence trimmed, mixed to mono, gentle low frequency warmth, matched to -20 LUFS, gentle edge fades, 192 kbps MP3.",
             })
             print(f"Prepared {name}", flush=True)
 
@@ -123,40 +156,27 @@ def main():
             url = f"https://upload.wikimedia.org/wikipedia/commons/{path}"
             original = temporary / f"{name}{Path(title).suffix}"
             download(url, original)
+            if name in PHRASES:
+                joined = temporary / f"{name}-phrases.wav"
+                parts = "".join(f"[0:a]atrim={start}:{end},asetpts=PTS-STARTPTS[p{index}];"
+                                for index, (start, end) in enumerate(PHRASES[name]))
+                gaps = "".join(f"[p{index}]apad=pad_dur=0.15[g{index}];" for index in range(len(PHRASES[name])))
+                joined_inputs = "".join(f"[g{index}]" for index in range(len(PHRASES[name])))
+                subprocess.run([
+                    "ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(original),
+                    "-filter_complex", f"{parts}{gaps}{joined_inputs}concat=n={len(PHRASES[name])}:v=0:a=1",
+                    str(joined),
+                ], check=True)
+                original = joined
             convert(original, AUDIO / f"{name}.mp3")
             sources.append({
                 "id": name, "author": author, "originalLicense": license_name,
                 "source": f"https://commons.wikimedia.org/wiki/File:{quote(title)}",
                 "download": url,
-                "changes": "Prominent short excerpt, opening silence trimmed, gentle low frequency warmth, volume matched, gentle edge fades, 192 kbps MP3 preserving source channels. ShareAlike excerpts retain their original licence.",
+                "changes": "Prominent 3.5 second excerpt, opening silence trimmed, mixed to mono, gentle low frequency warmth, matched to -20 LUFS, gentle edge fades, 192 kbps MP3. ShareAlike excerpts retain their original licence.",
             })
             print(f"Prepared {name}", flush=True)
 
-        if selected:
-            (AUDIO / "sources.json").write_text(json.dumps(sources, indent=2) + "\n")
-            return
-        bell = temporary / "bicycle.wav"
-        rate = 44100
-        with wave.open(str(bell), "wb") as output:
-            output.setparams((1, 2, rate, 0, "NONE", "not compressed"))
-            samples = []
-            for index in range(rate * 3):
-                time = index / rate
-                value = 0
-                for onset in (0.12, 0.9):
-                    age = time - onset
-                    if age >= 0:
-                        envelope = min(age / 0.006, 1) * math.exp(-age * 5)
-                        value += envelope * (math.sin(2 * math.pi * 1400 * age)
-                                             + 0.4 * math.sin(2 * math.pi * 2160 * age))
-                samples.append(struct.pack("<h", round(value * 11000)))
-            output.writeframes(b"".join(samples))
-        convert(bell, AUDIO / "bicycle.mp3")
-    sources.append({
-        "id": "bicycle", "author": "Little Sound Safari",
-        "originalLicense": "CC0", "source": None,
-        "changes": "Original synthesised bicycle bell, released under CC0 1.0.",
-    })
     (AUDIO / "sources.json").write_text(json.dumps(sources, indent=2) + "\n")
 
 

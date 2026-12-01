@@ -1,9 +1,10 @@
-import { EdgeTTS } from "node-edge-tts";
-import { mkdir, writeFile, rename, stat, readFile } from "node:fs/promises";
-import { setTimeout as delay } from "node:timers/promises";
+import { KokoroTTS } from "kokoro-js";
+import { execFileSync } from "node:child_process";
+import { mkdir, writeFile, rm, stat, readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { sounds, narrationText, questionText } from "../data.js";
 
+const model = "onnx-community/Kokoro-82M-v1.0-ONNX";
 const directory = new URL("../audio/narration/", import.meta.url);
 await mkdir(directory, { recursive: true });
 const manifestUrl = new URL("manifest.json", directory);
@@ -18,20 +19,10 @@ const entries = [
   { id: "question-animal", text: questionText({ category: "animals" }) },
   { id: "question-vehicle", text: questionText({ category: "transport" }) },
 ];
-for (const [index, item] of entries.entries()) {
+let tts;
+for (const item of entries) {
   const { text } = item;
-  const question = item.id.startsWith("question-");
-  const settings = {
-    voice: "en-GB-MaisieNeural",
-    rate: question ? "+0%" : ["+4%", "+7%", "+2%"][index % 3],
-    pitch: question ? "+2Hz" : ["+0Hz", "+2Hz", "+1Hz"][index % 3],
-  };
-  const tts = new EdgeTTS({
-    ...settings,
-    lang: "en-GB",
-    outputFormat: "audio-24khz-96kbitrate-mono-mp3",
-    timeout: 20000,
-  });
+  const settings = { voice: "af_heart", speed: 0.78, model };
   const target = new URL(`${item.id}.mp3`, directory);
   const previous = manifest.find((entry) => entry.id === item.id);
   let existing = false;
@@ -43,19 +34,16 @@ for (const [index, item] of entries.entries()) {
     if (error.code !== "ENOENT") throw error;
   }
   if (!existing) {
-    for (let attempt = 1; attempt <= 3; attempt++) {
-      try {
-        await delay(4000);
-        const temporary = new URL(`${item.id}.tmp`, directory);
-        await tts.ttsPromise(text, fileURLToPath(temporary));
-        await rename(temporary, target);
-        break;
-      } catch (error) {
-        if (!error.message.includes("429") || attempt === 3) throw error;
-        console.warn(`Narration service is busy. Waiting ${attempt * 30} seconds before retrying.`);
-        await delay(attempt * 30000);
-      }
-    }
+    tts ??= await KokoroTTS.from_pretrained(model, { dtype: "fp32", device: "cpu" });
+    const audio = await tts.generate(text, { voice: settings.voice, speed: settings.speed });
+    const wav = new URL(`${item.id}.wav`, directory);
+    await audio.save(fileURLToPath(wav));
+    execFileSync("ffmpeg", [
+      "-v", "error", "-y", "-i", fileURLToPath(wav),
+      "-af", "silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse,apad=pad_dur=0.15,loudnorm=I=-16:TP=-1.5:LRA=11",
+      "-ar", "24000", "-ac", "1", "-b:a", "96k", fileURLToPath(target),
+    ]);
+    await rm(wav);
   }
   manifest = manifest.filter((entry) => entry.id !== item.id);
   manifest.push({ id: item.id, text, ...settings });

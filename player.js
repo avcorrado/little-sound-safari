@@ -44,31 +44,46 @@ export class SoundPlayer {
     this.audio.removeAttribute("src");
   }
 
-  async play(item, { question = false } = {}) {
+  async sequence(steps) {
     this.stop();
     const controller = new AbortController();
     this.controller = controller;
-    const { signal } = controller;
     try {
+      await steps(controller.signal);
+    } finally {
+      if (this.controller === controller) this.controller = null;
+    }
+  }
+
+  async playSound(item, repeats, signal) {
+    for (let repeat = 1; repeat <= repeats; repeat++) {
+      this.onStage("sound", item, repeat, repeats);
+      await this.playClip(`audio/${item.id}.mp3`, signal);
+      if (repeat < repeats) await wait(700, signal);
+    }
+  }
+
+  async playQuestion(item, signal) {
+    this.onStage("question", item);
+    const kind = item.category === "animals" ? "animal" : "vehicle";
+    await this.playClip(`audio/narration/question-${kind}.mp3`, signal);
+  }
+
+  async playName(item, signal) {
+    this.onStage("name", item);
+    await this.playClip(`audio/narration/${item.id}.mp3`, signal);
+  }
+
+  play(item, { question = false, repeats = 1 } = {}) {
+    return this.sequence(async (signal) => {
       if (question) {
-        this.onStage("question", item);
-        const kind = item.category === "animals" ? "animal" : "vehicle";
-        await this.playClip(`audio/narration/question-${kind}.mp3`, signal);
+        await this.playQuestion(item, signal);
         await wait(350, signal);
       }
-      for (let repeat = 1; repeat <= 2; repeat++) {
-        this.onStage("sound", item, repeat, 2);
-        await this.playClip(`audio/${item.id}.mp3`, signal);
-        if (repeat < 2) await wait(400, signal);
-      }
+      await this.playSound(item, repeats, signal);
       await wait(300, signal);
-      this.onStage("name", item);
-      await this.playClip(`audio/narration/${item.id}.mp3`, signal);
-    } finally {
-      if (this.controller === controller) {
-        this.controller = null;
-      }
-    }
+      await this.playName(item, signal);
+    });
   }
 
   playClip(source, signal) {
