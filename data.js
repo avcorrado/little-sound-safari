@@ -35,5 +35,5 @@ export function narrationText(item) {
 }
 
 export function questionText(item) {
-  return item.category === "animals" ? "What is this animal?" : "What is this vehicle?";
+  return item.category === "animals" ? "What animal makes this noise?" : "What vehicle makes this noise?";
 }

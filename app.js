@@ -26,7 +26,7 @@ const player = new SoundPlayer((stage, item, repeat, total) => {
 });
 
 function updateMusicLevel() {
-  music.volume = Number(document.querySelector("#volume").value) * 0.65;
+  music.volume = Number(document.querySelector("#volume").value) * 0.3;
 }
 
 function stopMusic() {

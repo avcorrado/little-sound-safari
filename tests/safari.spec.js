@@ -171,7 +171,7 @@ test("music runs only during a tour and stops on manual taps", async ({ page }) 
   await expect(page.locator("#music")).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator("#stop")).toBeHidden();
   const music = await page.evaluate(() => window.playbackEvents.find((event) => event.type === "music"));
-  expect(music.volume).toBeLessThan(0.65);
+  expect(music.volume).toBeLessThanOrEqual(0.2);
   expect(await page.evaluate(() => window.playbackEvents.some(event => event.type === "music-stopped"))).toBe(true);
   await page.locator("#auto-play").click();
   await page.locator("#stop").click();
@@ -231,7 +231,8 @@ test("all shipped sounds and voice phrases decode and every sound is attributed"
         if (!response.ok) throw new Error(`Missing ${id}`);
         const audio = await context.decodeAudioData(await response.arrayBuffer());
         const samples = audio.getChannelData(0);
-        return { id, duration: audio.duration, peak: samples.reduce((max, value) => Math.max(max, Math.abs(value)), 0) };
+        const rms = Math.sqrt(samples.reduce((sum, value) => sum + value * value, 0) / samples.length);
+        return { id, duration: audio.duration, rms, peak: samples.reduce((max, value) => Math.max(max, Math.abs(value)), 0) };
       }));
       return {
         clips,
@@ -245,7 +246,8 @@ test("all shipped sounds and voice phrases decode and every sound is attributed"
   expect(result.clips).toHaveLength(59);
   expect(result.phrasesMatch).toBe(true);
   expect(result.vowelPhrases).toEqual(["It's an elephant!", "It's an owl!", "It's an aeroplane!", "It's an emergency vehicle!"]);
-  expect(result.questions).toEqual(["What is this animal?", "What is this vehicle?"]);
+  expect(result.questions).toEqual(["What animal makes this noise?", "What vehicle makes this noise?"]);
+  expect(result.clips.find((clip) => clip.id === "music").rms).toBeLessThan(0.06);
   expect(result.sourceManifest.find((entry) => entry.id === "cat").author).toBe("tuberatanka");
   expect(result.sourceManifest.find((entry) => entry.id === "pig").author).toBe("felix.blume");
   expect(result.clips.find((clip) => clip.id === "pig").duration).toBeGreaterThan(2);

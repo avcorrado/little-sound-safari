@@ -2,151 +2,211 @@
   {
     "id": "cow",
     "text": "It's a cow!",
-    "voice": "en-GB-SoniaNeural"
+    "voice": "en-GB-MaisieNeural",
+    "rate": "+4%",
+    "pitch": "+0Hz"
   },
   {
     "id": "dog",
     "text": "It's a dog!",
-    "voice": "en-GB-SoniaNeural"
+    "voice": "en-GB-MaisieNeural",
+    "rate": "+7%",
+    "pitch": "+2Hz"
   },
   {
     "id": "cat",
     "text": "It's a cat!",
-    "voice": "en-GB-SoniaNeural"
+    "voice": "en-GB-MaisieNeural",
+    "rate": "+2%",
+    "pitch": "+1Hz"
   },
   {
     "id": "sheep",
     "text": "It's a sheep!",
-    "voice": "en-GB-SoniaNeural"
+    "voice": "en-GB-MaisieNeural",
+    "rate": "+4%",
+    "pitch": "+0Hz"
   },
   {
     "id": "pig",
     "text": "It's a pig!",
-    "voice": "en-GB-SoniaNeural"
+    "voice": "en-GB-MaisieNeural",
+    "rate": "+7%",
+    "pitch": "+2Hz"
   },
   {
     "id": "frog",
     "text": "It's a frog!",
-    "voice": "en-GB-SoniaNeural"
+    "voice": "en-GB-MaisieNeural",
+    "rate": "+2%",
+    "pitch": "+1Hz"
   },
   {
     "id": "rooster",
     "text": "It's a rooster!",
-    "voice": "en-GB-SoniaNeural"
+    "voice": "en-GB-MaisieNeural",
+    "rate": "+4%",
+    "pitch": "+0Hz"
   },
   {
     "id": "hen",
     "text": "It's a hen!",
-    "voice": "en-GB-SoniaNeural"
+    "voice": "en-GB-MaisieNeural",
+    "rate": "+7%",
+    "pitch": "+2Hz"
   },
   {
     "id": "duck",
     "text": "It's a duck!",
-    "voice": "en-GB-SoniaNeural"
+    "voice": "en-GB-MaisieNeural",
+    "rate": "+2%",
+    "pitch": "+1Hz"
   },
   {
     "id": "horse",
     "text": "It's a horse!",
-    "voice": "en-GB-SoniaNeural"
+    "voice": "en-GB-MaisieNeural",
+    "rate": "+4%",
+    "pitch": "+0Hz"
   },
   {
     "id": "lion",
     "text": "It's a lion!",
-    "voice": "en-GB-SoniaNeural"
+    "voice": "en-GB-MaisieNeural",
+    "rate": "+7%",
+    "pitch": "+2Hz"
   },
   {
     "id": "elephant",
     "text": "It's an elephant!",
-    "voice": "en-GB-SoniaNeural"
+    "voice": "en-GB-MaisieNeural",
+    "rate": "+2%",
+    "pitch": "+1Hz"
   },
   {
     "id": "donkey",
     "text": "It's a donkey!",
-    "voice": "en-GB-SoniaNeural"
+    "voice": "en-GB-MaisieNeural",
+    "rate": "+4%",
+    "pitch": "+0Hz"
   },
   {
     "id": "owl",
     "text": "It's an owl!",
-    "voice": "en-GB-SoniaNeural"
+    "voice": "en-GB-MaisieNeural",
+    "rate": "+7%",
+    "pitch": "+2Hz"
   },
   {
     "id": "bird",
     "text": "It's a bird!",
-    "voice": "en-GB-SoniaNeural"
+    "voice": "en-GB-MaisieNeural",
+    "rate": "+2%",
+    "pitch": "+1Hz"
   },
   {
     "id": "crow",
     "text": "It's a crow!",
-    "voice": "en-GB-SoniaNeural"
+    "voice": "en-GB-MaisieNeural",
+    "rate": "+4%",
+    "pitch": "+0Hz"
   },
   {
     "id": "bee",
     "text": "It's a bee!",
-    "voice": "en-GB-SoniaNeural"
+    "voice": "en-GB-MaisieNeural",
+    "rate": "+7%",
+    "pitch": "+2Hz"
   },
   {
     "id": "cricket",
     "text": "It's a cricket!",
-    "voice": "en-GB-SoniaNeural"
+    "voice": "en-GB-MaisieNeural",
+    "rate": "+2%",
+    "pitch": "+1Hz"
   },
   {
     "id": "car",
     "text": "It's a car!",
-    "voice": "en-GB-SoniaNeural"
+    "voice": "en-GB-MaisieNeural",
+    "rate": "+4%",
+    "pitch": "+0Hz"
   },
   {
     "id": "train",
     "text": "It's a train!",
-    "voice": "en-GB-SoniaNeural"
+    "voice": "en-GB-MaisieNeural",
+    "rate": "+7%",
+    "pitch": "+2Hz"
   },
   {
     "id": "plane",
     "text": "It's an aeroplane!",
-    "voice": "en-GB-SoniaNeural"
+    "voice": "en-GB-MaisieNeural",
+    "rate": "+2%",
+    "pitch": "+1Hz"
   },
   {
     "id": "helicopter",
     "text": "It's a helicopter!",
-    "voice": "en-GB-SoniaNeural"
+    "voice": "en-GB-MaisieNeural",
+    "rate": "+4%",
+    "pitch": "+0Hz"
   },
   {
     "id": "emergency",
     "text": "It's an emergency vehicle!",
-    "voice": "en-GB-SoniaNeural"
+    "voice": "en-GB-MaisieNeural",
+    "rate": "+7%",
+    "pitch": "+2Hz"
   },
   {
     "id": "bicycle",
     "text": "It's a bicycle!",
-    "voice": "en-GB-SoniaNeural"
+    "voice": "en-GB-MaisieNeural",
+    "rate": "+2%",
+    "pitch": "+1Hz"
   },
   {
     "id": "motorbike",
     "text": "It's a motorbike!",
-    "voice": "en-GB-SoniaNeural"
+    "voice": "en-GB-MaisieNeural",
+    "rate": "+4%",
+    "pitch": "+0Hz"
   },
   {
     "id": "truck",
     "text": "It's a truck!",
-    "voice": "en-GB-SoniaNeural"
+    "voice": "en-GB-MaisieNeural",
+    "rate": "+7%",
+    "pitch": "+2Hz"
   },
   {
     "id": "bus",
     "text": "It's a bus!",
-    "voice": "en-GB-SoniaNeural"
+    "voice": "en-GB-MaisieNeural",
+    "rate": "+2%",
+    "pitch": "+1Hz"
   },
   {
     "id": "ship",
     "text": "It's a ship!",
-    "voice": "en-GB-SoniaNeural"
+    "voice": "en-GB-MaisieNeural",
+    "rate": "+4%",
+    "pitch": "+0Hz"
   },
   {
     "id": "question-animal",
-    "text": "What is this animal?",
-    "voice": "en-GB-SoniaNeural"
+    "text": "What animal makes this noise?",
+    "voice": "en-GB-MaisieNeural",
+    "rate": "+0%",
+    "pitch": "+2Hz"
   },
   {
     "id": "question-vehicle",
-    "text": "What is this vehicle?",
-    "voice": "en-GB-SoniaNeural"
+    "text": "What vehicle makes this noise?",
+    "voice": "en-GB-MaisieNeural",
+    "rate": "+0%",
+    "pitch": "+2Hz"
   }
 ]
