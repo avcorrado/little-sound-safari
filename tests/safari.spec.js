@@ -34,6 +34,27 @@ async function fakePlayback(page, { failSound = false, failNarration = false, fa
   }, { failSound, failNarration, failMusic });
 }
 
+async function startTour(page, choice) {
+  await page.locator("#auto-play").click();
+  await expect(page.locator(".scene-choose")).toBeVisible();
+  const pick = choice ?? await page.locator(".filter.active").getAttribute("data-category");
+  await page.locator(`.choose[data-choice="${pick}"]`).click();
+}
+
+test("tour starts with an animals, vehicles or both chooser", async ({ page }) => {
+  await fakePlayback(page);
+  await page.goto("/");
+  await page.locator("#auto-play").click();
+  await expect(page.locator(".choose")).toHaveText(["🐮Animals", "🚂Vehicles", "🐮🚂Both"]);
+  await page.locator('.choose[data-choice="animals"]').click();
+  await expect(page.locator(".title-panel")).toHaveText(/GUESS THE\s*ANIMAL\s*SOUNDS/);
+  await expect(page.locator('.filter[data-category="animals"]')).toHaveAttribute("aria-pressed", "true");
+  const titles = await page.locator("#title-grid img").evaluateAll((images) => images.map((image) => image.getAttribute("src").split("/").pop().replace(".jpg", "")));
+  const animals = await page.evaluate(async () => (await import("/data.js")).sounds.filter((sound) => sound.category === "animals").map((sound) => sound.id));
+  expect(titles.every((id) => animals.includes(id))).toBe(true);
+  await page.locator("#show-stop").click();
+});
+
 test("starts quietly and a picture tap plays a question, one sound, then the answer", async ({ page }) => {
   await fakePlayback(page);
   await page.goto("/");
@@ -84,7 +105,7 @@ test("questions default off on manual taps and can also be disabled for tours", 
   ]);
   await page.evaluate(() => { window.playbackEvents = []; });
   await page.locator("#questions").uncheck();
-  await page.locator("#auto-play").click();
+  await startTour(page);
   await expect.poll(() => page.evaluate(() => window.playbackEvents.some(event => event.type === "narration"))).toBe(true);
   await page.locator("#show-stop").click();
   expect(await page.evaluate(() => window.playbackEvents.some(event => event.type === "question"))).toBe(false);
@@ -98,14 +119,21 @@ test("tour is a guessing show that plays each transport twice, reveals it, then 
   await page.locator("#pace option:checked").evaluate((option) => { option.value = "5"; });
   await page.evaluate(() => {
     window.scenes = [];
+    window.reveals = [];
     new MutationObserver(() => {
       const scene = document.querySelector("#show").dataset.scene;
-      if (scene && window.scenes.at(-1) !== scene) window.scenes.push(scene);
+      if (scene && window.scenes.at(-1) !== scene) {
+        window.scenes.push(scene);
+        const photo = document.querySelector("#reveal-photo");
+        if (scene === "reveal") window.reveals.push({ src: photo.getAttribute("src"), complete: photo.complete && photo.naturalWidth > 0, theme: document.querySelector(".scene-listen").dataset.theme });
+      }
     }).observe(document.querySelector("#show"), { attributes: true });
   });
-  await page.locator("#auto-play").click();
+  await startTour(page);
   await expect(page.locator("#show")).toBeVisible();
   await expect(page.locator(".title-panel")).toHaveText(/GUESS THE\s*VEHICLE\s*SOUNDS/);
+  await expect(page.locator("#show-options .grownup-panel")).toHaveCount(1);
+  await expect(page.locator("#show-options .filters")).toHaveCount(1);
   await expect(page.locator("#show")).toBeHidden({ timeout: 25000 });
   await expect(page.locator("#status")).toContainText("That's the end!");
   const events = await page.evaluate(() => window.playbackEvents);
@@ -114,9 +142,14 @@ test("tour is a guessing show that plays each transport twice, reveals it, then 
   expect(events.filter((event) => event.type === "sound")).toHaveLength(20);
   expect(events.filter((event) => event.type === "question").every((event) => event.src.endsWith("question-vehicle.mp3"))).toBe(true);
   const scenes = await page.evaluate(() => window.scenes);
-  expect(scenes.slice(0, 5)).toEqual(["title", "question", "listen", "reveal", "stripes"]);
+  expect(scenes.slice(0, 6)).toEqual(["choose", "title", "question", "listen", "reveal", "stripes"]);
   expect(scenes.at(-1)).toBe("end");
   expect(scenes.filter((scene) => scene === "reveal")).toHaveLength(10);
+  const reveals = await page.evaluate(() => window.reveals);
+  expect(reveals.map((reveal) => reveal.src)).toEqual(files.map((file) => `photos/${file.replace(".mp3", ".jpg")}`));
+  expect(reveals.every((reveal) => reveal.complete && reveal.theme === "transport")).toBe(true);
+  await expect(page.locator("#show-options .grownup-panel")).toHaveCount(0);
+  expect(await page.evaluate(() => document.querySelector(".grownup-panel").nextElementSibling.classList.contains("sound-board"))).toBe(true);
   await expect(page.locator("#reveal-photo")).toHaveAttribute("src", "photos/ship.jpg");
   await expect(page.locator("#reveal-text")).toHaveText("it's a ship");
   await page.waitForTimeout(300);
@@ -128,11 +161,16 @@ test("the show counts down from the chosen guess time", async ({ page }) => {
   await fakePlayback(page);
   await page.addInitScript(() => { window.__safariTimeScale = 1; });
   await page.goto("/");
-  await page.locator("#auto-play").click();
+  await startTour(page);
   await expect(page.locator(".scene-listen")).toBeVisible({ timeout: 10000 });
   await expect(page.locator(".listen-title")).toHaveText("LISTEN CAREFULLY");
   await expect(page.locator("#stopwatch-count")).toHaveText("10");
   await expect(page.locator("#stopwatch-count")).toHaveText("8", { timeout: 4000 });
+  await expect(page.locator(".scene-listen")).toHaveCSS("background-image", /gradient/);
+  await page.locator("#show-options").getByRole("button", { name: "🐾 Animals", exact: true }).click();
+  await expect(page.locator("#show")).toBeVisible();
+  await expect(page.locator(".title-panel")).toHaveText(/GUESS THE\s*ANIMAL\s*SOUNDS/);
+  await expect(page.locator("#auto-play")).toHaveAttribute("aria-pressed", "true");
   await page.keyboard.press("Escape");
   await expect(page.locator("#show")).toBeHidden();
 });
@@ -144,7 +182,7 @@ test("rapid taps replace playback, and category changes and Escape cancel repeat
   await page.locator('.sound-card[data-id="cat"]').click();
   await expect(page.locator("#status")).toContainText("It's a cat! What shall we hear next?");
   expect(await page.evaluate(() => window.playbackEvents.filter((event) => event.type === "narration").map((event) => event.src))).toEqual(["audio/narration/cat.mp3"]);
-  await page.locator("#auto-play").click();
+  await startTour(page);
   await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "🚗 Transport", exact: true }).click();
   const count = await page.evaluate(() => window.playbackEvents.length);
@@ -161,13 +199,15 @@ test("volume reaches recordings and narration, and shuffle does not immediately 
   await page.goto("/");
   await page.locator("#volume").fill("0.3");
   await page.locator("#pace option:checked").evaluate((option) => { option.value = "5"; });
-  await page.locator("#auto-play").click();
+  await startTour(page);
   await expect.poll(async () => page.evaluate(() => window.playbackEvents.filter((event) => event.type === "narration").length), { timeout: 10000 }).toBeGreaterThanOrEqual(3);
   await page.locator("#show-stop").click();
   const events = await page.evaluate(() => window.playbackEvents);
   expect(events.filter((event) => event.type === "sound").every((event) => event.volume === 0.3)).toBe(true);
   expect(events.filter((event) => event.type === "narration").every((event) => event.volume === 0.3 * 0.45)).toBe(true);
   const files = events.filter((event) => event.type === "narration").map((event) => event.src);
+  const animals = await page.evaluate(async () => (await import("/data.js")).sounds.filter((sound) => sound.category === "animals").map((sound) => `audio/narration/${sound.id}.mp3`));
+  expect(files.every((file) => animals.includes(file))).toBe(true);
   expect(files[0]).not.toBe(files[1]);
   expect(files[1]).not.toBe(files[2]);
 });
@@ -175,7 +215,7 @@ test("volume reaches recordings and narration, and shuffle does not immediately 
 test("hiding the page cancels playback and never resumes it automatically", async ({ page }) => {
   await fakePlayback(page);
   await page.goto("/");
-  await page.locator("#auto-play").click();
+  await startTour(page);
   await page.evaluate(() => {
     Object.defineProperty(document, "hidden", { configurable: true, value: true });
     document.dispatchEvent(new Event("visibilitychange"));
@@ -193,11 +233,9 @@ test("hiding the page cancels playback and never resumes it automatically", asyn
 test("music runs only during a tour and stops on manual taps", async ({ page }) => {
   await fakePlayback(page);
   await page.goto("/");
-  await expect(page.locator("#music")).toHaveAttribute("aria-pressed", "false");
-  await page.locator("#music").click();
   await expect(page.locator("#music")).toHaveAttribute("aria-pressed", "true");
   expect(await page.evaluate(() => window.playbackEvents)).toEqual([]);
-  await page.locator("#auto-play").click();
+  await startTour(page);
   await expect.poll(() => page.evaluate(() => window.playbackEvents.filter(event => event.type === "music").length)).toBe(1);
   await page.locator("#show-stop").click();
   await page.locator('.sound-card[data-id="cow"]').click();
@@ -207,7 +245,7 @@ test("music runs only during a tour and stops on manual taps", async ({ page }) 
   const music = await page.evaluate(() => window.playbackEvents.find((event) => event.type === "music"));
   expect(music.volume).toBeLessThanOrEqual(0.2);
   expect(await page.evaluate(() => window.playbackEvents.some(event => event.type === "music-stopped"))).toBe(true);
-  await page.locator("#auto-play").click();
+  await startTour(page);
   await page.locator("#show-stop").click();
   await expect(page.locator("#music")).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator("#stop")).toBeHidden();
@@ -216,13 +254,12 @@ test("music runs only during a tour and stops on manual taps", async ({ page }) 
 test("music can be toggled off and is also stopped when the page is hidden", async ({ page }) => {
   await fakePlayback(page);
   await page.goto("/");
-  await page.locator("#music").click();
-  await page.locator("#auto-play").click();
+  await startTour(page);
   await page.locator("#show-stop").click();
   await page.locator("#music").click();
   await expect(page.locator("#music")).toHaveAttribute("aria-pressed", "false");
   await page.locator("#music").click();
-  await page.locator("#auto-play").click();
+  await startTour(page);
   await page.evaluate(() => {
     Object.defineProperty(document, "hidden", { configurable: true, value: true });
     document.dispatchEvent(new Event("visibilitychange"));
@@ -234,8 +271,7 @@ test("music can be toggled off and is also stopped when the page is hidden", asy
 test("music loading failures are shown explicitly", async ({ page }) => {
   await fakePlayback(page, { failMusic: true });
   await page.goto("/");
-  await page.locator("#music").click();
-  await page.locator("#auto-play").click();
+  await startTour(page);
   await expect(page.getByRole("alert")).toContainText("background music could not play");
   await expect(page.locator("#music")).toHaveAttribute("aria-pressed", "false");
 });
@@ -244,7 +280,7 @@ for (const options of [{ failSound: true }, { failNarration: true }]) {
   test(`playback failures are visible and stop the tour ${JSON.stringify(options)}`, async ({ page }) => {
     await fakePlayback(page, options);
     await page.goto("/");
-    await page.locator("#auto-play").click();
+    await startTour(page);
     await expect(page.getByRole("alert")).toBeVisible();
     await expect(page.locator("#auto-play")).toHaveAttribute("aria-pressed", "false");
     await expect(page.locator(".playing")).toHaveCount(0);
@@ -285,13 +321,14 @@ test("all shipped sounds and voice phrases decode and every sound is attributed"
   expect(result.questions).toEqual(["What animal makes this sound?", "What vehicle makes this sound?"]);
   expect(result.clips.find((clip) => clip.id === "music").rms).toBeLessThan(0.06);
   expect(result.sourceManifest.find((entry) => entry.id === "cat").author).toBe("tuberatanka");
-  expect(result.sourceManifest.find((entry) => entry.id === "pig").author).toBe("felix.blume");
+  expect(result.sourceManifest.find((entry) => entry.id === "pig").author).toBe("Clément_Baudet");
+  expect(result.sourceManifest.find((entry) => entry.id === "train").author).toBe("Alex Alex Lep");
   expect(result.clips.find((clip) => clip.id === "pig").duration).toBeGreaterThan(2);
   expect(result.clips.find(clip => clip.id === "elephant").duration).toBeGreaterThan(2.5);
   expect(result.clips.find(clip => clip.id === "horse").duration).toBeGreaterThan(2.5);
   for (const clip of result.clips) {
     expect(clip.duration, clip.id).toBeGreaterThan(0.25);
-    expect(clip.duration, clip.id).toBeLessThan(clip.id === "music" ? 25 : 5.2);
+    expect(clip.duration, clip.id).toBeLessThan(clip.id === "music" ? 65 : 5.2);
     expect(clip.peak, clip.id).toBeGreaterThan(0.01);
     expect(clip.peak, clip.id).toBeLessThan(0.95);
   }
@@ -305,7 +342,7 @@ test("all shipped sounds and voice phrases decode and every sound is attributed"
     }));
   });
   expect(photos).toHaveLength(56);
-  expect(new Set(photos)).toEqual(new Set(["1280x720", "480x270"]));
+  expect(new Set(photos)).toEqual(new Set(["1920x1080", "480x270"]));
   await page.goto("/credits.html");
   await expect(page.locator("#credits-body tr")).toHaveCount(28);
   await expect(page.locator("#photo-credits-body tr")).toHaveCount(28);

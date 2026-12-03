@@ -18,10 +18,13 @@ format of popular "guess the animal sound" videos:
 5. Colourful stripes of animal stickers sliding across between rounds.
 6. "THE END" after every picture in the category has played once.
 
-Shuffle is on by default. Choose Animals, Transport, or All sounds. Stop at any
-time with the Stop button or Escape. Changing categories or hiding the page
-stops everything. Optional playful background music runs only during tours.
-All controls are above the sound board. Voice volume defaults to 45% of the
+Play tour opens full screen and asks whether to guess animals, vehicles or
+both. Both plays all the animals first, then all the vehicles. The listening scene shows
+a sunny meadow for animals and a town street for vehicles. Shuffle and tour
+music are on by default. Scroll down during a tour for the grown up options;
+changing category there restarts the tour. Stop at any time with the Stop
+button or Escape. Hiding the page stops everything. Music plays only during
+tours. On the home page the controls are above the sound board. Voice volume defaults to 45% of the
 main volume and has its own slider. Music uses 30% of the main volume.
 
 The show's artwork, cartoon child, stopwatch and stripes are original. No
@@ -68,11 +71,12 @@ The application code is MIT licensed. Audio has separate Creative Commons
 terms and is intended for noncommercial use. See [the credits](credits.html)
 and [the source manifest](audio/sources.json) for creator attribution, links,
 licences, and processing details. Real recordings come from
-[ESC 50](https://github.com/karolpiczak/ESC-50) and Wikimedia Commons.
-ShareAlike excerpts retain their respective licences. The upbeat family
-background music is original and dedicated to CC0. The original
-116 BPM loop combines bright bells, plucked chords, bass, and soft percussion.
-It does not use or imitate a particular song or YouTube recording.
+[ESC 50](https://github.com/karolpiczak/ESC-50), Freesound and Wikimedia
+Commons. ShareAlike excerpts retain their respective licences. Tour music is
+"Monkeys Spinning Monkeys" Kevin MacLeod (incompetech.com), Licensed under
+Creative Commons: By Attribution 4.0 License
+(http://creativecommons.org/licenses/by/4.0/). The first minute is used with
+fades, mixed quietly beneath the game.
 Sound effects use prominent 3.5 second mono excerpts matched to -20 LUFS with
 gentle warmth, exported at 192 kbps, so every sound plays at a similar level.
 Export quality cannot restore detail missing from an original recording.
@@ -85,7 +89,7 @@ python3 scripts/prepare-music.py
 ```
 
 Narration uses the open [Kokoro 82M](https://huggingface.co/hexgrad/Kokoro-82M)
-text to speech model (Apache 2.0) with its Heart voice at 0.78 speed, a slower
+text to speech model (Apache 2.0) with its British Emma voice (bf_emma) at 0.78 speed, a slower
 pace for toddlers. Clips are generated once, trimmed, loudness matched and
 served as static MP3s. To regenerate missing or outdated voice clips:
 

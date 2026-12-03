@@ -5,31 +5,31 @@
     "originalLicense": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Cow_(Fleckvieh_breed)_Oeschinensee_Slaunger_2009-07-07.jpg",
-    "changes": "Resized and cropped to 1280 by 720 pixels, plus a 480 by 270 copy."
+    "changes": "Resized and cropped to 1920 by 1080 pixels, plus a 480 by 270 copy."
   },
   {
     "id": "dog",
-    "author": "Brodo (Commons uploader)",
-    "originalLicense": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:Beagle_600.jpg",
-    "changes": "Resized and cropped to 1280 by 720 pixels, plus a 480 by 270 copy."
+    "author": "Trougnouf (Benoit Brummer)",
+    "originalLicense": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Beagle_in_Viroinval_(DSC04556).jpg",
+    "changes": "Resized and cropped to 1920 by 1080 pixels, plus a 480 by 270 copy."
   },
   {
     "id": "cat",
-    "author": "Karin Langner-Bahmann, upload von Martin Bahmann",
-    "originalLicense": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:Siam_lilacpoint.jpg",
-    "changes": "Resized and cropped to 1280 by 720 pixels, plus a 480 by 270 copy."
+    "author": "Anil Öztas",
+    "originalLicense": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Felis_catus,_Gra%C4%8Dac_(HR)_--_2022_--_0025.jpg",
+    "changes": "Resized and cropped to 1920 by 1080 pixels, plus a 480 by 270 copy."
   },
   {
     "id": "sheep",
-    "author": "Keith Weller",
-    "originalLicense": "Public domain",
-    "licenseUrl": "",
-    "source": "https://commons.wikimedia.org/wiki/File:Flock_of_sheep.jpg",
-    "changes": "Resized and cropped to 1280 by 720 pixels, plus a 480 by 270 copy."
+    "author": "Romaniviatores",
+    "originalLicense": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:06_Ewe_with_her_two_lambs_in_Wester_Ross_by_Romaniviatores.jpg",
+    "changes": "Resized and cropped to 1920 by 1080 pixels, plus a 480 by 270 copy."
   },
   {
     "id": "pig",
@@ -37,7 +37,7 @@
     "originalLicense": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Standing_piglet_at_golden_hour_in_Don_Det_Laos.jpg",
-    "changes": "Resized and cropped to 1280 by 720 pixels, plus a 480 by 270 copy."
+    "changes": "Resized and cropped to 1920 by 1080 pixels, plus a 480 by 270 copy."
   },
   {
     "id": "frog",
@@ -45,15 +45,15 @@
     "originalLicense": "CC BY-SA 2.5",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
     "source": "https://commons.wikimedia.org/wiki/File:European_Common_Frog_Rana_temporaria.jpg",
-    "changes": "Resized and cropped to 1280 by 720 pixels, plus a 480 by 270 copy."
+    "changes": "Resized and cropped to 1920 by 1080 pixels, plus a 480 by 270 copy."
   },
   {
     "id": "rooster",
-    "author": "Tiia Monto",
-    "originalLicense": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Crowing_rooster.jpg",
-    "changes": "Resized and cropped to 1280 by 720 pixels, plus a 480 by 270 copy."
+    "author": "Gzen92",
+    "originalLicense": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Coq_(5).jpg",
+    "changes": "Resized and cropped to 1920 by 1080 pixels, plus a 480 by 270 copy."
   },
   {
     "id": "hen",
@@ -61,7 +61,7 @@
     "originalLicense": "CC0",
     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_Hen_(Unsplash).jpg",
-    "changes": "Resized and cropped to 1280 by 720 pixels, plus a 480 by 270 copy."
+    "changes": "Resized and cropped to 1920 by 1080 pixels, plus a 480 by 270 copy."
   },
   {
     "id": "duck",
@@ -69,15 +69,15 @@
     "originalLicense": "CC BY-SA 2.5",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
     "source": "https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_male_female_quadrat.jpg",
-    "changes": "Resized and cropped to 1280 by 720 pixels, plus a 480 by 270 copy."
+    "changes": "Resized and cropped to 1920 by 1080 pixels, plus a 480 by 270 copy."
   },
   {
     "id": "horse",
-    "author": "Nokota_Horses.jpg: François Marchal derivative work: Dana boomer (talk)",
+    "author": "Saffron Blaze",
     "originalLicense": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:Nokota_Horses_cropped.jpg",
-    "changes": "Resized and cropped to 1280 by 720 pixels, plus a 480 by 270 copy."
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Piebald_horse_in_the_Cotswolds.jpg",
+    "changes": "Resized and cropped to 1920 by 1080 pixels, plus a 480 by 270 copy."
   },
   {
     "id": "lion",
@@ -85,7 +85,7 @@
     "originalLicense": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg",
-    "changes": "Resized and cropped to 1280 by 720 pixels, plus a 480 by 270 copy."
+    "changes": "Resized and cropped to 1920 by 1080 pixels, plus a 480 by 270 copy."
   },
   {
     "id": "elephant",
@@ -93,23 +93,23 @@
     "originalLicense": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:178_Male_African_bush_elephant_in_Etosha_National_Park_Photo_by_Giles_Laurent.jpg",
-    "changes": "Resized and cropped to 1280 by 720 pixels, plus a 480 by 270 copy."
+    "changes": "Resized and cropped to 1920 by 1080 pixels, plus a 480 by 270 copy."
   },
   {
     "id": "donkey",
-    "author": "Adrian Pingstone",
-    "originalLicense": "Public domain",
-    "licenseUrl": "",
-    "source": "https://commons.wikimedia.org/wiki/File:Donkey_in_Clovelly,_North_Devon,_England.jpg",
-    "changes": "Resized and cropped to 1280 by 720 pixels, plus a 480 by 270 copy."
+    "author": "Jules Verne Times Two",
+    "originalLicense": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Donkey_(Equus_africanus_asinus)_at_Dev%C3%ADn_Castle_(Bratislava,_Slovakia)_julesvernex2.jpg",
+    "changes": "Resized and cropped to 1920 by 1080 pixels, plus a 480 by 270 copy."
   },
   {
     "id": "owl",
-    "author": "Martin Mecnarowski (http://www.photomecan.eu/)",
-    "originalLicense": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:Strix_aluco_3_(Martin_Mecnarowski).jpg",
-    "changes": "Resized and cropped to 1280 by 720 pixels, plus a 480 by 270 copy."
+    "author": "Ігор Червоненко",
+    "originalLicense": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BE%D0%B2%D0%B0_%D1%81%D1%96%D1%80%D0%B0.jpg",
+    "changes": "Resized and cropped to 1920 by 1080 pixels, plus a 480 by 270 copy."
   },
   {
     "id": "bird",
@@ -117,7 +117,7 @@
     "originalLicense": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Erithacus_rubecula_with_cocked_head.jpg",
-    "changes": "Resized and cropped to 1280 by 720 pixels, plus a 480 by 270 copy."
+    "changes": "Resized and cropped to 1920 by 1080 pixels, plus a 480 by 270 copy."
   },
   {
     "id": "crow",
@@ -125,7 +125,7 @@
     "originalLicense": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Carrion_crow_2022_04_05_05_02.jpg",
-    "changes": "Resized and cropped to 1280 by 720 pixels, plus a 480 by 270 copy."
+    "changes": "Resized and cropped to 1920 by 1080 pixels, plus a 480 by 270 copy."
   },
   {
     "id": "bee",
@@ -133,15 +133,15 @@
     "originalLicense": "CC BY-SA 2.5",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
     "source": "https://commons.wikimedia.org/wiki/File:Apis_mellifera_Western_honey_bee.jpg",
-    "changes": "Resized and cropped to 1280 by 720 pixels, plus a 480 by 270 copy."
+    "changes": "Resized and cropped to 1920 by 1080 pixels, plus a 480 by 270 copy."
   },
   {
     "id": "cricket",
-    "author": "Geyersberg, Professor emeritus Hans Schneider",
-    "originalLicense": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Acheta_domesticus,_adultes_Weibchen.jpg",
-    "changes": "Resized and cropped to 1280 by 720 pixels, plus a 480 by 270 copy."
+    "author": "Brian Gratwicke",
+    "originalLicense": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Acheta_domesticus.jpg",
+    "changes": "Resized and cropped to 1920 by 1080 pixels, plus a 480 by 270 copy."
   },
   {
     "id": "car",
@@ -149,7 +149,7 @@
     "originalLicense": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:White_Toyota_Corolla_sedan_in_San_Jose_California_dllu.jpg",
-    "changes": "Resized and cropped to 1280 by 720 pixels, plus a 480 by 270 copy."
+    "changes": "Resized and cropped to 1920 by 1080 pixels, plus a 480 by 270 copy."
   },
   {
     "id": "train",
@@ -157,7 +157,7 @@
     "originalLicense": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Number_4468_Mallard_in_York.jpg",
-    "changes": "Resized and cropped to 1280 by 720 pixels, plus a 480 by 270 copy."
+    "changes": "Resized and cropped to 1920 by 1080 pixels, plus a 480 by 270 copy."
   },
   {
     "id": "plane",
@@ -165,7 +165,7 @@
     "originalLicense": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
     "source": "https://commons.wikimedia.org/wiki/File:United_A320_N405UA_at_BOS_(33787222465).jpg",
-    "changes": "Resized and cropped to 1280 by 720 pixels, plus a 480 by 270 copy."
+    "changes": "Resized and cropped to 1920 by 1080 pixels, plus a 480 by 270 copy."
   },
   {
     "id": "helicopter",
@@ -173,7 +173,7 @@
     "originalLicense": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:VH-SUF_Taking_Off.jpg",
-    "changes": "Resized and cropped to 1280 by 720 pixels, plus a 480 by 270 copy."
+    "changes": "Resized and cropped to 1920 by 1080 pixels, plus a 480 by 270 copy."
   },
   {
     "id": "emergency",
@@ -181,7 +181,7 @@
     "originalLicense": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Stockholm,_ambulans,_2014,_21.jpg",
-    "changes": "Resized and cropped to 1280 by 720 pixels, plus a 480 by 270 copy."
+    "changes": "Resized and cropped to 1920 by 1080 pixels, plus a 480 by 270 copy."
   },
   {
     "id": "bicycle",
@@ -189,7 +189,7 @@
     "originalLicense": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Left_side_of_Flying_Pigeon.jpg",
-    "changes": "Resized and cropped to 1280 by 720 pixels, plus a 480 by 270 copy."
+    "changes": "Resized and cropped to 1920 by 1080 pixels, plus a 480 by 270 copy."
   },
   {
     "id": "motorbike",
@@ -197,7 +197,7 @@
     "originalLicense": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Ktm_motorcycle_side_view_114275_3840x2160.jpg",
-    "changes": "Resized and cropped to 1280 by 720 pixels, plus a 480 by 270 copy."
+    "changes": "Resized and cropped to 1920 by 1080 pixels, plus a 480 by 270 copy."
   },
   {
     "id": "truck",
@@ -205,7 +205,7 @@
     "originalLicense": "CC BY-SA 2.5",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
     "source": "https://commons.wikimedia.org/wiki/File:ERF_ECX_tractor_unit_2001.jpg",
-    "changes": "Resized and cropped to 1280 by 720 pixels, plus a 480 by 270 copy."
+    "changes": "Resized and cropped to 1920 by 1080 pixels, plus a 480 by 270 copy."
   },
   {
     "id": "bus",
@@ -213,7 +213,7 @@
     "originalLicense": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Abellio_LT157_(LTZ1157)_Holborn_Viaduct_20.01.2024.jpg",
-    "changes": "Resized and cropped to 1280 by 720 pixels, plus a 480 by 270 copy."
+    "changes": "Resized and cropped to 1920 by 1080 pixels, plus a 480 by 270 copy."
   },
   {
     "id": "ship",
@@ -221,6 +221,6 @@
     "originalLicense": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Icon_of_the_Seas_Puerto_Rico_2025_(cropped).jpg",
-    "changes": "Resized and cropped to 1280 by 720 pixels, plus a 480 by 270 copy."
+    "changes": "Resized and cropped to 1920 by 1080 pixels, plus a 480 by 270 copy."
   }
 ]

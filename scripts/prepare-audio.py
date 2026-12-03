@@ -12,14 +12,11 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 AUDIO = ROOT / "audio"
 RECORDINGS = [
-    ("pig", "2-158746-A-2", "felix.blume", "158746", "CC0"),
     ("cat", "2-110011-A-5", "tuberatanka", "110011", "CC0"),
     ("cow", "1-16568-A-3", "acclivity", "16568", "CC BY NC"),
     ("sheep", "1-121951-A-8", "odilonmarcenaro", "121951", "CC0"),
     ("rooster", "1-26806-A-1", "jimblodget", "26806", "CC BY"),
     ("hen", "1-18074-A-6", "acclivity", "18074", "CC BY NC"),
-    ("car", "1-17124-A-43", "cognito perceptu", "17124", "CC0"),
-    ("train", "1-119125-A-45", "Benboncan", "119125", "CC BY"),
     ("plane", "1-11687-A-47", "Bram", "11687", "CC BY"),
     ("helicopter", "1-172649-A-40", "senorstudy", "172649", "CC0"),
     ("emergency", "1-31482-A-42", "dobroide", "31482", "CC BY"),
@@ -31,6 +28,7 @@ RECORDINGS = [
 # High quality Freesound previews for sounds without a clean ESC or Commons recording.
 FREESOUND = [
     ("truck", "https://cdn.freesound.org/previews/667/667749_1661766-hq.mp3", "felix.blume", "667749", "CC0"),
+    ("pig", "https://cdn.freesound.org/previews/840/840658_4140359-hq.mp3", "Clément_Baudet", "840658", "CC0"),
     ("bicycle", "https://cdn.freesound.org/previews/546/546371_12222745-hq.mp3", "PanosA", "546371", "CC0"),
 ]
 COMMONS = [
@@ -52,9 +50,11 @@ COMMONS = [
      "Jonathon Jongsma", "CC BY SA 3.0"),
     ("bus", "WWS CityBusMANSG220horn.ogg", "3/39/WWS_CityBusMANSG220horn.ogg",
      "Work With Sounds / Technical Museum of Slovenia", "CC BY 4.0"),
+    ("car", "Car Horn.wav", "8/8c/Car_Horn.wav", "15HPanska_Ruttner_Jan", "CC0"),
+    ("train", "Parovoz sound.ogg", "c/c6/Parovoz_sound.ogg", "Alex Alex Lep", "Public domain"),
 ]
 # Join separate phrases of a call so the excerpt keeps the whole hoot without the long pause.
-PHRASES = {"owl": [(0.4, 1.55), (4.95, 7.3)], "bus": [(14.85, 18.3)]}
+PHRASES = {"owl": [(0.4, 1.55), (4.95, 7.3)], "bus": [(14.85, 18.3)], "pig": [(166.4, 170.2)], "car": [(0.45, 0.85), (1.85, 2.3)]}
 CLIP_SECONDS = 3.5
 TARGET_LUFS = -20
 
@@ -71,6 +71,22 @@ def loudness(path):
     ], check=True, capture_output=True, text=True).stderr
     summary = report[report.rindex("Integrated loudness"):]
     return float(summary.split("I:")[1].split("LUFS")[0])
+
+
+def join_phrases(name, original, temporary):
+    if name not in PHRASES:
+        return original
+    joined = temporary / f"{name}-phrases.wav"
+    parts = "".join(f"[0:a]atrim={start}:{end},asetpts=PTS-STARTPTS[p{index}];"
+                    for index, (start, end) in enumerate(PHRASES[name]))
+    gaps = "".join(f"[p{index}]apad=pad_dur=0.15[g{index}];" for index in range(len(PHRASES[name])))
+    joined_inputs = "".join(f"[g{index}]" for index in range(len(PHRASES[name])))
+    subprocess.run([
+        "ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(original),
+        "-filter_complex", f"{parts}{gaps}{joined_inputs}concat=n={len(PHRASES[name])}:v=0:a=1",
+        str(joined),
+    ], check=True)
+    return joined
 
 
 def convert(source, target):
@@ -142,6 +158,7 @@ def main():
                 continue
             original = temporary / f"{name}.mp3"
             download(url, original)
+            original = join_phrases(name, original, temporary)
             convert(original, AUDIO / f"{name}.mp3")
             sources.append({
                 "id": name, "author": author, "originalLicense": license_name,
@@ -156,18 +173,7 @@ def main():
             url = f"https://upload.wikimedia.org/wikipedia/commons/{path}"
             original = temporary / f"{name}{Path(title).suffix}"
             download(url, original)
-            if name in PHRASES:
-                joined = temporary / f"{name}-phrases.wav"
-                parts = "".join(f"[0:a]atrim={start}:{end},asetpts=PTS-STARTPTS[p{index}];"
-                                for index, (start, end) in enumerate(PHRASES[name]))
-                gaps = "".join(f"[p{index}]apad=pad_dur=0.15[g{index}];" for index in range(len(PHRASES[name])))
-                joined_inputs = "".join(f"[g{index}]" for index in range(len(PHRASES[name])))
-                subprocess.run([
-                    "ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(original),
-                    "-filter_complex", f"{parts}{gaps}{joined_inputs}concat=n={len(PHRASES[name])}:v=0:a=1",
-                    str(joined),
-                ], check=True)
-                original = joined
+            original = join_phrases(name, original, temporary)
             convert(original, AUDIO / f"{name}.mp3")
             sources.append({
                 "id": name, "author": author, "originalLicense": license_name,

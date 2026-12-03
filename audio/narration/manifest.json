@@ -2,210 +2,210 @@
   {
     "id": "cow",
     "text": "It's a cow!",
-    "voice": "af_heart",
+    "voice": "bf_emma",
     "speed": 0.78,
     "model": "onnx-community/Kokoro-82M-v1.0-ONNX"
   },
   {
     "id": "dog",
     "text": "It's a dog!",
-    "voice": "af_heart",
+    "voice": "bf_emma",
     "speed": 0.78,
     "model": "onnx-community/Kokoro-82M-v1.0-ONNX"
   },
   {
     "id": "cat",
     "text": "It's a cat!",
-    "voice": "af_heart",
+    "voice": "bf_emma",
     "speed": 0.78,
     "model": "onnx-community/Kokoro-82M-v1.0-ONNX"
   },
   {
     "id": "sheep",
     "text": "It's a sheep!",
-    "voice": "af_heart",
+    "voice": "bf_emma",
     "speed": 0.78,
     "model": "onnx-community/Kokoro-82M-v1.0-ONNX"
   },
   {
     "id": "pig",
     "text": "It's a pig!",
-    "voice": "af_heart",
+    "voice": "bf_emma",
     "speed": 0.78,
     "model": "onnx-community/Kokoro-82M-v1.0-ONNX"
   },
   {
     "id": "frog",
     "text": "It's a frog!",
-    "voice": "af_heart",
+    "voice": "bf_emma",
     "speed": 0.78,
     "model": "onnx-community/Kokoro-82M-v1.0-ONNX"
   },
   {
     "id": "rooster",
     "text": "It's a rooster!",
-    "voice": "af_heart",
+    "voice": "bf_emma",
     "speed": 0.78,
     "model": "onnx-community/Kokoro-82M-v1.0-ONNX"
   },
   {
     "id": "hen",
     "text": "It's a hen!",
-    "voice": "af_heart",
+    "voice": "bf_emma",
     "speed": 0.78,
     "model": "onnx-community/Kokoro-82M-v1.0-ONNX"
   },
   {
     "id": "duck",
     "text": "It's a duck!",
-    "voice": "af_heart",
+    "voice": "bf_emma",
     "speed": 0.78,
     "model": "onnx-community/Kokoro-82M-v1.0-ONNX"
   },
   {
     "id": "horse",
     "text": "It's a horse!",
-    "voice": "af_heart",
+    "voice": "bf_emma",
     "speed": 0.78,
     "model": "onnx-community/Kokoro-82M-v1.0-ONNX"
   },
   {
     "id": "lion",
     "text": "It's a lion!",
-    "voice": "af_heart",
+    "voice": "bf_emma",
     "speed": 0.78,
     "model": "onnx-community/Kokoro-82M-v1.0-ONNX"
   },
   {
     "id": "elephant",
     "text": "It's an elephant!",
-    "voice": "af_heart",
+    "voice": "bf_emma",
     "speed": 0.78,
     "model": "onnx-community/Kokoro-82M-v1.0-ONNX"
   },
   {
     "id": "donkey",
     "text": "It's a donkey!",
-    "voice": "af_heart",
+    "voice": "bf_emma",
     "speed": 0.78,
     "model": "onnx-community/Kokoro-82M-v1.0-ONNX"
   },
   {
     "id": "owl",
     "text": "It's an owl!",
-    "voice": "af_heart",
+    "voice": "bf_emma",
     "speed": 0.78,
     "model": "onnx-community/Kokoro-82M-v1.0-ONNX"
   },
   {
     "id": "bird",
     "text": "It's a bird!",
-    "voice": "af_heart",
+    "voice": "bf_emma",
     "speed": 0.78,
     "model": "onnx-community/Kokoro-82M-v1.0-ONNX"
   },
   {
     "id": "crow",
     "text": "It's a crow!",
-    "voice": "af_heart",
+    "voice": "bf_emma",
     "speed": 0.78,
     "model": "onnx-community/Kokoro-82M-v1.0-ONNX"
   },
   {
     "id": "bee",
     "text": "It's a bee!",
-    "voice": "af_heart",
+    "voice": "bf_emma",
     "speed": 0.78,
     "model": "onnx-community/Kokoro-82M-v1.0-ONNX"
   },
   {
     "id": "cricket",
     "text": "It's a cricket!",
-    "voice": "af_heart",
+    "voice": "bf_emma",
     "speed": 0.78,
     "model": "onnx-community/Kokoro-82M-v1.0-ONNX"
   },
   {
     "id": "car",
     "text": "It's a car!",
-    "voice": "af_heart",
+    "voice": "bf_emma",
     "speed": 0.78,
     "model": "onnx-community/Kokoro-82M-v1.0-ONNX"
   },
   {
     "id": "train",
     "text": "It's a train!",
-    "voice": "af_heart",
+    "voice": "bf_emma",
     "speed": 0.78,
     "model": "onnx-community/Kokoro-82M-v1.0-ONNX"
   },
   {
     "id": "plane",
     "text": "It's an aeroplane!",
-    "voice": "af_heart",
+    "voice": "bf_emma",
     "speed": 0.78,
     "model": "onnx-community/Kokoro-82M-v1.0-ONNX"
   },
   {
     "id": "helicopter",
     "text": "It's a helicopter!",
-    "voice": "af_heart",
+    "voice": "bf_emma",
     "speed": 0.78,
     "model": "onnx-community/Kokoro-82M-v1.0-ONNX"
   },
   {
     "id": "emergency",
     "text": "It's an emergency vehicle!",
-    "voice": "af_heart",
+    "voice": "bf_emma",
     "speed": 0.78,
     "model": "onnx-community/Kokoro-82M-v1.0-ONNX"
   },
   {
     "id": "bicycle",
     "text": "It's a bicycle!",
-    "voice": "af_heart",
+    "voice": "bf_emma",
     "speed": 0.78,
     "model": "onnx-community/Kokoro-82M-v1.0-ONNX"
   },
   {
     "id": "motorbike",
     "text": "It's a motorbike!",
-    "voice": "af_heart",
+    "voice": "bf_emma",
     "speed": 0.78,
     "model": "onnx-community/Kokoro-82M-v1.0-ONNX"
   },
   {
     "id": "truck",
     "text": "It's a truck!",
-    "voice": "af_heart",
+    "voice": "bf_emma",
     "speed": 0.78,
     "model": "onnx-community/Kokoro-82M-v1.0-ONNX"
   },
   {
     "id": "bus",
     "text": "It's a bus!",
-    "voice": "af_heart",
+    "voice": "bf_emma",
     "speed": 0.78,
     "model": "onnx-community/Kokoro-82M-v1.0-ONNX"
   },
   {
     "id": "ship",
     "text": "It's a ship!",
-    "voice": "af_heart",
+    "voice": "bf_emma",
     "speed": 0.78,
     "model": "onnx-community/Kokoro-82M-v1.0-ONNX"
   },
   {
     "id": "question-animal",
     "text": "What animal makes this sound?",
-    "voice": "af_heart",
+    "voice": "bf_emma",
     "speed": 0.78,
     "model": "onnx-community/Kokoro-82M-v1.0-ONNX"
   },
   {
     "id": "question-vehicle",
     "text": "What vehicle makes this sound?",
-    "voice": "af_heart",
+    "voice": "bf_emma",
     "speed": 0.78,
     "model": "onnx-community/Kokoro-82M-v1.0-ONNX"
   }

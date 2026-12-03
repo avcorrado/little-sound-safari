@@ -14,7 +14,7 @@ const musicButton = document.querySelector("#music");
 const music = new Audio("audio/music.mp3");
 music.loop = true;
 music.preload = "none";
-let musicEnabled = false;
+let musicEnabled = true;
 let musicGeneration = 0;
 let shuffled = true;
 const shuffleButton = document.querySelector("#shuffle");
@@ -23,6 +23,9 @@ const timeScale = window.__safariTimeScale ?? 1;
 const shirts = ["#e53935", "#1e88e5", "#43a047", "#fb8c00", "#8e24aa", "#00acc1"];
 const wordColours = ["#ff8a00", "#ff4fa0", "#8d5524", "#29b6f6", "#7cb342", "#ab47bc"];
 let stopwatchTimer;
+const panel = document.querySelector(".grownup-panel");
+const filters = document.querySelector(".filters");
+const homes = [panel, filters].map((element) => [element, element.parentElement, element.nextElementSibling]);
 
 const player = new SoundPlayer((stage, item, repeat, total) => {
   if (stage === "question") status.textContent = questionText(item);
@@ -146,12 +149,47 @@ function closeShow() {
   clearInterval(stopwatchTimer);
   show.hidden = true;
   delete show.dataset.scene;
+  for (const [element, parent, next] of homes) parent.insertBefore(element, next);
+  if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
 }
 
-function openShow(items) {
+const stripeEmoji = {
+  animals: ["🐶🐱🐷🐮🐸", "🦁🐵🐰🐻🐔", "🐼🐯🐨🦊🐤", "🐴🐑🐘🦉🐙"],
+  transport: ["🚗🚌🚒🚑🚓", "🚂🚁✈️🚢🚲", "🚜🚚🏍️🚀🚤", "🚕🚎🛵🚛🚃"],
+};
+
+function openShow() {
+  document.querySelector("#show-options").append(filters, panel);
+  show.hidden = false;
+  show.scrollTop = 0;
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+}
+
+function choose(signal) {
+  rainbow(document.querySelector("#choose-title"), "What shall we guess?");
+  scene("choose");
+  const buttons = [...document.querySelectorAll(".choose")];
+  buttons.find((button) => button.dataset.choice === category)?.focus();
+  return new Promise((resolve, reject) => {
+    const picked = (event) => { cleanup(); resolve(event.currentTarget.dataset.choice); };
+    const aborted = () => { cleanup(); reject(new DOMException("Aborted", "AbortError")); };
+    const cleanup = () => {
+      for (const button of buttons) button.removeEventListener("click", picked);
+      signal.removeEventListener("abort", aborted);
+    };
+    for (const button of buttons) button.addEventListener("click", picked);
+    signal.addEventListener("abort", aborted);
+  });
+}
+
+function prepareShow(items) {
   const kind = category === "animals" ? "ANIMAL" : category === "transport" ? "VEHICLE" : "ANIMAL & VEHICLE";
   document.querySelector("#title-kind").textContent = kind;
-  const pictures = [...items, ...sounds].slice(0, 12);
+  const animals = items.filter((item) => item.category === "animals");
+  const vehicles = items.filter((item) => item.category === "transport");
+  const mixed = animals.flatMap((item, index) => [item, vehicles[index]]).filter(Boolean);
+  const pool = animals.length && vehicles.length ? mixed : items;
+  const pictures = Array.from({ length: 12 }, (_, index) => pool[index % pool.length]);
   document.querySelector("#title-grid").replaceChildren(...pictures.map((item) => {
     const image = document.createElement("img");
     image.src = `photos/small/${item.id}.jpg`;
@@ -160,7 +198,15 @@ function openShow(items) {
   }));
   rainbow(document.querySelector("#question-card"), category === "transport" ? "What vehicle makes this sound?"
     : category === "animals" ? "What animal makes this sound?" : "What makes this sound?");
-  show.hidden = false;
+  const groups = category === "all" ? ["animals", "transport", "animals", "transport"] : Array(4).fill(category);
+  document.querySelectorAll(".stripe").forEach((stripe, index) => {
+    stripe.replaceChildren(...[...new Intl.Segmenter().segment(stripeEmoji[groups[index]][index])].map(({ segment }) => {
+      const span = document.createElement("span");
+      span.textContent = segment;
+      return span;
+    }));
+  });
+  document.querySelector("#end-photo").src = `photos/${category === "transport" ? "train" : "pig"}.jpg`;
   document.querySelector("#show-stop").focus();
 }
 
@@ -180,8 +226,7 @@ function startStopwatch(duration) {
   stopwatchTimer = setInterval(tick, 100);
 }
 
-function deck() {
-  const items = [...visibleSounds()];
+function mix(items) {
   if (!shuffled) return items;
   for (let index = items.length - 1; index > 0; index--) {
     const swap = Math.floor(Math.random() * (index + 1));
@@ -190,9 +235,18 @@ function deck() {
   return items;
 }
 
+function deck() {
+  const items = visibleSounds();
+  return ["animals", "transport"].flatMap((group) => mix(items.filter((item) => item.category === group)));
+}
+
 async function playRound(item, round, signal) {
   const guess = Number(document.querySelector("#guess-time").value) * timeScale;
   await player.sequence(async (step) => {
+    const photo = document.querySelector("#reveal-photo");
+    photo.src = `photos/${item.id}.jpg`;
+    const ready = photo.decode().catch(() => {});
+    document.querySelector(".scene-listen").dataset.theme = item.category;
     scene("listen");
     document.querySelector("#kid").style.setProperty("--shirt", shirts[round % shirts.length]);
     startStopwatch(guess);
@@ -206,7 +260,7 @@ async function playRound(item, round, signal) {
     await countdown;
     clearInterval(stopwatchTimer);
     const reveal = document.querySelector("#reveal-text");
-    document.querySelector("#reveal-photo").src = `photos/${item.id}.jpg`;
+    await ready;
     reveal.textContent = narrationText(item).replace("It's", "it's").replace("!", "");
     reveal.style.setProperty("--word", wordColours[round % wordColours.length]);
     scene("reveal");
@@ -217,7 +271,7 @@ async function playRound(item, round, signal) {
   await wait(Number(document.querySelector("#pace").value), signal);
 }
 
-async function start(item, tour) {
+async function start(item, tour, chosen = false) {
   stop();
   error.hidden = true;
   const controller = new AbortController();
@@ -233,9 +287,13 @@ async function start(item, tour) {
       if (!controller.signal.aborted) stop(`${narrationText(item)} What shall we hear next?`);
       return;
     }
-    const items = deck();
-    openShow(items);
+    openShow();
     startMusic();
+    if (!chosen) {
+      setCategory(await choose(controller.signal));
+    }
+    const items = deck();
+    prepareShow(items);
     scene("title");
     status.textContent = "Guess the sounds!";
     await wait(3500 * timeScale, controller.signal);
@@ -262,23 +320,29 @@ async function start(item, tour) {
   }
 }
 
+function setCategory(value) {
+  category = value;
+  for (const button of document.querySelectorAll(".filter")) {
+    const active = button.dataset.category === value;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+  }
+  rainbow(document.querySelector(".end-title"), "THE END");
+  renderCards();
+  const item = visibleSounds()[0];
+  document.querySelector("#featured-emoji").textContent = item.emoji;
+  document.querySelector("#featured-caption").textContent = `Meet the ${item.name.toLowerCase()}!`;
+  document.querySelector("#featured").setAttribute("aria-label", `Play ${item.name}`);
+  selected = null;
+}
+
 for (const filter of document.querySelectorAll(".filter")) {
   filter.addEventListener("click", () => {
+    const restart = automatic;
     stop();
     error.hidden = true;
-    category = filter.dataset.category;
-    for (const button of document.querySelectorAll(".filter")) {
-      const active = button === filter;
-      button.classList.toggle("active", active);
-      button.setAttribute("aria-pressed", String(active));
-    }
-    rainbow(document.querySelector(".end-title"), "THE END");
-renderCards();
-    const item = visibleSounds()[0];
-    document.querySelector("#featured-emoji").textContent = item.emoji;
-    document.querySelector("#featured-caption").textContent = `Meet the ${item.name.toLowerCase()}!`;
-    document.querySelector("#featured").setAttribute("aria-label", `Play ${item.name}`);
-    selected = null;
+    setCategory(filter.dataset.category);
+    if (restart) start(null, true, true);
   });
 }
 

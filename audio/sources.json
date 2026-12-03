@@ -1,14 +1,5 @@
 [
   {
-    "id": "pig",
-    "author": "felix.blume",
-    "originalLicense": "CC0",
-    "source": "https://freesound.org/s/158746/",
-    "datasetFile": "2-158746-A-2.wav",
-    "download": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/2-158746-A-2.wav",
-    "changes": "Prominent 3.5 second excerpt, opening silence trimmed, mixed to mono, gentle low frequency warmth, matched to -20 LUFS, gentle edge fades, 192 kbps MP3."
-  },
-  {
     "id": "cat",
     "author": "tuberatanka",
     "originalLicense": "CC0",
@@ -51,24 +42,6 @@
     "source": "https://freesound.org/s/18074/",
     "datasetFile": "1-18074-A-6.wav",
     "download": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-18074-A-6.wav",
-    "changes": "Prominent 3.5 second excerpt, opening silence trimmed, mixed to mono, gentle low frequency warmth, matched to -20 LUFS, gentle edge fades, 192 kbps MP3."
-  },
-  {
-    "id": "car",
-    "author": "cognito perceptu",
-    "originalLicense": "CC0",
-    "source": "https://freesound.org/s/17124/",
-    "datasetFile": "1-17124-A-43.wav",
-    "download": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-17124-A-43.wav",
-    "changes": "Prominent 3.5 second excerpt, opening silence trimmed, mixed to mono, gentle low frequency warmth, matched to -20 LUFS, gentle edge fades, 192 kbps MP3."
-  },
-  {
-    "id": "train",
-    "author": "Benboncan",
-    "originalLicense": "CC BY",
-    "source": "https://freesound.org/s/119125/",
-    "datasetFile": "1-119125-A-45.wav",
-    "download": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-119125-A-45.wav",
     "changes": "Prominent 3.5 second excerpt, opening silence trimmed, mixed to mono, gentle low frequency warmth, matched to -20 LUFS, gentle edge fades, 192 kbps MP3."
   },
   {
@@ -236,6 +209,30 @@
     "originalLicense": "CC BY 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:WWS%20CityBusMANSG220horn.ogg",
     "download": "https://upload.wikimedia.org/wikipedia/commons/3/39/WWS_CityBusMANSG220horn.ogg",
+    "changes": "Prominent 3.5 second excerpt, opening silence trimmed, mixed to mono, gentle low frequency warmth, matched to -20 LUFS, gentle edge fades, 192 kbps MP3. ShareAlike excerpts retain their original licence."
+  },
+  {
+    "id": "pig",
+    "author": "Cl\u00e9ment_Baudet",
+    "originalLicense": "CC0",
+    "source": "https://freesound.org/s/840658/",
+    "download": "https://cdn.freesound.org/previews/840/840658_4140359-hq.mp3",
+    "changes": "Prominent 3.5 second excerpt of the high quality preview, opening silence trimmed, mixed to mono, gentle low frequency warmth, matched to -20 LUFS, gentle edge fades, 192 kbps MP3."
+  },
+  {
+    "id": "train",
+    "author": "Alex Alex Lep",
+    "originalLicense": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Parovoz%20sound.ogg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Parovoz_sound.ogg",
+    "changes": "Prominent 3.5 second excerpt, opening silence trimmed, mixed to mono, gentle low frequency warmth, matched to -20 LUFS, gentle edge fades, 192 kbps MP3. ShareAlike excerpts retain their original licence."
+  },
+  {
+    "id": "car",
+    "author": "15HPanska_Ruttner_Jan",
+    "originalLicense": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Car%20Horn.wav",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Car_Horn.wav",
     "changes": "Prominent 3.5 second excerpt, opening silence trimmed, mixed to mono, gentle low frequency warmth, matched to -20 LUFS, gentle edge fades, 192 kbps MP3. ShareAlike excerpts retain their original licence."
   }
 ]
