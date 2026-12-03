@@ -13,7 +13,8 @@ async function fakePlayback(page, { failSound = false, failNarration = false, fa
           return Promise.reject(new Error("Audio blocked"));
         }
         this.active = true;
-        if (this.loop) return Promise.resolve();
+        if (this.loop) { window.musicAudio = this; return Promise.resolve(); }
+        this.dispatchEvent(new Event("play"));
         this.timer = setTimeout(() => {
           this.active = false;
           window.playbackEvents.push({ type: `${type}-ended`, src: this.src });
@@ -287,6 +288,15 @@ test("music can be toggled off and keeps playing with the tour in a background t
   });
   await expect(page.locator("#auto-play")).toHaveAttribute("aria-pressed", "true");
   expect(await stops()).toBe(before);
+});
+
+test("music dips while voices and sounds play, then comes back up", async ({ page }) => {
+  await fakePlayback(page);
+  await page.goto("/");
+  await startTour(page);
+  await expect.poll(() => page.evaluate(() => window.musicAudio?.volume ?? 1)).toBeLessThan(0.15);
+  await page.locator("#show-stop").click();
+  await expect.poll(() => page.evaluate(() => window.musicAudio.volume), { timeout: 5000 }).toBeCloseTo(0.65 * 0.55, 2);
 });
 
 test("music loading failures are shown explicitly", async ({ page }) => {

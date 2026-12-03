@@ -33,9 +33,40 @@ const player = new SoundPlayer((stage, item, repeat, total) => {
   else status.textContent = narrationText(item);
 });
 
-function updateMusicLevel() {
-  music.volume = Number(document.querySelector("#volume").value) * 0.55;
+let ducked = false;
+let duckTimer;
+let fadeTimer;
+
+function musicTarget() {
+  return Number(document.querySelector("#volume").value) * 0.55 * (ducked ? 0.25 : 1);
 }
+
+function updateMusicLevel() {
+  clearInterval(fadeTimer);
+  music.volume = musicTarget();
+}
+
+function fadeMusic() {
+  clearInterval(fadeTimer);
+  fadeTimer = setInterval(() => {
+    const target = musicTarget();
+    const next = music.volume + Math.sign(target - music.volume) * Math.min(0.03, Math.abs(target - music.volume));
+    music.volume = Math.max(0, Math.min(1, next));
+    if (music.volume === target) clearInterval(fadeTimer);
+  }, 20);
+}
+
+// Music dips while a voice or sound plays, then rises again after a short quiet spell.
+function duck(on) {
+  clearTimeout(duckTimer);
+  if (on) {
+    if (!ducked) { ducked = true; fadeMusic(); }
+  } else {
+    duckTimer = setTimeout(() => { ducked = false; fadeMusic(); }, 900);
+  }
+}
+player.audio.addEventListener("play", () => duck(true));
+for (const type of ["ended", "pause", "error"]) player.audio.addEventListener(type, () => duck(false));
 
 function stopMusic() {
   musicGeneration++;
