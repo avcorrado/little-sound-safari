@@ -63,15 +63,6 @@
     "changes": "Prominent 3.5 second excerpt, opening silence trimmed, mixed to mono, gentle low frequency warmth, matched to -20 LUFS, gentle edge fades, 192 kbps MP3."
   },
   {
-    "id": "emergency",
-    "author": "dobroide",
-    "originalLicense": "CC BY",
-    "source": "https://freesound.org/s/31482/",
-    "datasetFile": "1-31482-A-42.wav",
-    "download": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-31482-A-42.wav",
-    "changes": "Prominent 3.5 second excerpt, opening silence trimmed, mixed to mono, gentle low frequency warmth, matched to -20 LUFS, gentle edge fades, 192 kbps MP3."
-  },
-  {
     "id": "bird",
     "author": "soundbytez",
     "originalLicense": "CC BY",
@@ -113,6 +104,14 @@
     "originalLicense": "CC0",
     "source": "https://freesound.org/s/667749/",
     "download": "https://cdn.freesound.org/previews/667/667749_1661766-hq.mp3",
+    "changes": "Prominent 3.5 second excerpt of the high quality preview, opening silence trimmed, mixed to mono, gentle low frequency warmth, matched to -20 LUFS, gentle edge fades, 192 kbps MP3."
+  },
+  {
+    "id": "pig",
+    "author": "JarredGibb",
+    "originalLicense": "CC0",
+    "source": "https://freesound.org/s/233179/",
+    "download": "https://cdn.freesound.org/previews/233/233179_4056007-hq.mp3",
     "changes": "Prominent 3.5 second excerpt of the high quality preview, opening silence trimmed, mixed to mono, gentle low frequency warmth, matched to -20 LUFS, gentle edge fades, 192 kbps MP3."
   },
   {
@@ -204,35 +203,35 @@
     "changes": "Prominent 3.5 second excerpt, opening silence trimmed, mixed to mono, gentle low frequency warmth, matched to -20 LUFS, gentle edge fades, 192 kbps MP3. ShareAlike excerpts retain their original licence."
   },
   {
-    "id": "bus",
-    "author": "Work With Sounds / Technical Museum of Slovenia",
-    "originalLicense": "CC BY 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:WWS%20CityBusMANSG220horn.ogg",
-    "download": "https://upload.wikimedia.org/wikipedia/commons/3/39/WWS_CityBusMANSG220horn.ogg",
-    "changes": "Prominent 3.5 second excerpt, opening silence trimmed, mixed to mono, gentle low frequency warmth, matched to -20 LUFS, gentle edge fades, 192 kbps MP3. ShareAlike excerpts retain their original licence."
-  },
-  {
-    "id": "pig",
-    "author": "Cl\u00e9ment_Baudet",
-    "originalLicense": "CC0",
-    "source": "https://freesound.org/s/840658/",
-    "download": "https://cdn.freesound.org/previews/840/840658_4140359-hq.mp3",
-    "changes": "Prominent 3.5 second excerpt of the high quality preview, opening silence trimmed, mixed to mono, gentle low frequency warmth, matched to -20 LUFS, gentle edge fades, 192 kbps MP3."
-  },
-  {
-    "id": "train",
-    "author": "Alex Alex Lep",
-    "originalLicense": "Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Parovoz%20sound.ogg",
-    "download": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Parovoz_sound.ogg",
-    "changes": "Prominent 3.5 second excerpt, opening silence trimmed, mixed to mono, gentle low frequency warmth, matched to -20 LUFS, gentle edge fades, 192 kbps MP3. ShareAlike excerpts retain their original licence."
-  },
-  {
     "id": "car",
     "author": "15HPanska_Ruttner_Jan",
     "originalLicense": "CC0",
     "source": "https://commons.wikimedia.org/wiki/File:Car%20Horn.wav",
     "download": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Car_Horn.wav",
     "changes": "Prominent 3.5 second excerpt, opening silence trimmed, mixed to mono, gentle low frequency warmth, matched to -20 LUFS, gentle edge fades, 192 kbps MP3. ShareAlike excerpts retain their original licence."
+  },
+  {
+    "id": "emergency",
+    "author": "Qvantor",
+    "originalLicense": "CC0",
+    "source": "https://freesound.org/s/882917/",
+    "download": "https://cdn.freesound.org/previews/882/882917_19512113-hq.mp3",
+    "changes": "Prominent 3.5 second excerpt of the high quality preview, opening silence trimmed, mixed to mono, gentle low frequency warmth, matched to -20 LUFS, gentle edge fades, 192 kbps MP3."
+  },
+  {
+    "id": "bus",
+    "author": "peteberry007",
+    "originalLicense": "CC0",
+    "source": "https://freesound.org/s/475211/",
+    "download": "https://cdn.freesound.org/previews/475/475211_4592862-hq.mp3",
+    "changes": "Prominent 3.5 second excerpt of the high quality preview, opening silence trimmed, mixed to mono, gentle low frequency warmth, matched to -20 LUFS, gentle edge fades, 192 kbps MP3."
+  },
+  {
+    "id": "train",
+    "author": "Keith Selmes",
+    "originalLicense": "CC BY 4.0",
+    "source": "https://freesound.org/s/248098/",
+    "download": "https://cdn.freesound.org/previews/248/248098_1182495-hq.mp3",
+    "changes": "Prominent 3.5 second excerpt of the high quality preview, opening silence trimmed, mixed to mono, gentle low frequency warmth, matched to -20 LUFS, gentle edge fades, 192 kbps MP3."
   }
 ]

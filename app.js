@@ -34,7 +34,7 @@ const player = new SoundPlayer((stage, item, repeat, total) => {
 });
 
 function updateMusicLevel() {
-  music.volume = Number(document.querySelector("#volume").value) * 0.3;
+  music.volume = Number(document.querySelector("#volume").value) * 0.55;
 }
 
 function stopMusic() {
@@ -162,7 +162,6 @@ function openShow() {
   document.querySelector("#show-options").append(filters, panel);
   show.hidden = false;
   show.scrollTop = 0;
-  if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
 }
 
 function choose(signal) {
@@ -384,11 +383,21 @@ document.querySelector("#voice-volume").addEventListener("input", (event) => {
   player.setVoiceVolume(volume);
   document.querySelector("#voice-value").textContent = `${Math.round(volume * 100)}%`;
 });
+const fullButton = document.querySelector("#show-fullscreen");
+fullButton.hidden = !document.documentElement.requestFullscreen;
+fullButton.addEventListener("click", () => {
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  else document.documentElement.requestFullscreen().catch(() => {});
+});
+document.addEventListener("fullscreenchange", () => {
+  fullButton.textContent = document.fullscreenElement ? "⤡ Exit full screen" : "⛶ Full screen";
+});
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") quiet("All quiet. Tap a picture when you're ready.");
 });
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden) quiet("Welcome back! Tap a picture to start again.");
+  // A running tour keeps playing in a background tab; single taps still go quiet.
+  if (document.hidden && !automatic) quiet("Welcome back! Tap a picture to start again.");
 });
 window.addEventListener("pagehide", () => quiet());
 rainbow(document.querySelector(".end-title"), "THE END");

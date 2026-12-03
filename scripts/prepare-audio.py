@@ -19,7 +19,6 @@ RECORDINGS = [
     ("hen", "1-18074-A-6", "acclivity", "18074", "CC BY NC"),
     ("plane", "1-11687-A-47", "Bram", "11687", "CC BY"),
     ("helicopter", "1-172649-A-40", "senorstudy", "172649", "CC0"),
-    ("emergency", "1-31482-A-42", "dobroide", "31482", "CC BY"),
     ("bird", "1-100038-A-14", "soundbytez", "100038", "CC BY"),
     ("crow", "1-56233-A-9", "Q.K.", "56233", "CC0"),
     ("bee", "1-73585-A-7", "J.Zazvurek", "73585", "CC BY"),
@@ -28,8 +27,12 @@ RECORDINGS = [
 # High quality Freesound previews for sounds without a clean ESC or Commons recording.
 FREESOUND = [
     ("truck", "https://cdn.freesound.org/previews/667/667749_1661766-hq.mp3", "felix.blume", "667749", "CC0"),
-    ("pig", "https://cdn.freesound.org/previews/840/840658_4140359-hq.mp3", "Clément_Baudet", "840658", "CC0"),
+    ("pig", "https://cdn.freesound.org/previews/233/233179_4056007-hq.mp3", "JarredGibb", "233179", "CC0"),
     ("bicycle", "https://cdn.freesound.org/previews/546/546371_12222745-hq.mp3", "PanosA", "546371", "CC0"),
+    # British sounds: two tone "nee naw" siren, Routemaster bell, and a Great Western steam engine.
+    ("emergency", "https://cdn.freesound.org/previews/882/882917_19512113-hq.mp3", "Qvantor", "882917", "CC0"),
+    ("bus", "https://cdn.freesound.org/previews/475/475211_4592862-hq.mp3", "peteberry007", "475211", "CC0"),
+    ("train", "https://cdn.freesound.org/previews/248/248098_1182495-hq.mp3", "Keith Selmes", "248098", "CC BY 4.0"),
 ]
 COMMONS = [
     ("dog", "Barking of a dog 2.ogg", "5/58/Barking_of_a_dog_2.ogg", "Amada44", "CC BY SA 3.0"),
@@ -48,13 +51,10 @@ COMMONS = [
      "Tvabutzku1234", "CC0"),
     ("duck", "Anas platyrhynchos - Mallard XC112828.mp3", "2/28/Anas_platyrhynchos_-_Mallard_XC112828.mp3",
      "Jonathon Jongsma", "CC BY SA 3.0"),
-    ("bus", "WWS CityBusMANSG220horn.ogg", "3/39/WWS_CityBusMANSG220horn.ogg",
-     "Work With Sounds / Technical Museum of Slovenia", "CC BY 4.0"),
     ("car", "Car Horn.wav", "8/8c/Car_Horn.wav", "15HPanska_Ruttner_Jan", "CC0"),
-    ("train", "Parovoz sound.ogg", "c/c6/Parovoz_sound.ogg", "Alex Alex Lep", "Public domain"),
 ]
 # Join separate phrases of a call so the excerpt keeps the whole hoot without the long pause.
-PHRASES = {"owl": [(0.4, 1.55), (4.95, 7.3)], "bus": [(14.85, 18.3)], "pig": [(166.4, 170.2)], "car": [(0.45, 0.85), (1.85, 2.3)]}
+PHRASES = {"owl": [(0.4, 1.55), (4.95, 7.3)], "train": [(0.45, 1.5, -18), (13.0, 15.3, 0)], "car": [(0.45, 0.85), (1.85, 2.3)]}
 CLIP_SECONDS = 3.5
 TARGET_LUFS = -20
 
@@ -77,8 +77,9 @@ def join_phrases(name, original, temporary):
     if name not in PHRASES:
         return original
     joined = temporary / f"{name}-phrases.wav"
-    parts = "".join(f"[0:a]atrim={start}:{end},asetpts=PTS-STARTPTS[p{index}];"
-                    for index, (start, end) in enumerate(PHRASES[name]))
+    # An optional third value adjusts that phrase in dB so quiet and loud parts sit together.
+    parts = "".join(f"[0:a]atrim={phrase[0]}:{phrase[1]},asetpts=PTS-STARTPTS,volume={phrase[2] if len(phrase) > 2 else 0}dB[p{index}];"
+                    for index, phrase in enumerate(PHRASES[name]))
     gaps = "".join(f"[p{index}]apad=pad_dur=0.15[g{index}];" for index in range(len(PHRASES[name])))
     joined_inputs = "".join(f"[g{index}]" for index in range(len(PHRASES[name])))
     subprocess.run([

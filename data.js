@@ -25,7 +25,7 @@ export const sounds = [
   { id: "bicycle", name: "Bicycle", emoji: "🚲", category: "transport", sound: "Ring ring!", color: "green" },
   { id: "motorbike", name: "Motorbike", emoji: "🏍️", category: "transport", sound: "Vroom vroom!", color: "peach" },
   { id: "truck", name: "Truck", emoji: "🚛", category: "transport", sound: "Rumble rumble!", color: "mint" },
-  { id: "bus", name: "Bus", emoji: "🚌", category: "transport", sound: "Brrrum!", color: "yellow" },
+  { id: "bus", name: "Bus", emoji: "🚌", category: "transport", sound: "Ding ding!", color: "yellow" },
   { id: "ship", name: "Ship", emoji: "🚢", category: "transport", sound: "Tooooot!", color: "blue" },
 ];
 

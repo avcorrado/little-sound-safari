@@ -26,7 +26,7 @@ music are on by default. Scroll down during a tour for the grown up options;
 changing category there restarts the tour. Stop at any time with the Stop
 button or Escape. Hiding the page stops everything. Music plays only during
 tours. On the home page the controls are above the sound board. Voice volume defaults to 45% of the
-main volume and has its own slider. Music uses 30% of the main volume.
+main volume and has its own slider. Music uses 55% of the main volume.
 
 The show's artwork, cartoon child, stopwatch and stripes are original. No
 footage, characters, music or voices from any video are used.
@@ -74,10 +74,10 @@ and [the source manifest](audio/sources.json) for creator attribution, links,
 licences, and processing details. Real recordings come from
 [ESC 50](https://github.com/karolpiczak/ESC-50), Freesound and Wikimedia
 Commons. ShareAlike excerpts retain their respective licences. Tour music is
-"Monkeys Spinning Monkeys" Kevin MacLeod (incompetech.com), Licensed under
+"Life of Riley" Kevin MacLeod (incompetech.com), Licensed under
 Creative Commons: By Attribution 4.0 License
 (http://creativecommons.org/licenses/by/4.0/). The first minute is used with
-fades, mixed quietly beneath the game.
+fades, mixed beneath the game.
 Sound effects use prominent 3.5 second mono excerpts matched to -20 LUFS with
 gentle warmth, exported at 192 kbps, so every sound plays at a similar level.
 Export quality cannot restore detail missing from an original recording.
@@ -90,7 +90,7 @@ python3 scripts/prepare-music.py
 ```
 
 Narration uses the open [Kokoro 82M](https://huggingface.co/hexgrad/Kokoro-82M)
-text to speech model (Apache 2.0) with its British Emma voice (bf_emma) at 0.78 speed, a slower
+text to speech model (Apache 2.0) with its Heart voice (af_heart) at 0.78 speed, a slower
 pace for toddlers. Clips are generated once, trimmed, loudness matched and
 served as static MP3s. To regenerate missing or outdated voice clips:
 

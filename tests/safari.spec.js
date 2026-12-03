@@ -225,15 +225,21 @@ test("volume reaches recordings and narration, and shuffle does not immediately 
   expect(files[1]).not.toBe(files[2]);
 });
 
-test("hiding the page cancels playback and never resumes it automatically", async ({ page }) => {
+test("a tour keeps playing in a background tab, but hiding cancels a single tap", async ({ page }) => {
   await fakePlayback(page);
   await page.goto("/");
   await startTour(page);
-  await page.evaluate(() => {
-    Object.defineProperty(document, "hidden", { configurable: true, value: true });
+  const hide = (hidden) => page.evaluate((value) => {
+    Object.defineProperty(document, "hidden", { configurable: true, value });
     document.dispatchEvent(new Event("visibilitychange"));
-  });
-  await expect(page.locator("#auto-play")).toHaveAttribute("aria-pressed", "false");
+  }, hidden);
+  await hide(true);
+  await expect(page.locator("#auto-play")).toHaveAttribute("aria-pressed", "true");
+  await hide(false);
+  await page.locator("#show-stop").click();
+  await page.locator('.sound-card[data-id="cow"]').click();
+  await hide(true);
+  await expect(page.locator("#stop")).toBeHidden();
   const events = await page.evaluate(() => window.playbackEvents);
   await page.evaluate(() => {
     Object.defineProperty(document, "hidden", { configurable: true, value: false });
@@ -256,7 +262,7 @@ test("music runs only during a tour and stops on manual taps", async ({ page }) 
   await expect(page.locator("#music")).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator("#stop")).toBeHidden();
   const music = await page.evaluate(() => window.playbackEvents.find((event) => event.type === "music"));
-  expect(music.volume).toBeLessThanOrEqual(0.2);
+  expect(music.volume).toBeLessThanOrEqual(0.4);
   expect(await page.evaluate(() => window.playbackEvents.some(event => event.type === "music-stopped"))).toBe(true);
   await startTour(page);
   await page.locator("#show-stop").click();
@@ -264,7 +270,7 @@ test("music runs only during a tour and stops on manual taps", async ({ page }) 
   await expect(page.locator("#stop")).toBeHidden();
 });
 
-test("music can be toggled off and is also stopped when the page is hidden", async ({ page }) => {
+test("music can be toggled off and keeps playing with the tour in a background tab", async ({ page }) => {
   await fakePlayback(page);
   await page.goto("/");
   await startTour(page);
@@ -273,12 +279,14 @@ test("music can be toggled off and is also stopped when the page is hidden", asy
   await expect(page.locator("#music")).toHaveAttribute("aria-pressed", "false");
   await page.locator("#music").click();
   await startTour(page);
+  const stops = () => page.evaluate(() => window.playbackEvents.filter((event) => event.type === "music-stopped").length);
+  const before = await stops();
   await page.evaluate(() => {
     Object.defineProperty(document, "hidden", { configurable: true, value: true });
     document.dispatchEvent(new Event("visibilitychange"));
   });
-  await expect(page.locator("#auto-play")).toHaveAttribute("aria-pressed", "false");
-  expect(await page.evaluate(() => window.playbackEvents.at(-1).type)).toBe("music-stopped");
+  await expect(page.locator("#auto-play")).toHaveAttribute("aria-pressed", "true");
+  expect(await stops()).toBe(before);
 });
 
 test("music loading failures are shown explicitly", async ({ page }) => {
@@ -332,10 +340,10 @@ test("all shipped sounds and voice phrases decode and every sound is attributed"
   expect(result.phrasesMatch).toBe(true);
   expect(result.vowelPhrases).toEqual(["It's an elephant!", "It's an owl!", "It's an aeroplane!", "It's an emergency vehicle!"]);
   expect(result.questions).toEqual(["What animal makes this sound?", "What vehicle makes this sound?"]);
-  expect(result.clips.find((clip) => clip.id === "music").rms).toBeLessThan(0.06);
+  expect(result.clips.find((clip) => clip.id === "music").rms).toBeLessThan(0.12);
   expect(result.sourceManifest.find((entry) => entry.id === "cat").author).toBe("tuberatanka");
-  expect(result.sourceManifest.find((entry) => entry.id === "pig").author).toBe("Clément_Baudet");
-  expect(result.sourceManifest.find((entry) => entry.id === "train").author).toBe("Alex Alex Lep");
+  expect(result.sourceManifest.find((entry) => entry.id === "pig").author).toBe("JarredGibb");
+  expect(result.sourceManifest.find((entry) => entry.id === "train").author).toBe("Keith Selmes");
   expect(result.clips.find((clip) => clip.id === "pig").duration).toBeGreaterThan(2);
   expect(result.clips.find(clip => clip.id === "elephant").duration).toBeGreaterThan(2.5);
   expect(result.clips.find(clip => clip.id === "horse").duration).toBeGreaterThan(2.5);

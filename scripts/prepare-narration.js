@@ -22,7 +22,7 @@ const entries = [
 let tts;
 for (const item of entries) {
   const { text } = item;
-  const settings = { voice: "bf_emma", speed: 0.78, model };
+  const settings = { voice: "af_heart", speed: 0.78, model };
   const target = new URL(`${item.id}.mp3`, directory);
   const previous = manifest.find((entry) => entry.id === item.id);
   let existing = false;

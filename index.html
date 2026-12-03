@@ -20,6 +20,10 @@
     </header>
 
     <main>
+      <section class="hero-tour" aria-label="Guessing game">
+        <button type="button" id="auto-play" class="auto-button" aria-pressed="false"><span aria-hidden="true">▶</span> Play tour</button>
+        <p class="hero-hint">Guess the animal and vehicle sounds together!</p>
+      </section>
       <section class="intro" aria-labelledby="page-title">
         <div class="intro-copy">
           <p class="eyebrow"><span aria-hidden="true">☀</span> LISTEN. WONDER. LEARN.</p>
@@ -38,7 +42,7 @@
       </section>
 
       <section class="grownup-panel" aria-label="Playback settings">
-        <div class="settings-intro"><span aria-hidden="true">⚙</span><div><h2>A little fine tuning</h2><p>Music plays only during a tour.</p></div></div>
+        <div class="settings-intro"><span aria-hidden="true">⚙</span><div><h2>Grown up options</h2><p>Music plays only during a tour.</p></div></div>
         <button id="music" type="button" class="music-button" aria-pressed="true">🎶 Tour music: on</button>
         <button id="shuffle" type="button" class="music-button" aria-pressed="true">🔀 Shuffle: on</button>
         <label class="volume-label" for="volume">🔉 Volume <input id="volume" type="range" min="0.1" max="1" step="0.05" value="0.65"><output id="volume-value" for="volume">65%</output></label>
@@ -59,7 +63,6 @@
             <button type="button" class="filter" data-category="animals" aria-pressed="false">🐾 Animals</button>
             <button type="button" class="filter" data-category="transport" aria-pressed="false">🚗 Transport</button>
           </div>
-          <button type="button" id="auto-play" class="auto-button" aria-pressed="false"><span aria-hidden="true">▶</span> Play tour</button>
         </div>
         <div class="player-status">
           <span class="status-dot" aria-hidden="true"></span>
@@ -75,6 +78,7 @@
     </main>
     <footer><span class="footer-brand">Small sounds. Big smiles. <span aria-hidden="true">☀</span></span><a href="credits.html">About & sound credits</a></footer>
     <div id="show" class="show" hidden role="dialog" aria-modal="true" aria-label="Guess the sound game">
+      <button id="show-fullscreen" type="button" class="show-full">⛶ Full screen</button>
       <button id="show-stop" type="button" class="show-stop">■ Stop</button>
       <div class="show-stage">
       <section class="scene scene-choose" aria-label="Choose what to play">
