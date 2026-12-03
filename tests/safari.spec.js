@@ -34,15 +34,28 @@ async function fakePlayback(page, { failSound = false, failNarration = false, fa
   }, { failSound, failNarration, failMusic });
 }
 
-async function startTour(page, choice) {
+async function startTour(page) {
+  // The chooser starts the highlighted category by itself, so no tap is needed.
   await page.locator("#auto-play").click();
-  await expect(page.locator(".scene-choose")).toBeVisible();
-  const pick = choice ?? await page.locator(".filter.active").getAttribute("data-category");
-  await page.locator(`.choose[data-choice="${pick}"]`).click();
 }
 
-test("tour starts with an animals, vehicles or both chooser", async ({ page }) => {
+test("tour chooser starts the highlighted choice automatically when nobody taps", async ({ page }) => {
   await fakePlayback(page);
+  await page.addInitScript(() => { window.__safariTimeScale = 0.2; });
+  await page.goto("/");
+  await page.getByRole("button", { name: "🚗 Transport", exact: true }).click();
+  await page.locator("#auto-play").click();
+  await expect(page.locator(".scene-choose")).toBeVisible();
+  await expect(page.locator(".choose.preset")).toHaveAttribute("data-choice", "transport");
+  await expect(page.locator("#choose-auto")).toContainText("Starting Vehicles in");
+  await expect(page.locator(".title-panel")).toBeVisible({ timeout: 3000 });
+  await expect(page.locator(".title-panel")).toHaveText(/GUESS THE\s*VEHICLE\s*SOUNDS/);
+  await page.locator("#show-stop").click();
+});
+
+test("tour chooser can be tapped to pick animals, vehicles or both", async ({ page }) => {
+  await fakePlayback(page);
+  await page.addInitScript(() => { window.__safariTimeScale = 1; });
   await page.goto("/");
   await page.locator("#auto-play").click();
   await expect(page.locator(".choose")).toHaveText(["🐮Animals", "🚂Vehicles", "🐮🚂Both"]);
@@ -162,7 +175,7 @@ test("the show counts down from the chosen guess time", async ({ page }) => {
   await page.addInitScript(() => { window.__safariTimeScale = 1; });
   await page.goto("/");
   await startTour(page);
-  await expect(page.locator(".scene-listen")).toBeVisible({ timeout: 10000 });
+  await expect(page.locator(".scene-listen")).toBeVisible({ timeout: 16000 });
   await expect(page.locator(".listen-title")).toHaveText("LISTEN CAREFULLY");
   await expect(page.locator("#stopwatch-count")).toHaveText("10");
   await expect(page.locator("#stopwatch-count")).toHaveText("8", { timeout: 4000 });

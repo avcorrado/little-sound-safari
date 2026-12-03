@@ -235,3 +235,6 @@ footer a { color: var(--muted); padding: 12px 0; }
 .choose:nth-child(3) { background: #ff9ed2; }
 .choose span { font-size: min(12vmin, 120px); }
 .choose:hover, .choose:focus-visible { transform: translateY(-.8vmin) scale(1.04); outline: none; }
+.choose.preset { animation: preset-pulse 1s ease-in-out infinite alternate; }
+.choose-auto { margin: 0; color: #fff; font-size: min(4.5vmin, 40px); font-weight: 800; text-align: center; }
+@keyframes preset-pulse { to { transform: translateY(-.8vmin) scale(1.07); box-shadow: 0 1.6vmin 0 #2b0b4a, 0 0 0 1.2vmin #fff8; } }

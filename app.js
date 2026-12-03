@@ -169,11 +169,23 @@ function choose(signal) {
   rainbow(document.querySelector("#choose-title"), "What shall we guess?");
   scene("choose");
   const buttons = [...document.querySelectorAll(".choose")];
-  buttons.find((button) => button.dataset.choice === category)?.focus();
+  const preset = buttons.find((button) => button.dataset.choice === category) ?? buttons.at(-1);
+  for (const button of buttons) button.classList.toggle("preset", button === preset);
+  preset.focus();
+  const note = document.querySelector("#choose-auto");
+  const label = preset.textContent.replace(/\p{Extended_Pictographic}/gu, "").trim();
+  const seconds = 5;
   return new Promise((resolve, reject) => {
+    let left = seconds;
+    const tick = () => { note.textContent = `Starting ${label} in ${left}…`; left--; };
+    tick();
+    const timer = setInterval(() => { if (left > 0) tick(); }, 1000 * timeScale);
+    const auto = setTimeout(() => { cleanup(); resolve(preset.dataset.choice); }, seconds * 1000 * timeScale);
     const picked = (event) => { cleanup(); resolve(event.currentTarget.dataset.choice); };
     const aborted = () => { cleanup(); reject(new DOMException("Aborted", "AbortError")); };
     const cleanup = () => {
+      clearInterval(timer);
+      clearTimeout(auto);
       for (const button of buttons) button.removeEventListener("click", picked);
       signal.removeEventListener("abort", aborted);
     };

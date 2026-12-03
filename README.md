@@ -19,7 +19,8 @@ format of popular "guess the animal sound" videos:
 6. "THE END" after every picture in the category has played once.
 
 Play tour opens full screen and asks whether to guess animals, vehicles or
-both. Both plays all the animals first, then all the vehicles. The listening scene shows
+both. The current choice is highlighted and starts by itself after a five
+second countdown, so the tour plays without another tap. Both plays all the animals first, then all the vehicles. The listening scene shows
 a sunny meadow for animals and a town street for vehicles. Shuffle and tour
 music are on by default. Scroll down during a tour for the grown up options;
 changing category there restarts the tour. Stop at any time with the Stop
