@@ -1,6 +1,6 @@
 # Little Sound Safari
 
-A free sound board for little explorers, with 18 animals and 10 vehicles.
+A free sound board for little explorers, with 24 animals and 10 vehicles.
 
 Tap a picture to hear its sound once, followed by warm recorded narration such
 as "It's a cow!" or "It's an elephant!" Picture taps are off until a grown up
@@ -109,5 +109,8 @@ licences in `photos/sources.json` and on the credits page. To reproduce them:
 ```sh
 python3 scripts/prepare-photos.py
 ```
+
+Use `--only goat monkey goose turkey parrot wolf` to regenerate just the new
+animal photos.
 
 Titles use the Fredoka font under the SIL Open Font License (`fonts/OFL.txt`).

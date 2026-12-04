@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Download openly licensed Wikimedia Commons photos and crop them to 16:9."""
 import html
+import argparse
 import json
 import re
 import subprocess
@@ -34,6 +35,12 @@ FILES = [
     ("crow", "Carrion crow 2022 04 05 05 02.jpg", 0.45),
     ("bee", "Apis mellifera Western honey bee.jpg", 0.5),
     ("cricket", "Acheta domesticus.jpg", 0.5),
+    ("goat", "Domestic Goat Portrait (aka).jpg", 0.0),
+    ("monkey", "Cercopiteco verde (Chlorocebus pygerythrus), parque nacional del lago Nakuru, Kenia, 2024-05-18, DD 25.jpg", 0.5),
+    ("goose", "Graugans Anser Anser.jpg", 0.5),
+    ("turkey", "Male wild turkey (Meleagris gallopavo) strutting.jpg", 0.45),
+    ("parrot", "Blue and Gold Macaw. (14345430528).jpg", 0.5),
+    ("wolf", "Front view of a resting Canis lupus ssp.jpg", 0.5),
     ("car", "White Toyota Corolla sedan in San Jose California dllu.jpg", 0.55),
     ("train", "Number 4468 Mallard in York.jpg", 0.5),
     ("plane", "United A320 N405UA at BOS (33787222465).jpg", 0.5),
@@ -62,9 +69,9 @@ def plain(value):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", value or ""))).strip()
 
 
-def metadata():
+def metadata(files):
     info = {}
-    titles = [f"File:{name}" for _, name, _ in FILES]
+    titles = [f"File:{name}" for _, name, _ in files]
     for index in range(0, len(titles), 25):
         query = urllib.parse.urlencode({
             "format": "json", "formatversion": "2", "action": "query", "prop": "imageinfo",
@@ -76,11 +83,17 @@ def metadata():
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--only", nargs="+", help="Regenerate only selected photos.")
+    selected = parser.parse_args().only
+    files = [entry for entry in FILES if selected is None or entry[0] in selected]
     (PHOTOS / "small").mkdir(parents=True, exist_ok=True)
-    info = metadata()
-    sources = []
+    info = metadata(files)
+    sources = json.loads((PHOTOS / "sources.json").read_text()) if selected else []
+    if selected:
+        sources = [source for source in sources if source["id"] not in selected]
     with tempfile.TemporaryDirectory() as temporary:
-        for name, title, focus in FILES:
+        for name, title, focus in files:
             image = info[f"File:{title}"]
             meta = image["extmetadata"]
             original = Path(temporary) / f"{name}{Path(title).suffix}"
@@ -104,6 +117,8 @@ def main():
                 "changes": "Resized and cropped to 1920 by 1080 pixels, plus a 480 by 270 copy.",
             })
             print(f"Prepared {name}", flush=True)
+    by_id = {source["id"]: source for source in sources}
+    sources = [by_id[name] for name, _, _ in FILES if name in by_id]
     (PHOTOS / "sources.json").write_text(json.dumps(sources, indent=2, ensure_ascii=False) + "\n")
 
 

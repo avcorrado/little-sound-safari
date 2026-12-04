@@ -233,5 +233,59 @@
     "source": "https://freesound.org/s/248098/",
     "download": "https://cdn.freesound.org/previews/248/248098_1182495-hq.mp3",
     "changes": "Prominent 3.5 second excerpt of the high quality preview, opening silence trimmed, mixed to mono, gentle low frequency warmth, matched to -20 LUFS, gentle edge fades, 192 kbps MP3."
+  },
+  {
+    "id": "goat",
+    "author": "Kinoton",
+    "originalLicense": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://freesound.org/s/581240/",
+    "download": "https://cdn.freesound.org/previews/581/581240_2247456-hq.mp3",
+    "changes": "Prominent 3.5 second excerpt of the high quality preview, opening silence trimmed, mixed to mono, gentle low frequency warmth, matched to -20 LUFS, gentle edge fades, 192 kbps MP3."
+  },
+  {
+    "id": "monkey",
+    "author": "TheKingOfGeeks360",
+    "originalLicense": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://freesound.org/s/843477/",
+    "download": "https://cdn.freesound.org/previews/843/843477_15895934-hq.mp3",
+    "changes": "Prominent 3.5 second excerpt of the high quality preview, opening silence trimmed, mixed to mono, gentle low frequency warmth, matched to -20 LUFS, gentle edge fades, 192 kbps MP3."
+  },
+  {
+    "id": "goose",
+    "author": "TheKingOfGeeks360",
+    "originalLicense": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://freesound.org/s/879223/",
+    "download": "https://cdn.freesound.org/previews/879/879223_15895934-hq.mp3",
+    "changes": "Prominent 3.5 second excerpt of the high quality preview, opening silence trimmed, mixed to mono, gentle low frequency warmth, matched to -20 LUFS, gentle edge fades, 192 kbps MP3."
+  },
+  {
+    "id": "turkey",
+    "author": "klankbeeld",
+    "originalLicense": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://freesound.org/s/608325/",
+    "download": "https://cdn.freesound.org/previews/608/608325_1648170-hq.mp3",
+    "changes": "Prominent 3.5 second excerpt of the high quality preview, opening silence trimmed, mixed to mono, gentle low frequency warmth, matched to -20 LUFS, gentle edge fades, 192 kbps MP3. Distributed under CC BY-SA 3.0."
+  },
+  {
+    "id": "parrot",
+    "author": "TheKingOfGeeks360",
+    "originalLicense": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://freesound.org/s/879960/",
+    "download": "https://cdn.freesound.org/previews/879/879960_15895934-hq.mp3",
+    "changes": "Prominent 3.5 second excerpt of the high quality preview, opening silence trimmed, mixed to mono, gentle low frequency warmth, matched to -20 LUFS, gentle edge fades, 192 kbps MP3."
+  },
+  {
+    "id": "wolf",
+    "author": "NaturesTemper",
+    "originalLicense": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://freesound.org/s/398430/",
+    "download": "https://cdn.freesound.org/previews/398/398430_3862281-hq.mp3",
+    "changes": "Prominent 3.5 second excerpt of the high quality preview, opening silence trimmed, mixed to mono, gentle low frequency warmth, matched to -20 LUFS, gentle edge fades, 192 kbps MP3."
   }
 ]

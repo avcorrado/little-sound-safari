@@ -126,6 +126,48 @@
     "model": "onnx-community/Kokoro-82M-v1.0-ONNX"
   },
   {
+    "id": "goat",
+    "text": "It's a goat!",
+    "voice": "af_heart",
+    "speed": 0.78,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX"
+  },
+  {
+    "id": "monkey",
+    "text": "It's a monkey!",
+    "voice": "af_heart",
+    "speed": 0.78,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX"
+  },
+  {
+    "id": "goose",
+    "text": "It's a goose!",
+    "voice": "af_heart",
+    "speed": 0.78,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX"
+  },
+  {
+    "id": "turkey",
+    "text": "It's a turkey!",
+    "voice": "af_heart",
+    "speed": 0.78,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX"
+  },
+  {
+    "id": "parrot",
+    "text": "It's a parrot!",
+    "voice": "af_heart",
+    "speed": 0.78,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX"
+  },
+  {
+    "id": "wolf",
+    "text": "It's a wolf!",
+    "voice": "af_heart",
+    "speed": 0.78,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX"
+  },
+  {
     "id": "car",
     "text": "It's a car!",
     "voice": "af_heart",

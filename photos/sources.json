@@ -144,6 +144,54 @@
     "changes": "Resized and cropped to 1920 by 1080 pixels, plus a 480 by 270 copy."
   },
   {
+    "id": "goat",
+    "author": "André Karwath aka Aka",
+    "originalLicense": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Domestic_Goat_Portrait_(aka).jpg",
+    "changes": "Resized and cropped to 1920 by 1080 pixels, plus a 480 by 270 copy."
+  },
+  {
+    "id": "monkey",
+    "author": "Diego Delso",
+    "originalLicense": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cercopiteco_verde_(Chlorocebus_pygerythrus),_parque_nacional_del_lago_Nakuru,_Kenia,_2024-05-18,_DD_25.jpg",
+    "changes": "Resized and cropped to 1920 by 1080 pixels, plus a 480 by 270 copy."
+  },
+  {
+    "id": "goose",
+    "author": "H005, denoised by Pro2",
+    "originalLicense": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Graugans_Anser_Anser.jpg",
+    "changes": "Resized and cropped to 1920 by 1080 pixels, plus a 480 by 270 copy."
+  },
+  {
+    "id": "turkey",
+    "author": "Frank Schulenburg",
+    "originalLicense": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Male_wild_turkey_(Meleagris_gallopavo)_strutting.jpg",
+    "changes": "Resized and cropped to 1920 by 1080 pixels, plus a 480 by 270 copy."
+  },
+  {
+    "id": "parrot",
+    "author": "Bernard Spragg. NZ from Christchurch, New Zealand",
+    "originalLicense": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Blue_and_Gold_Macaw._(14345430528).jpg",
+    "changes": "Resized and cropped to 1920 by 1080 pixels, plus a 480 by 270 copy."
+  },
+  {
+    "id": "wolf",
+    "author": "Gary Kramer",
+    "originalLicense": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Front_view_of_a_resting_Canis_lupus_ssp.jpg",
+    "changes": "Resized and cropped to 1920 by 1080 pixels, plus a 480 by 270 copy."
+  },
+  {
     "id": "car",
     "author": "Daniel Lu (User:dllu)",
     "originalLicense": "CC BY-SA 4.0",

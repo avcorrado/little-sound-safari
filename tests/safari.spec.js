@@ -72,10 +72,10 @@ test("tour chooser can be tapped to pick animals, vehicles or both", async ({ pa
 test("starts quietly and a picture tap plays a question, one sound, then the answer", async ({ page }) => {
   await fakePlayback(page);
   await page.goto("/");
-  await expect(page.locator(".sound-card")).toHaveCount(28);
+  await expect(page.locator(".sound-card")).toHaveCount(34);
   expect(await page.evaluate(() => window.playbackEvents)).toEqual([]);
   await page.getByRole("button", { name: "🐾 Animals", exact: true }).click();
-  await expect(page.locator(".sound-card")).toHaveCount(18);
+  await expect(page.locator(".sound-card")).toHaveCount(24);
   await page.locator("#manual-questions").check();
   await page.getByRole("button", { name: "Play Dog", exact: true }).click();
   await expect(page.locator("#status")).toContainText("It's a dog! What shall we hear next?");
@@ -346,7 +346,7 @@ test("all shipped sounds and voice phrases decode and every sound is attributed"
       };
     } finally { await context.close(); }
   });
-  expect(result.clips).toHaveLength(59);
+  expect(result.clips).toHaveLength(71);
   expect(result.phrasesMatch).toBe(true);
   expect(result.vowelPhrases).toEqual(["It's an elephant!", "It's an owl!", "It's an aeroplane!", "It's an emergency vehicle!"]);
   expect(result.questions).toEqual(["What animal makes this sound?", "What vehicle makes this sound?"]);
@@ -354,6 +354,12 @@ test("all shipped sounds and voice phrases decode and every sound is attributed"
   expect(result.sourceManifest.find((entry) => entry.id === "cat").author).toBe("tuberatanka");
   expect(result.sourceManifest.find((entry) => entry.id === "pig").author).toBe("JarredGibb");
   expect(result.sourceManifest.find((entry) => entry.id === "train").author).toBe("Keith Selmes");
+  expect(result.sourceManifest.find((entry) => entry.id === "goat").author).toBe("Kinoton");
+  expect(result.sourceManifest.find((entry) => entry.id === "monkey").author).toBe("TheKingOfGeeks360");
+  expect(result.sourceManifest.find((entry) => entry.id === "goose").author).toBe("TheKingOfGeeks360");
+  expect(result.sourceManifest.find((entry) => entry.id === "turkey").author).toBe("klankbeeld");
+  expect(result.sourceManifest.find((entry) => entry.id === "parrot").author).toBe("TheKingOfGeeks360");
+  expect(result.sourceManifest.find((entry) => entry.id === "wolf").author).toBe("NaturesTemper");
   expect(result.clips.find((clip) => clip.id === "pig").duration).toBeGreaterThan(2);
   expect(result.clips.find(clip => clip.id === "elephant").duration).toBeGreaterThan(2.5);
   expect(result.clips.find(clip => clip.id === "horse").duration).toBeGreaterThan(2.5);
@@ -372,11 +378,11 @@ test("all shipped sounds and voice phrases decode and every sound is attributed"
       return `${image.naturalWidth}x${image.naturalHeight}`;
     }));
   });
-  expect(photos).toHaveLength(56);
+  expect(photos).toHaveLength(68);
   expect(new Set(photos)).toEqual(new Set(["1920x1080", "480x270"]));
   await page.goto("/credits.html");
-  await expect(page.locator("#credits-body tr")).toHaveCount(28);
-  await expect(page.locator("#photo-credits-body tr")).toHaveCount(28);
+  await expect(page.locator("#credits-body tr")).toHaveCount(34);
+  await expect(page.locator("#photo-credits-body tr")).toHaveCount(34);
   await expect(page.locator("#credits-error")).toBeHidden();
   await expect(page.locator("#photo-credits-error")).toBeHidden();
 });

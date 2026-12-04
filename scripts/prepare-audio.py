@@ -33,6 +33,12 @@ FREESOUND = [
     ("emergency", "https://cdn.freesound.org/previews/882/882917_19512113-hq.mp3", "Qvantor", "882917", "CC0"),
     ("bus", "https://cdn.freesound.org/previews/475/475211_4592862-hq.mp3", "peteberry007", "475211", "CC0"),
     ("train", "https://cdn.freesound.org/previews/248/248098_1182495-hq.mp3", "Keith Selmes", "248098", "CC BY 4.0"),
+    ("goat", "https://cdn.freesound.org/previews/581/581240_2247456-hq.mp3", "Kinoton", "581240", "CC0"),
+    ("monkey", "https://cdn.freesound.org/previews/843/843477_15895934-hq.mp3", "TheKingOfGeeks360", "843477", "CC0"),
+    ("goose", "https://cdn.freesound.org/previews/879/879223_15895934-hq.mp3", "TheKingOfGeeks360", "879223", "CC0"),
+    ("turkey", "https://cdn.freesound.org/previews/608/608325_1648170-hq.mp3", "klankbeeld", "608325", "CC BY-SA 3.0"),
+    ("parrot", "https://cdn.freesound.org/previews/879/879960_15895934-hq.mp3", "TheKingOfGeeks360", "879960", "CC0"),
+    ("wolf", "https://cdn.freesound.org/previews/398/398430_3862281-hq.mp3", "NaturesTemper", "398430", "CC0"),
 ]
 COMMONS = [
     ("dog", "Barking of a dog 2.ogg", "5/58/Barking_of_a_dog_2.ogg", "Amada44", "CC BY SA 3.0"),
@@ -54,9 +60,22 @@ COMMONS = [
     ("car", "Car Horn.wav", "8/8c/Car_Horn.wav", "15HPanska_Ruttner_Jan", "CC0"),
 ]
 # Join separate phrases of a call so the excerpt keeps the whole hoot without the long pause.
-PHRASES = {"owl": [(0.4, 1.55), (4.95, 7.3)], "train": [(0.45, 1.5, -18), (13.0, 15.3, 0)], "car": [(0.45, 0.85), (1.85, 2.3)]}
+PHRASES = {
+    "owl": [(0.4, 1.55), (4.95, 7.3)],
+    "train": [(0.45, 1.5, -18), (13.0, 15.3, 0)],
+    "car": [(0.45, 0.85), (1.85, 2.3)],
+    "monkey": [(0, 1.1), (0, 1.1), (0, 1.1)],
+    "goose": [(0, 0.5), (0, 0.5), (0, 0.5), (0, 0.5)],
+    "turkey": [(0, 0.66), (0, 0.66), (0, 0.66), (0, 0.66)],
+    "parrot": [(0, 0.63), (0, 0.63), (0, 0.63), (0, 0.63)],
+}
 CLIP_SECONDS = 3.5
 TARGET_LUFS = -20
+LICENSE_URLS = {
+    "CC0": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
+    "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/",
+}
 
 
 def download(url, target):
@@ -161,10 +180,14 @@ def main():
             download(url, original)
             original = join_phrases(name, original, temporary)
             convert(original, AUDIO / f"{name}.mp3")
+            changes = "Prominent 3.5 second excerpt of the high quality preview, opening silence trimmed, mixed to mono, gentle low frequency warmth, matched to -20 LUFS, gentle edge fades, 192 kbps MP3."
+            if "BY-SA" in license_name:
+                changes += f" Distributed under {license_name}."
             sources.append({
                 "id": name, "author": author, "originalLicense": license_name,
+                "licenseUrl": LICENSE_URLS.get(license_name, ""),
                 "source": f"https://freesound.org/s/{source_id}/", "download": url,
-                "changes": "Prominent 3.5 second excerpt of the high quality preview, opening silence trimmed, mixed to mono, gentle low frequency warmth, matched to -20 LUFS, gentle edge fades, 192 kbps MP3.",
+                "changes": changes,
             })
             print(f"Prepared {name}", flush=True)
 
